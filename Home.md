@@ -9,9 +9,9 @@ Link to guided notes and [code](https://bitbucket.org/abrunete/practical_iot/src
 * Raquel Cedazo <raquel.cedazo@upm.es>
 * Alberto Brunete <alberto.brunete@upm.es> (Coordinador)
 
-Esta asignatura se imparte por el **Departamento de Ingeniería Eléctrica, Electrónica, Automática y Física Aplicada** de la **Escuela Técnica Superior de Ingeniería y Diseño Industrial**.
+This course is taught by the **Departamento de Ingeniería Eléctrica, Electrónica, Automática y Física Aplicada** de la **Escuela Técnica Superior de Ingeniería y Diseño Industrial**.
 
-# Listado de prácticas #
+# Sessions #
 
 Hemos preparado una descripción de todo el material con el que vais a trabajar en las prácticas y un manual de instalación de todo el software de la Raspberry si vas a tener la tuya propia. 
 

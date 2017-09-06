@@ -1,11 +1,13 @@
 # **Practical Iot with Raspberry Pi** Wiki
 
-Aquí encontrarás los guiones y el [código](https://bitbucket.org/rcedazo/cyp/src/586a467ca24caf82fa50a0b53c076e45b14db8cb?at=master) correspondiente a cada una de las prácticas de la asignatura.
+Link to guided notes and [code](https://bitbucket.org/rcedazo/cyp/src/586a467ca24caf82fa50a0b53c076e45b14db8cb?at=master) regarding each session.
 
-## Profesores
+## Lecturers
 
-* Raquel Cedazo <raquel.cedazo@upm.es> (Coordinadora)
-* Alberto Brunete <alberto.brunete@upm.es>
+* Miguel Hernando <miguel.hernando@upm.es>
+* Jorge Artieda <j.artieda@upm.es>
+* Raquel Cedazo <raquel.cedazo@upm.es>
+* Alberto Brunete <alberto.brunete@upm.es> (Coordinador)
 
 Esta asignatura se imparte por el **Departamento de Ingeniería Eléctrica, Electrónica, Automática y Física Aplicada** de la **Escuela Técnica Superior de Ingeniería y Diseño Industrial**.
 

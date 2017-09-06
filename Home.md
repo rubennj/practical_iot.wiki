@@ -1,6 +1,6 @@
 # **Practical Iot with Raspberry Pi** Wiki
 
-Link to guided notes and [code](https://bitbucket.org/rcedazo/cyp/src/586a467ca24caf82fa50a0b53c076e45b14db8cb?at=master) regarding each session.
+Link to guided notes and [code](https://bitbucket.org/abrunete/practical_iot/src) regarding each session.
 
 ## Lecturers
 

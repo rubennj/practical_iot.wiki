@@ -1,42 +1,31 @@
-# Welcome
+# Wiki de la asignatura **Computadores y Programación** del **Máster en Ingeniería Electromecánica**
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+Aquí encontrarás los guiones y el [código](https://bitbucket.org/rcedazo/cyp/src/586a467ca24caf82fa50a0b53c076e45b14db8cb?at=master) correspondiente a cada una de las prácticas de la asignatura.
 
-## Wiki features
+## Profesores
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. The [MarkDownDemo tutorial](https://bitbucket.org/tutorials/markdowndemo) shows how various elements are rendered. [Bitbucket documentation](https://confluence.atlassian.com/display/BITBUCKET/Use+a+wiki) has more information about how using a wiki.
+* Raquel Cedazo <raquel.cedazo@upm.es> (Coordinadora)
+* Alberto Brunete <alberto.brunete@upm.es>
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+Esta asignatura se imparte por el **Departamento de Ingeniería Eléctrica, Electrónica, Automática y Física Aplicada** de la **Escuela Técnica Superior de Ingeniería y Diseño Industrial**.
 
-Go ahead and try:
+# Listado de prácticas #
 
-```
-$ git clone https://abrunete@bitbucket.org/abrunete/practical_iot.git/wiki
-```
+Hemos preparado una descripción de todo el material con el que vais a trabajar en las prácticas y un manual de instalación de todo el software de la Raspberry si vas a tener la tuya propia. 
 
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
+Antes de comenzar, es necesario leer con atención el primer apartado referente al material a utilizar:
 
-## Syntax highlighting
+* [Material de prácticas](Material de prácticas)
+* [Manual de instalación](Manual de instalación)
+* [Práctica 1 - Cliente y servidor con Sockets](Práctica 1 - Cliente y servidor con Sockets)
+* [Práctica 2 - Programación concurrente y sincronización](Práctica 2 - Programación concurrente y sincronización)
+* [Práctica 3 - MQTT](Práctica 3 - MQTT)
+* [Práctica 4 - Serialización](Práctica 4 - Serialización)
+* [Práctica 5 - Servicios REST (Raspberry como cliente -Eve)](Práctica 5 - Servicios REST (Raspberry como cliente -Eve))
+* [Práctica 6 - Servicios REST (Raspberry como servidor -Flask)](Práctica 6 - Servicios REST (Raspberry como servidor -Flask))
 
+# Trabajos de la asignatura de otros alumnos #
 
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
+En el siguiente enlace os compartimos unos vídeos de los trabajos de curso que han realizado nuestros alumnos:
 
-[Pygments]: http://pygments.org/
-
-
-Here's an example of some Python code:
-
-```
-#!python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-```
-
-
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
-
-
-Have fun!
+* [Ejemplos de trabajos de curso](Ejemplos de trabajos de curso)

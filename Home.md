@@ -24,7 +24,6 @@ Antes de comenzar, es necesario leer con atención el primer apartado referente 
 * [Práctica 3 - MQTT](Práctica 3 - MQTT)
 * [Práctica 4 - Serialización](Práctica 4 - Serialización)
 * [Práctica 5 - Servicios REST (Raspberry como cliente -Eve)](Práctica 5 - Servicios REST (Raspberry como cliente -Eve))
-* [Práctica 6 - Servicios REST (Raspberry como servidor -Flask)](Práctica 6 - Servicios REST (Raspberry como servidor -Flask))
 
 # Trabajos de la asignatura de otros alumnos #
 

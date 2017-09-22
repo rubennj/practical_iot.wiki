@@ -11,19 +11,17 @@ Link to guided notes and [code](https://bitbucket.org/abrunete/practical_iot/src
 
 This course is taught by the **Departamento de Ingeniería Eléctrica, Electrónica, Automática y Física Aplicada** de la **Escuela Técnica Superior de Ingeniería y Diseño Industrial**.
 
-# Sessions #
-
-Hemos preparado una descripción de todo el material con el que vais a trabajar en las prácticas y un manual de instalación de todo el software de la Raspberry si vas a tener la tuya propia. 
-
-Antes de comenzar, es necesario leer con atención el primer apartado referente al material a utilizar:
+# Lab materials and setup #
 
 * [Material de prácticas](Material de prácticas)
 * [Manual de instalación](Manual de instalación)
-* [Práctica 1 - Cliente y servidor con Sockets](Práctica 1 - Cliente y servidor con Sockets)
-* [Práctica 2 - Programación concurrente y sincronización](Práctica 2 - Programación concurrente y sincronización)
-* [Práctica 3 - MQTT](Práctica 3 - MQTT)
-* [Práctica 4 - Serialización](Práctica 4 - Serialización)
-* [Práctica 5 - Servicios REST (Raspberry como cliente -Eve)](Práctica 5 - Servicios REST (Raspberry como cliente -Eve))
+
+# Sessions #
+
+The course is divided in several sessions. For each session you will have a theoretical introduction and a tutorial to follow.
+
+* [Session x - MQTT](Práctica 3 - MQTT)
+
 
 # Trabajos de la asignatura de otros alumnos #
 

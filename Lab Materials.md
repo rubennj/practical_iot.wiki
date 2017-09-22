@@ -16,14 +16,18 @@ The Raspberry is connected by Ethernet cable to the laboratory router, so it obt
 
 El sistema operativo es Raspbian (ya instalado en la micro SD). Se han instalado todos los paquetes software necesarios para el desarrollo de las prácticas, así como también se han activado las conexiones por SSH (usuario por defecto pi con password raspberry) y las interfaces necesarias (1-Wire, ...). Se ha elaborado un [Manual de instalación](Manual de instalación) donde se describen los pasos necesarios para instalar y configurar todo el software de la Raspberry.
 
-## Maqueta
+The operating system is Raspbian (already installed on the micro SD). All the necessary software packages for the development of the practices have been already installed, as well as the SSH connections (default user: pi, password: raspberry) and the required interfaces (1-Wire, ...). An [Installation Manual] (Installation Manual) has been developed which describes the steps required to install and configure all the Raspberry software in case you want to do it by your own.
+
+## External board
 
 Se ha diseñado una placa de circuito impreso específicamente para esta asignatura (es la que se ve en la foto) que incluye los siguientes componentes:
 
-* Sensor de temperatura DS18B20 (interfaz 1-wire) ([+info](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-11-ds18b20-temperature-sensing/ds18b20)).
-* 3 LEDs (verde, amarillo y rojo).
-* 2 botones.
-* Reed switch (Sensor de proximidad magnético) ([+info](http://sg.rs-online.com/web/p/reed-switches/5308955/)).
+A printed circuit board has been designed specifically for this course (it is the one that is shown in the photo on at the top of the page) that includes the following components:
+
+* Temperature sensor DS18B20 (interfaz 1-wire) ([+info](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-11-ds18b20-temperature-sensing/ds18b20)).
+* 3 LEDs (green, yellow and red).
+* 2 buttons.
+* Reed switch (Magnetic proximity sensor) ([+info](http://sg.rs-online.com/web/p/reed-switches/5308955/)).
 
 Toda la fabricación de las placas se ha realizado en nuestro departamento. 
 El diseño de la placa se ha realizado mediante Eagle y está disponible en el repositorio para que quien quiera pueda hacerse las suyas propias libremente.

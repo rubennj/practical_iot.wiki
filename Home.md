@@ -14,7 +14,7 @@ This course is taught by the **Departamento de Ingeniería Eléctrica, Electrón
 # Lab materials and setup #
 
 * [Material de prácticas](Lab materials)
-* [Manual de instalación](Installation manual)
+* [Installation Manual](Installation Manual)
 
 # Sessions #
 

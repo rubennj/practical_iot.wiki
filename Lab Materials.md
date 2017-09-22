@@ -12,9 +12,7 @@ Here you will find the materials used for the course.
 * 5V-USB power supply.
 * 16GB Micro SD card.
 
-La Raspberry está conectada por cable Ethernet al router del laboratorio, de modo que obtiene una IP privada por DHCP (del tipo 192.168.1.X) dentro de la Red de Área Local del laboratorio. *Nota: También tiene WiFi pero para las primeras prácticas se utilizará la interfaz Ethernet*.
-
-The Raspberry is connected by Ethernet cable to the laboratory router, so it obtains a private IP by DHCP (similar to  192.168.1.X) within the Local Area Network of the laboratory. * Note: It also has WiFi, but for the first practices the Ethernet interface * will be used.
+The Raspberry is connected by Ethernet cable to the laboratory router, so it obtains a private IP by DHCP (similar to  192.168.1.X) within the Local Area Network of the laboratory. *Note: It also has WiFi, but for the first practices the Ethernet interface will be used*.
 
 El sistema operativo es Raspbian (ya instalado en la micro SD). Se han instalado todos los paquetes software necesarios para el desarrollo de las prácticas, así como también se han activado las conexiones por SSH (usuario por defecto pi con password raspberry) y las interfaces necesarias (1-Wire, ...). Se ha elaborado un [Manual de instalación](Manual de instalación) donde se describen los pasos necesarios para instalar y configurar todo el software de la Raspberry.
 

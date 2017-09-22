@@ -1,17 +1,20 @@
-Se describe a continuación todo el material, tanto software como hardware, del que va a disponer el alumno en su puesto de laboratorio. 
+Here you will find the materials used for the course.
 
 ![hardware.png](https://bitbucket.org/repo/AbBjrB/images/190655012-hardware.png)
 
 # Hardware 
 
-* Raspberry Pi 3 Model B ([web oficial con todas las características](https://www.raspberrypi.org/products/raspberry-pi-3-model-b/)).
-* Módulo Raspberry Pi Camera V2 ([toda la información](https://www.raspberrypi.org/products/camera-module-v2/)) conectado mediante un cable flexible al conector CSI específico para la cámara.
-* Teclado y ratón conectados a la Raspberry por USB.
-* Monitor conectado por HDMI a la Raspberry (mediante un adaptador VGA-HDMI).
-* Adaptador de corriente 5V.
-* Tarjeta Micro SD de 16GB.
+* Raspberry Pi 3 Model B ([Official Web](https://www.raspberrypi.org/products/raspberry-pi-3-model-b/)).
+* Module Raspberry Pi Camera V2 ([Info](https://www.raspberrypi.org/products/camera-module-v2/)), connected to the CSI port through a flexible cable.
+* USB mouse and keyboard.
+* HDMI-to-VGA adapter.
+* VGA Monitor.
+* 5V-USB power supply.
+* 16GB Micro SD card.
 
 La Raspberry está conectada por cable Ethernet al router del laboratorio, de modo que obtiene una IP privada por DHCP (del tipo 192.168.1.X) dentro de la Red de Área Local del laboratorio. *Nota: También tiene WiFi pero para las primeras prácticas se utilizará la interfaz Ethernet*.
+
+The Raspberry is connected by Ethernet cable to the laboratory router, so it obtains a private IP by DHCP (similar to  192.168.1.X) within the Local Area Network of the laboratory. * Note: It also has WiFi, but for the first practices the Ethernet interface * will be used.
 
 El sistema operativo es Raspbian (ya instalado en la micro SD). Se han instalado todos los paquetes software necesarios para el desarrollo de las prácticas, así como también se han activado las conexiones por SSH (usuario por defecto pi con password raspberry) y las interfaces necesarias (1-Wire, ...). Se ha elaborado un [Manual de instalación](Manual de instalación) donde se describen los pasos necesarios para instalar y configurar todo el software de la Raspberry.
 

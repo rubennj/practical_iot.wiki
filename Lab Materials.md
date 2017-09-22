@@ -14,13 +14,9 @@ Here you will find the materials used for the course.
 
 The Raspberry is connected by Ethernet cable to the laboratory router, so it obtains a private IP by DHCP (similar to  192.168.1.X) within the Local Area Network of the laboratory. *Note: It also has WiFi, but for the first practices the Ethernet interface will be used*.
 
-El sistema operativo es Raspbian (ya instalado en la micro SD). Se han instalado todos los paquetes software necesarios para el desarrollo de las prácticas, así como también se han activado las conexiones por SSH (usuario por defecto pi con password raspberry) y las interfaces necesarias (1-Wire, ...). Se ha elaborado un [Manual de instalación](Manual de instalación) donde se describen los pasos necesarios para instalar y configurar todo el software de la Raspberry.
-
 The operating system is Raspbian (already installed on the micro SD). All the necessary software packages for the development of the practices have been already installed, as well as the SSH connections (default user: pi, password: raspberry) and the required interfaces (1-Wire, ...). An [Installation Manual] (Installation Manual) has been developed which describes the steps required to install and configure all the Raspberry software in case you want to do it by your own.
 
 ## External board
-
-Se ha diseñado una placa de circuito impreso específicamente para esta asignatura (es la que se ve en la foto) que incluye los siguientes componentes:
 
 A printed circuit board has been designed specifically for this course (it is the one that is shown in the photo on at the top of the page) that includes the following components:
 

@@ -27,7 +27,7 @@ A printed circuit board has been designed specifically for this course (it is th
 
 All the board manufacture has been made in our department. The board has been designed in Eagle and is available in the repository so that anybody can make their own freely.
 
-The board is connected to the GPIO ports ([guía de pines](https://es.pinout.xyz/)) of the Raspberry. The connection layout is shown in the following image: 
+The board is connected to the GPIO ports ([pin layout](https://es.pinout.xyz/)) of the Raspberry. The connection layout is shown in the following image: 
 ![Imagen Esquematico.png](https://bitbucket.org/repo/AbBjrB/images/188378439-Imagen%20Esquematico.png)
 
 # Software 

@@ -25,10 +25,9 @@ A printed circuit board has been designed specifically for this course (it is th
 * 2 buttons.
 * Reed switch (Magnetic proximity sensor) ([+info](http://sg.rs-online.com/web/p/reed-switches/5308955/)).
 
-Toda la fabricación de las placas se ha realizado en nuestro departamento. 
-El diseño de la placa se ha realizado mediante Eagle y está disponible en el repositorio para que quien quiera pueda hacerse las suyas propias libremente.
+All the board manufacture has been made in our department. The board has been designed in Eagle and is available in the repository so that anybody can make their own freely.
 
-Esta placa va conectada al puerto GPIO ([guía de pines](https://es.pinout.xyz/)) de la Raspberry. El esquema de conexiones es el siguiente:
+The board is connected to the GPIO ports ([guía de pines](https://es.pinout.xyz/)) of the Raspberry. The connection chart is here: 
 ![Imagen Esquematico.png](https://bitbucket.org/repo/AbBjrB/images/188378439-Imagen%20Esquematico.png)
 
 # Software 

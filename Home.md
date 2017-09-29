@@ -20,11 +20,12 @@ This course is taught by the **Departamento de Ingeniería Eléctrica, Electrón
 
 The course is divided in several sessions. For each session you will have a theoretical introduction and a tutorial to follow.
 
-* [Session x - MQTT](Práctica 3 - MQTT)
-* [Session x - Network](https://bitbucket.org/abrunete/practical_iot/wiki/practica%20network)
 
-# Trabajos de la asignatura de otros alumnos #
+* [Session 3 - Network](https://bitbucket.org/abrunete/practical_iot/wiki/practica%20network)
+* [Session 8 - MQTT](Práctica 3 - MQTT)
 
-En el siguiente enlace os compartimos unos vídeos de los trabajos de curso que han realizado nuestros alumnos:
+# Examples of course projects from other students #
+
+In the following link you will find some videos showing the course projects of previous students:
 
 * [Ejemplos de trabajos de curso](Ejemplos de trabajos de curso)

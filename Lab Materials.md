@@ -27,7 +27,7 @@ A printed circuit board has been designed specifically for this course (it is th
 
 All the board manufacture has been made in our department. The board has been designed in Eagle and is available in the repository so that anybody can make their own freely.
 
-The board is connected to the GPIO ports ([guía de pines](https://es.pinout.xyz/)) of the Raspberry. The connection chart is here: 
+The board is connected to the GPIO ports ([guía de pines](https://es.pinout.xyz/)) of the Raspberry. The connection layout is shown in the following image: 
 ![Imagen Esquematico.png](https://bitbucket.org/repo/AbBjrB/images/188378439-Imagen%20Esquematico.png)
 
 # Software 
@@ -35,17 +35,20 @@ The board is connected to the GPIO ports ([guía de pines](https://es.pinout.xyz
 Para el desarrollo de las prácticas se utiliza el lenguaje de programación Python (versión 3). 
 En el [repositorio](https://bitbucket.org/rcedazo/cyp/src) está todo el código necesario para probar cada uno de los componentes de la placa de forma individual. Hay un archivo test.py que hace una llamada a cada uno de los archivos individuales para probarlo:
 
+For the development of classes, the Python programming language (version 3) is used.
+In the [repository] (https://bitbucket.org/rcedazo/cyp/src) is all the code necessary to test each of the components of the board individually. There is a test.py file that makes a call to each individual file to test it:
+
 ```
 #!python
 
 python3 test.py
 ```
 
-Si no has programado nunca en Python, te recomendamos este [tutorial](http://docs.python.org.ar/tutorial/3/index.html).
+If you have never programmed in Python, we recommend this [tutorial](http://docs.python.org.ar/tutorial/3/index.html).
 
-## Interfaz gráfica
+## Graphic interface
 
-El archivo gui.py es una interfaz gráfica desarrollada en Python con Tkinter. Es tan simple como lanzar el programa y comprobar que todo funciona:
+The gui.py file is a graphical interface developed in Python with Tkinter. It's as simple as launching the program and checking that everything works:
 
 ```
 #!command
@@ -54,5 +57,3 @@ python3 gui.py
 ```
 
 ![controlPanel.png](https://bitbucket.org/repo/AbBjrB/images/3651833101-controlPanel.png)
-
-¡Es el momento de comenzar con la [práctica 1](Práctica 1 - Cliente y servidor con Sockets)!

@@ -32,8 +32,6 @@ The board is connected to the GPIO ports ([pin layout](https://es.pinout.xyz/)) 
 
 # Software 
 
-Para el desarrollo de las prácticas se utiliza el lenguaje de programación Python (versión 3). 
-En el [repositorio](https://bitbucket.org/rcedazo/cyp/src) está todo el código necesario para probar cada uno de los componentes de la placa de forma individual. Hay un archivo test.py que hace una llamada a cada uno de los archivos individuales para probarlo:
 
 For the development of classes, the Python programming language (version 3) is used.
 In the [repository] (https://bitbucket.org/rcedazo/cyp/src) is all the code necessary to test each of the components of the board individually. There is a test.py file that makes a call to each individual file to test it:

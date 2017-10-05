@@ -22,6 +22,8 @@ The course is divided in several sessions. For each session you will have a theo
 
 
 * [Session 3 - Network](https://bitbucket.org/abrunete/practical_iot/wiki/practica%20network)
+* [Session 4 - Sensors](practica sensores)
+* [Session 5 - Actuators](practica actuadores)
 * [Session 8 - MQTT](Práctica 3 - MQTT)
 
 # Examples of course projects from other students #

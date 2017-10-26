@@ -1,4 +1,4 @@
-The corresponding files for this session are in the directory **session6** into the [repository](link). It is possible to download the whole repository compressed in a Zip file or through “Downloads” button (in the left menu) or clone it in your own Git.
+The corresponding files for this session are in the directory **session6** into the [repository](https://bitbucket.org/abrunete/practical_iot/src/d9c4144d9514/2017-2018/Session%206/?at=master). It is possible to download the whole repository compressed in a Zip file or through “Downloads” button (in the left menu) or clone it in your own Git.
 
 # Goal
 

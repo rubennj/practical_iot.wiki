@@ -37,17 +37,18 @@ sudo raspi-config
 
 ```
 
-Para acceder a la Raspberry en remoto, ejecuta lo siguiente (usuario pi y password 192.168.1.107):
+To remotely access the Raspberry Pi, execute the following (user "pi" and password "raspberry"):
 
 ```
 #!python
 
 ssh pi@192.168.1.107
 ```
+where "192.168.1.107" is the IP address. Change it to an appropriate value.
 
-# Activar Interfaz 1-Wire para el sensor de temperatura
+# Activate 1-Wire interface for the temperature sensor
 
-Para habilitar la interaz one-wire GPIO hay añadir la siguiente línea en el archivo /boot/config.txt y después reiniciar la Raspberry Pi:
+To enable the one-wire GPIO interface, add the following line in the /boot/config.txt file and then restart the Raspberry Pi:
 
 ```
 #!python
@@ -55,7 +56,7 @@ Para habilitar la interaz one-wire GPIO hay añadir la siguiente línea en el ar
 dtoverlay=w1-gpio
 ```
 
-También se puede habilitar la interfaz sobre la marcha, cuando sea necesario:
+You can also enable the interface on the fly, when necessary:
 
 ```
 #!python
@@ -63,7 +64,7 @@ También se puede habilitar la interfaz sobre la marcha, cuando sea necesario:
 sudo modprobe w1-gpio
 
 ```
-Tras realizar una de las dos acciones anteriores, se pueden ver los dispositivos conectados al BCM4 con:
+After performing one of the two above actions, you can see the devices connected to the board with:
 
 ```
 #!python
@@ -72,7 +73,7 @@ ls /sys/bus/w1/devices/
 
 ```
 
-# Instalar MQTT
+# Install MQTT
 
 ```
 #!command
@@ -84,11 +85,11 @@ sudo apt-get install mosquitto
 sudo apt-get install mosquitto mosquitto-clients
 ```
 
-# Instalar PROTOBUFFER
+# Install PROTOBUFFER
 
-* Descargar Protocol Buffers desde [https://github.com/google/protobuf](https://github.com/google/protobuf) o directamente: [https://www.dropbox.com/s/qdrl4kx7vy6yar0/protobuf-master.zip?dl=0](https://www.dropbox.com/s/qdrl4kx7vy6yar0/protobuf-master.zip?dl=0)
+* Download Protocol Buffers from [https://github.com/google/protobuf](https://github.com/google/protobuf) or directly: [https://www.dropbox.com/s/qdrl4kx7vy6yar0/protobuf-master.zip?dl=0](https://www.dropbox.com/s/qdrl4kx7vy6yar0/protobuf-master.zip?dl=0)
 
-* Primero hay que compilar protoc. Seguir instrucciones en /src/README.md
+* First it is necessary to compile "proton". Follow instructions on: /src/README.md
 
 ```
 #!command
@@ -102,7 +103,7 @@ $ sudo ldconfig # refresh shared library cache.
 
 ```
 
-* Luego hay que instalar el binding para python. Seguir instrucciones en /python/README.md
+* Then you have to install the python binding. Follow instructions on: /python/README.md
 
 ```
 #!command
@@ -112,7 +113,7 @@ $ python3 setup.py test
 $ sudo python3 setup.py install
 ```
 
-* Para comprobar, ejecutar:
+* To test it, execute:
 
 ```
 #!python
@@ -121,9 +122,9 @@ $ protoc --version
 
 ```
 
-* Para comprobar ejecutar el siguiente ejemplo:
+* To test it again, execute the following program:
 
-Crear archivo “addressbook.proto”:
+Create file: “addressbook.proto”:
 
 ```
 #!python
@@ -141,7 +142,7 @@ message AddressBook{
 }
 ```
 
-Compilar:
+Compile:
 
 ```
 #!python
@@ -150,7 +151,7 @@ $ protoc addressbook.proto --python_out="."
 
 ```
 
-Crear archivo “AddressBookTest.py”:
+Create file: “AddressBookTest.py”:
 
 
 ```
@@ -175,7 +176,7 @@ for person in address_book.person:
     print ("Your email will be ", person.email)
 ```
 
-Ejecutar:
+Execute:
 
 ```
 #!python3

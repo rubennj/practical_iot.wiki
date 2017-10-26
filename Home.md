@@ -20,10 +20,10 @@ This course is taught by the **Departamento de Ingeniería Eléctrica, Electrón
 
 The course is divided in several sessions. For each session you will have a theoretical introduction and a tutorial to follow.
 
-
 * [Session 3 - Network](https://bitbucket.org/abrunete/practical_iot/wiki/practica%20network)
 * [Session 4 - Sensors](practica sensores)
 * [Session 5 - Actuators](practica actuadores)
+* [Session 6 - Client and Server with Sockets](Session 6 - Client and Server with Sockets)
 * [Session 8 - MQTT](Práctica 3 - MQTT)
 
 # Examples of course projects from other students #

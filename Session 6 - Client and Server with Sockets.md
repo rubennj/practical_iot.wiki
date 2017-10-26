@@ -1,13 +1,12 @@
-The corresponding files for this session are in the directory **session6** into the [repository](link). It is possible to download the whole repository compressed in a zip file or through “Downloads” button (left menu) or to clone in your Git.
+The corresponding files for this session are in the directory **session6** into the [repository](link). It is possible to download the whole repository compressed in a Zip file or through “Downloads” button (in the left menu) or clone it in your own Git.
 
 # Goal
 
-El objetivo de esta sesión práctica es utilizar la interfaz de Sockets para el desarrollo de
-aplicaciones cliente/servidor.
+The goal for this practical session is to use the Sockets interface for the development of client/server applications.
 
-La meta final de esta práctica es tener una Raspberry PI que haga de servidor y que se encargue de comunicarse con la placa y que atienda las peticiones de otro cliente (en nuestro caso otra Raspberry pero podría ser un PC) a través de Internet, en este caso de la Red de Área Local del laboratorio. Las peticiones del cliente serán del estilo: encender un led, consultar la temperatura, encender un interruptor, tomar una foto, etc. 
+The milestone for this session is to have server into the Raspberry PI, which is the responsible for the communication with the board and for the sending of requests from the client (in our case the client is another Raspberry but it could be any host) through the Internet, in this particular case through the LAN (Local Area Network) of the laboratory. The client's requests will be of the style: to light on/off a LED, to read the temperature, to turn on/off a switch, to take a picture, etc.
 
-El esquema propuesto es el siguiente:
+The proposal scheme is the following:
 
 ![esquema-propuesto.png](https://bitbucket.org/repo/AbBjrB/images/1822679525-esquema-propuesto.png)
 

@@ -1,10 +1,10 @@
-Aquí hemos descrito todos los pasos que necesitas para instalar el software en tu propia Raspberry:
+Here you can find all the steps you need to install the software on your own Raspberry, in case you want:
 
-# Instalar el sistema operativo
+# Install operating system
 
-[NOOBS](https://www.raspberrypi.org/downloads/noobs/) es un instalador sencillo del sistema operativo que contiene Raspbian. Descárgalo desde la web y grábalo en la microSD.
+[NOOBS](https://www.raspberrypi.org/downloads/noobs/) is a simple installer of the operating system containing Raspbian. Download it from the web and burn it to the microSD.
 
-Cuando lo tengas grabado, coloca la microSD en la Raspberry y enciéndela. Configura la red (WiFi o por cable de red) y actualiza el sistema. Para ello, ejecuta lo siguiente desde un terminal:
+Once saved on the microSD card, place the microSD in the Raspberry and turn it on. Configure the network (WiFi or network cable) and update the system. To do this, run the following from a terminal:
 
 ```
 #!python
@@ -13,9 +13,9 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 
-# Activar el Módulo PiCamera
+# Activate PiCamera
 
-Una vez conectada la cámara, hay que activarla. Para ello, desde una terminal, ejecuta lo siguiente, localiza la cámara y actívalo ("Enabled"):
+Once the camera is connected, it must be activated. To do this, from a terminal, execute the following, locate the camera and activate it ("Enabled"):
 
 ```
 #!python
@@ -24,11 +24,11 @@ sudo raspi-config
 
 ```
 
-Cuidado a la hora de insertar el módulo en la placa. Aquí os dejamos un [manual](https://www.raspberrypi.org/learning/getting-started-with-picamera/) de cómo hacerlo.
+Be careful when inserting the module into the board. Here we leave you a [tutorial](https://www.raspberrypi.org/learning/getting-started-with-picamera/) on how to do it.
 
-# Activar SSH
+# Activate SSH
 
-Si quieres acceder a la Raspberry en remoto, sin necesidad de monitor, teclado y ratón, habilita el servidor SSH y accede a través de otro dispositivo. Para activarlo, ejecuta lo siguiente, localiza el SSH y actívalo ("Enabled"):
+If you want to access the Raspberry remotely, without the need of a monitor, keyboard and mouse, enable the SSH server and access through another device. To activate it, execute the following, locate the SSH and activate it ("Enabled"):
 
 ```
 #!python

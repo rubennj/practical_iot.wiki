@@ -4,7 +4,7 @@ The corresponding files for this session are in the directory **session6** into 
 
 The goal for this practical session is to use the Sockets interface for the development of client/server applications.
 
-The milestone for this session is to have server into the Raspberry PI, which is the responsible for the communication with the board and for the sending of requests from the client (in our case the client is another Raspberry but it could be any host) through the Internet, in this particular case through the LAN (Local Area Network) of the laboratory. The client's requests will be of the style: to light on/off a LED, to read the temperature, to turn on/off a switch, to take a picture, etc.
+The milestone for this session is to have server into the Raspberry PI, which is the responsible for the communication with the board and sending the client's requests through the Internet, or in this particular case through the LAN (Local Area Network) of the laboratory. In our case, the client is another Raspberry but it could be any host in the same network. The client's requests will be of the style: to light on/off a LED, to read the temperature, to turn on/off a switch, to take a picture, etc.
 
 The proposal scheme is the following:
 

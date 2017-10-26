@@ -8,7 +8,7 @@ The milestone for this session is to have server into the Raspberry PI, which is
 
 The proposal scheme is the following:
 
-![esquema-propuesto.png](https://bitbucket.org/repo/AbBjrB/images/1822679525-esquema-propuesto.png)
+![proposal-scheme.png](https://bitbucket.org/repo/kMKX5xR/images/1687765520-proposal-scheme.png)
 
 To achieve this scheme, the student must develop the following exercise during the session.
 
@@ -22,7 +22,7 @@ It also proposes to the student the execution of certain very common commands in
 The server program is responsible for receiving requests from a client, which sends
 two integers. The server calculates the sum of both numbers and returns the result to the client, as shown in the following figure.
 
-![esquema-calculadora.png](https://bitbucket.org/repo/AbBjrB/images/2999981133-esquema-calculadora.png)
+![remote-calculator.png](https://bitbucket.org/repo/kMKX5xR/images/574024715-remote-calculator.png)
 
 To run the server and client program, the IP and port must be passed as parameters, for example:
 
@@ -34,7 +34,7 @@ python3 server.py 127.0.0.1 8000
 
 The following diagram shows the calls to the system that perform both processes:
 
-![flujo.png](https://bitbucket.org/repo/AbBjrB/images/2917399970-flujo.png)
+![client-server-flow.png](https://bitbucket.org/repo/kMKX5xR/images/4208462579-client-server-flow.png)
 
 It is possible to show all the active connections with the command **netstat**:
 

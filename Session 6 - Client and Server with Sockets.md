@@ -10,8 +10,7 @@ The proposal scheme is the following:
 
 ![esquema-propuesto.png](https://bitbucket.org/repo/AbBjrB/images/1822679525-esquema-propuesto.png)
 
-Para conseguir tener este esquema, se plantea el siguiente ejercicio que debe desarrollar el alumno
-durante la sesión.
+To achieve this scheme, the student must develop the following exercise during the session.
 
 # Example: Remote Calculator
 
@@ -23,13 +22,9 @@ It also proposes to the student the execution of certain very common commands in
 The server program is responsible for receiving requests from a client, which sends
 two integers. The server calculates the sum of both numbers and returns the result to the client, as shown in the following figure.
 
-El programa servidor se encarga de recibir peticiones por parte de un cliente, el cual le envía
-dos números enteros. El servidor calcula la suma de ambos y devuelve el resultado al cliente, tal y
-como se representa en la siguiente figura.
-
 ![esquema-calculadora.png](https://bitbucket.org/repo/AbBjrB/images/2999981133-esquema-calculadora.png)
 
-Para ejecutar el programa servidor y cliente se debe pasar como parámetro la IP y el puerto, por ejemplo:
+To run the server and client program, the IP and port must be passed as parameters, for example:
 
 ```
 #!python

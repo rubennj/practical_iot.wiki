@@ -32,12 +32,11 @@ To run the server and client program, the IP and port must be passed as paramete
 python3 server.py 127.0.0.1 8000
 ```
 
-El siguiente esquema muestra las llamadas al sistema que realizan ambos procesos:
+The following diagram shows the calls to the system that perform both processes:
 
 ![flujo.png](https://bitbucket.org/repo/AbBjrB/images/2917399970-flujo.png)
 
-Se puede imprimir la información de todas las conexiones activas con
-el mandato **netstat**:
+It is possible to show all the active connections with the command **netstat**:
 
 ```
 #!command
@@ -45,9 +44,9 @@ netstat -an | more
 
 ```
 
-Si se quiere filtrar por conexiones TCP hay que añadir la opción -t y para UDP la opción -u.
+If you want to filter only the TCP connections, you have to add the -t option to the command; and the -u option for UDP.
 
-Nota: En Linux, puedes ejecutar desde la línea de comandos “man netstat” para obtener la información completa sobre el mandato netstat.
+Nota: Remember that in Linux it is possible to run “man netstat” in the terminal to get the whole information about the netstat command.
 
 Por último, prueba con un compañero a que uno haga de servidor y otro de cliente. Averigua la IP de tu Raspberry con el mandato **ifconfig** y comprobad que ambos programas se comunican correctamente.
 

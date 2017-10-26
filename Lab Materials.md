@@ -34,7 +34,7 @@ The board is connected to the GPIO ports ([pin layout](https://es.pinout.xyz/)) 
 
 
 For the development of classes, the Python programming language (version 3) is used.
-In the [repository] (https://bitbucket.org/rcedazo/cyp/src) is all the code necessary to test each of the components of the board individually. There is a test.py file that makes a call to each individual file to test it:
+In the [repository](https://bitbucket.org/abrunete/practical_iot/src/18736ee40240da1acd6e459f25f1ffc41188f046/2017-2018/Expansion%20Board%20Files/?at=master) is all the code necessary to test each of the components of the board individually. There is a test.py file that makes a call to each individual file to test it:
 
 ```
 #!python

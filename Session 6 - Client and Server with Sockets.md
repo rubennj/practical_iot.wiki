@@ -13,12 +13,15 @@ The proposal scheme is the following:
 Para conseguir tener este esquema, se plantea el siguiente ejercicio que debe desarrollar el alumno
 durante la sesión.
 
-# Ejemplo: Calculadora remota
+# Example: Remote Calculator
 
-En primer lugar, antes de plantear el ejercicio a desarrollar, se incluye un programa de ejemplo de una
-aplicación cliente-servidor utilizando Sockets de tipo stream para que lo pruebe el alumno, tanto localmente en su IP 127.0.0.1 (localhost) como con otro alumno en la misma red (uno hace de cliente y otro de servidor).
+In the first place, before presenting the exercise to be developed, an example program of a
+client-server application using Sockets of type stream is included to be tested by the student, both locally on their host (IP 127.0.0.1, localhost) and with another student in the same network (one student is the client and other student is the server).
 
-También se propone al alumno la ejecución de ciertos mandatos muy comunes en cualquier sistema Linux, como es Raspbian, para visualizar las comunicaciones activas.
+It also proposes to the student the execution of certain very common commands in any Linux system, like Raspbian, to visualize the active communications.
+
+The server program is responsible for receiving requests from a client, which sends
+two integers. The server calculates the sum of both numbers and returns the result to the client, as shown in the following figure.
 
 El programa servidor se encarga de recibir peticiones por parte de un cliente, el cual le envía
 dos números enteros. El servidor calcula la suma de ambos y devuelve el resultado al cliente, tal y

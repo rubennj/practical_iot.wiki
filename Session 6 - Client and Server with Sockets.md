@@ -1,7 +1,6 @@
-Los ficheros correspondientes a esta primera sesión están en la carpeta llamada **practica1** del [repositorio](https://bitbucket.org/rcedazo/cyp/src/1008a466ccc1/2016-2017/?at=master). Se puede descargar todo el repositorio comprimido en un zip desde el botón “Downloads” (menú de
-la izquierda) o clonarlo en tu Git.
+The corresponding files for this session are in the directory **session6** into the [repository](link). It is possible to download the whole repository compressed in a zip file or through “Downloads” button (left menu) or to clone in your Git.
 
-# Objetivo
+# Goal
 
 El objetivo de esta sesión práctica es utilizar la interfaz de Sockets para el desarrollo de
 aplicaciones cliente/servidor.

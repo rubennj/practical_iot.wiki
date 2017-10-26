@@ -50,7 +50,7 @@ Nota: Remember that in Linux it is possible to run “man netstat” in the term
 
 Finally, test with another student to act as a server and another as a client. Find out the IP of your Raspberry with the **ifconfig** command and check that both programs communicate correctly.
 
-The library used in the code is **socket.py**, for more detail it is recommended to consult the official documentation(https://docs.python.org/3/library/socket.html).
+The library used in the code is **socket.py**, for more detail it is recommended to consult the official documentation (https://docs.python.org/3/library/socket.html).
 
 # Exercise: Remote control of the Raspberry through Sockets
 

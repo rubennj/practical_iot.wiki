@@ -48,11 +48,11 @@ If you want to filter only the TCP connections, you have to add the -t option to
 
 Nota: Remember that in Linux it is possible to run “man netstat” in the terminal to get the whole information about the netstat command.
 
-Por último, prueba con un compañero a que uno haga de servidor y otro de cliente. Averigua la IP de tu Raspberry con el mandato **ifconfig** y comprobad que ambos programas se comunican correctamente.
+Finally, test with another student to act as a server and another as a client. Find out the IP of your Raspberry with the **ifconfig** command and check that both programs communicate correctly.
 
-La librería utilizada en el código es **socket.py**, para más detalle se recomienda consultar la [documentación oficial](https://docs.python.org/3/library/socket.html).
+The library used in the code is **socket.py**, for more detail it is recommended to consult the official documentation(https://docs.python.org/3/library/socket.html).
 
-# Ejercicio: Control remoto de la Raspberry mediante Sockets
+# Exercise: Remote control of the Raspberry through Sockets
 
 Una vez entendido el funcionamiento de los Sockets, se pide (por parejas):
 

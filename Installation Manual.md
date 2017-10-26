@@ -89,7 +89,7 @@ sudo apt-get install mosquitto mosquitto-clients
 
 * Download Protocol Buffers from [https://github.com/google/protobuf](https://github.com/google/protobuf) or directly: [https://www.dropbox.com/s/qdrl4kx7vy6yar0/protobuf-master.zip?dl=0](https://www.dropbox.com/s/qdrl4kx7vy6yar0/protobuf-master.zip?dl=0)
 
-* First it is necessary to compile "proton". Follow instructions on: /src/README.md
+* First it is necessary to compile "protoc". Follow instructions on: /src/README.md
 
 ```
 #!command

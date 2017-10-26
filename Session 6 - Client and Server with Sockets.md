@@ -54,9 +54,8 @@ The library used in the code is **socket.py**, for more detail it is recommended
 
 # Exercise: Remote control of the Raspberry through Sockets
 
-Una vez entendido el funcionamiento de los Sockets, se pide (por parejas):
+Once understood how the Sockets work, it is requested (in pairs):
 
-* Un alumno debe desarrollar el programa servidor y otro el cliente, de modo que el servidor reciba peticiones del
-cliente para consultar la temperatura del sensor, encender un LED, leer el estado de los botones, o cualquier otra acción sobre la placa. 
-* Los alumnos tendrán que definir un protocolo de comunicación para que cliente y servidor entienda los mensajes intercambiados. Por ejemplo, el cliente podría enviar "rt" al servidor si quiere leer la temperatura o "wb1" si quiere encender el botón 1.
-* El programa servidor es el que debe realizar todas las comunicaciones con la Raspberry.
+* One student must develop the server program and another the client, so that the server receives requests from the client such as reading the sensor temperature, switching on/off an LED, reading the status of the buttons, or any other action over the board.
+* Students will have to define a communication protocol for client and server to understand the messages exchanged. For example, the client could send "rt" to the server if it is requesting the temperature value or "wb1" if it is requesting to turn on the button 1.
+* The server program is the responsible for carrying out all the communications with the Raspberry.

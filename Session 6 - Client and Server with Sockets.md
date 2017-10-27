@@ -1,3 +1,5 @@
+[**PRESENTATION SESSION 6 (PDF)**](https://bitbucket.org/abrunete/practical_iot/raw/d9c4144d9514f20ab8140e86188b5b2688a33192/2017-2018/Session%206/Session6_Board_Sockets.pdf)
+
 The corresponding files for this session are in the directory **session6** into the [repository](https://bitbucket.org/abrunete/practical_iot/src/d9c4144d9514/2017-2018/Session%206/?at=master). It is possible to download the whole repository compressed in a Zip file or through “Downloads” button (in the left menu) or clone it in your own Git.
 
 # Goal

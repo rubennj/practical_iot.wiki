@@ -1,6 +1,6 @@
-[**PRESENTATION SESSION 7 (PDF)**](https://bitbucket.org/abrunete/practical_iot/raw/d9c4144d9514f20ab8140e86188b5b2688a33192/2017-2018/Session%207/Session7_Concurrency.pdf)
+[**PRESENTATION SESSION 7 (PDF)**](https://bitbucket.org/abrunete/practical_iot/src/5e00d35cd9ea892fcc3f8f3cc6eebd83e7da675f/2017-2018/Session7/Session7_Concurrency.pdf?at=master)
 
-The corresponding files for this session are in the directory **session7** into the [repository](https://bitbucket.org/abrunete/practical_iot/src/d9c4144d9514/2017-2018/Session%207/?at=master). It is possible to download the whole repository compressed in a Zip file or through “Downloads” button (in the left menu) or clone it in your own Git.
+The corresponding files for this session are in the directory **session7** into the [repository](https://bitbucket.org/abrunete/practical_iot/src/5e00d35cd9ea892fcc3f8f3cc6eebd83e7da675f/2017-2018/Session7/?at=master). It is possible to download the whole repository compressed in a Zip file or through “Downloads” button (in the left menu) or clone it in your own Git.
 
 # Goal
 
@@ -12,7 +12,7 @@ The proposal scheme is the following:
 
 ![esquema-comunicaciones.png](https://bitbucket.org/repo/AbBjrB/images/4050407386-esquema-comunicaciones.png)
 
-An example of a concurrent application can be found in the folder [session 7](...) of the repository.
+An example of a concurrent application can be found in the folder [session 7](https://bitbucket.org/abrunete/practical_iot/src/5e00d35cd9ea892fcc3f8f3cc6eebd83e7da675f/2017-2018/Session7/?at=master) of the repository.
 
 To achieve this scheme, the student must develop the following exercise during the session.
 

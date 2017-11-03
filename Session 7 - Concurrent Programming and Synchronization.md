@@ -1,4 +1,4 @@
-[**PRESENTATION SESSION 7 (PDF)**](https://bitbucket.org/abrunete/practical_iot/src/5e00d35cd9ea892fcc3f8f3cc6eebd83e7da675f/2017-2018/Session7/Session7_Concurrency.pdf?at=master)
+[**PRESENTATION SESSION 7 (PDF)**](https://bitbucket.org/abrunete/practical_iot/raw/5e00d35cd9ea892fcc3f8f3cc6eebd83e7da675f/2017-2018/Session7/Session7_Concurrency.pdf)
 
 The corresponding files for this session are in the directory **session7** into the [repository](https://bitbucket.org/abrunete/practical_iot/src/5e00d35cd9ea892fcc3f8f3cc6eebd83e7da675f/2017-2018/Session7/?at=master). It is possible to download the whole repository compressed in a Zip file or through “Downloads” button (in the left menu) or clone it in your own Git.
 

@@ -24,6 +24,7 @@ The course is divided in several sessions. For each session you will have a theo
 * [Session 4 - Sensors](practica sensores)
 * [Session 5 - Actuators](practica actuadores)
 * [Session 6 - Client and Server with Sockets](Session 6 - Client and Server with Sockets)
+* [Session 7 - Session 7 - Concurrent Programming and Synchronization](Session 7 - Concurrent Programming and Synchronization)
 * [Session 8 - MQTT](Práctica 3 - MQTT)
 
 # Examples of course projects from other students #

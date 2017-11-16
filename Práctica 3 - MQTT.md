@@ -110,6 +110,10 @@ mosquitto_pub -h 127.0.0.1 -t /etsidi/iot/local/temp -m 21.3
 
 ### Part 5. 
 
+Now we are going to test how "retained" messages work. Quit the subscriber. Publish a message with the "-r" flag. Then subscribe. You should receive the last published messaged (a retained message).
+
+### Part 6. 
+
 If we ask the IP to any of our partners, we can subscribe and publish with his/her broker, in the following way:
 In one terminal:
 
@@ -296,6 +300,21 @@ Subscribe also to a topic to be able to send and receive in the same program.
 ### Part 4 ###
 
 Use the sensor board to publish values (i.e. temperature). Create the topics that are necessary. Send the values automatically every 2 sec, or when one of the buttons is pressed. Turn on an LED each time a message is received.
+
+### Part 5. 
+
+Now we are going to test "retained" messages again. Do as before. Now use "retained=True" when publishing.
+
+Publish function:
+```
+#!python
+publish(topic, payload=None, qos=0, retain=False)
+```
+Use:
+```
+#!python
+publish(topic, payload=None,0,True)
+```
 
 # Ejercicio 3: Node-RED#
 

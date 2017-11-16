@@ -69,7 +69,7 @@ In a terminal execute:
 ```
 #!shell
 
-mosquitto_sub -h test.mosquitto.org -t /etsidi/iot/temp -v
+mosquitto_sub -h test.mosquitto.org -t /etsidi/iot/# -v
 ```
 
 In the other terminal:
@@ -80,6 +80,7 @@ In the other terminal:
 mosquitto_pub -h test.mosquitto.org -t /etsidi/iot/temp -m 21.3
 
 ```
+Try sending a string: Hola, and "Hola". Do quotes make any difference?
 
 ### Part 4. 
 

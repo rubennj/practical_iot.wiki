@@ -316,32 +316,32 @@ Use:
 publish(topic, payload, 0, True)
 ```
 
-# Ejercicio 3: Node-RED#
+# Exercise 3: Node-RED#
 
-Vamos a utilizar el programa Node-RED que viene preinstalado en las últimas versiones de Raspbian. Se encuentra en Programming -> Node-RED.
+We will use the Node-RED program that comes pre-installed in the latest versions of Raspbian. It is in Programming -> Node-RED.
 
 *Node-RED is a programming tool for wiring together hardware devices, APIs and online services in new and interesting ways. It provides a browser-based editor that makes it easy to wire together flows using the wide range of nodes in the palette that can be deployed to its runtime in a single-click.*
 
-Al pinchar se abre una consola que carga el entorno. Cuando ha terminado de cargar nos proporciona la URL del interfaz. Copiamos la URL en el navegador y ya podemos usarlo.
-Lo que queremos hacer es algo como en la figura siguiente:
+After executing the program a console comes up and loads the environment. When it has finished loading it provides us with the interface URL. Copy the URL in the browser and you're ready to use it.
+What we want to do is something similar to the following picture:
 
 ![NodeRED1.png](https://bitbucket.org/repo/AbBjrB/images/3788252681-NodeRED1.png)
 
-De la parte izquierda seleccionamos los bloques que queramos y lo arrastramos a la parte central. Pinchando en cada uno lo configuramos y finalmente damos a “deploy” (arriba a la derecha) y ejecutamos.
+From the left side we select the blocks that we want and drag them to the central canvas. Clicking on each block allows us to configure it. When ready, click "deploy" (top right) to execute it.
 
-### Apartado 1 ###
+### Part 1 ###
 
-El primer paso es subscribirse a un topic. Seleccionamos mqtt en inputs, y lo configuramos con el Server y el topic que queramos. Para visualizar los datos recibidos utilizamos un bloque “debug” de outputs. Cuando le demos a deploy, cada vez que alguien manda algo sale por pantalla.
+The first step is to subscribe to a topic. We select the "MQTT" block in inputs, and we configure it with the Server and the topic that we want. To visualize the received data we use a block "DEBUG" of outputs. When we click deploy, every time someone sends something, the message appears on the screen.
 
 ![NodeRED2.png](https://bitbucket.org/repo/AbBjrB/images/3303540287-NodeRED2.png)
 
 
-### Apartado 2 ###
+### Part 2 ###
 
-El siguiente paso es publicar. De la misma forma, seleccionamos un bloque “mqtt” pero esta vez en Outputs. Lo configuramos. Y ahora necesitamos algún “trigger”, es decir, algo que provoque el envío. Podemos poner un bloque “incjet” en inputs, que envía un timestamp. O podemos poner un bloque de la raspberry pi (“rpi gpio” en Raspberry_Pi) para que cada vez que cambie una entrada se mande un mensaje automáticamente.
+The next step is to publish. In the same way, we select a block "MQTT", but this time in Outputs. We configure it. But now we need some "trigger", that is, something that causes the message sending. We can put an "INCJET" block in inputs, which sends a timestamp. Or we can put a block of the raspberry pi ("RPI GPIO" in Raspberry_Pi) so that every time you change an entry a message is automatically sent. You can try with a button.
 
 ![NodeRED3.png](https://bitbucket.org/repo/AbBjrB/images/655914864-NodeRED3.png)
 
-### Apartado 3 ###
+### Part 3 ###
 
-Seguir indagando con las diferentes posibilidades que tiene Node-RED. Por ejemplo, aquellos que tengáis twitter, podéis enviar un tuit cuando llegue un mensaje MQTT.
+Continue to investigate with the different possibilities that Node-RED has. For example, those who have twitter, you can send a tweet when an MQTT message arrives.

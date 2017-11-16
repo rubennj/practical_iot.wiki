@@ -1,30 +1,35 @@
 # Presentación #
 
-El objetivo de esta sesión práctica es utilizar el protocolo MQTT para el envío y recepción de datos entre diferentes sistemas.
-De esta manera, nuestro sistema (Raspberry Pi), actuando como “publisher”, podrá compartir los datos obtenidos a través de sus E/S con diferentes clientes de forma simultánea. De la misma forma, actuando como “subscriber”, podrá recibir datos de diversas entidades de Internet.
+The objective of this session is to use the MQTT protocol for sending and receiving data between different systems.
+In this way, our system (Raspberry Pi), acting as "publisher", will be able to share the data obtained through its I/O with different clients simultaneously. In the same way, acting as "subscriber", it can receive data from various Internet entities.
 
 ![Esquema P3.png](https://bitbucket.org/repo/AbBjrB/images/1976306926-Esquema%20P3.png)
 
 En esta memoria se plantean unos ejercicios que el alumno debe desarrollar durante la sesión. En cualquier caso, deberán estar terminados para la sesión siguiente. El material, tanto hardware como software, del que dispone el alumno se describe a continuación.
 
+In this tutorial students can find some exercises that they must develop during the session. In any case, they must be finished for the next session. The material, both hardware and software, available for the student is described below.
+
 # Material #
 ## Hardware ##
-La maqueta inicial para esta asignatura está formada por los siguientes componentes:
+
+The initial model for this subject is formed by the following components:
 
 * Raspberry Pi 3 Model B
 
-* Placa de sensores y actuadores: botones, sensor de temperatura, sensor de apertura, LEDs.
+* Sensors and actuators board: buttons, temperature sensor, reed sensor, LEDs.
 
 ## Software ##
-Se trabajará con RASPBIAN JESSIE WITH PIXEL v4.x.
+We will use RASPBIAN JESSIE WITH PIXEL v4.x.
 
-# Ejercicio 1: Mosquito broker/client #
+# Exercise 1: Mosquito broker/client #
 
-En este ejercicio nos vamos a familiarizar con el uso de los comandos que proporciona Mosquitto para la línea de comandos.
+In this exercise we are going to get familiar with the use of the commands that Mosquitto provides for the command line.
 
-*Eclipse Mosquitto™ is an open source (EPL/EDL licensed) message broker that implements the MQTT protocol versions 3.1 and 3.1.1. MQTT provides a lightweight method of carrying out messaging using a publish/subscribe model.* 
+*Eclipse Mosquitto™ is an open source message broker that implements the MQTT protocol versions 3.1 and 3.1.1. MQTT provides a lightweight method of carrying out messaging using a publish/subscribe model.* 
 
 Como hemos visto, para implementar una comunicación publish-subscribe necesitamos un bróker. Para ello podemos construirnos nosotros uno, o utilizar alguno que ofrezca servicios gratuitos. En un primer momento vamos a utilizar brókers gratuitos que proporciona el propio Mosquitto, Eclipse IoT o hivemq:
+
+As we have seen, to implement a publish-subscribe communication we need a broker. For this we can build one ourselves, or use a free one over the Internet. At first we will use free brokers provided by Mosquitto itself, Eclipse IoT or hivemq:
 
 * test.mosquitto.org
 
@@ -32,10 +37,9 @@ Como hemos visto, para implementar una comunicación publish-subscribe necesitam
 
 * broker.hivemq.com
 
-### Apartado 1.
+### Part 1.
 
-Lo primero que haremos será suscribirnos a algún topic. Como no sabemos los topics que hay, utilizar un wildcard:
-
+The first thing we will do is to subscribe to a topic. As we do not know the topics available, use a wildcard:
 
 ```
 #!shell
@@ -44,19 +48,18 @@ mosquitto_sub -h test.mosquitto.org -t "#" -v
 
 ```
 
-Obtendremos una multitud de mensajes. Cancelamos (CTRL+C).
-Analicemos los parámetros:
+We will get a lot of messages. Cancel it (CTRL + C).
+Let's analyze the parameters:
 
-* -h: selecciona el host, el bróker al que nos conectamos
+* -h: selects the host, the broker to which we connect
 
-* -p: selecciona el puerto, cuando no se selecciona se utiliza el puerto por defecto, 1883, no encriptado (todo el mundo puede verlo).
+* -p: selects the port, when it is not selected the default port is used, 1883, not encrypted (everyone can see it).
 
-* -t: selecciona el topic
+* -t: selects the topic
 
-* -v: verbose, para ver el mensaje entero (si no se pone sólo se ven los datos -payload)
+* -v: verbose, to see the whole message (if it is not set, only the payload is visible)
 
-* -m: el mensaje a mandar. Puede ser un numero o una cadena de caracteres, o incluso un fichero.
-
+* -m: the message to send. It can be a number, a string of characters, or even a file.
 
 ### Apartado 2.
 

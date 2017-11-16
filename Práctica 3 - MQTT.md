@@ -194,6 +194,7 @@ Establish the connection:
 
 client.connect(broker_address, 1883, 60)
 ```
+60 refers to keep alive, the maximum period in seconds allowed between communications with the broker. If no other messages are being exchanged, this controls the rate at which the client will send ping messages to the broker
 
 Now the most important thing. We need to activate the automatic package processing system. If it is not activated, the data of the incoming network will not be processed and the data of the outgoing network can not be sent in a timely manner. There are several ways. Here we do it with "loop_start" and "loop_stop":
 

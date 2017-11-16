@@ -72,7 +72,7 @@ In a terminal execute:
 mosquitto_sub -h test.mosquitto.org -t /etsidi/iot/temp -v
 ```
 
-Y en el otro terminal:
+In the other terminal:
 
 ```
 #!shell
@@ -92,7 +92,7 @@ In a terminal:
 mosquitto_sub -t /etsidi/iot/local/temp -v
 ```
 
-Y en el otro terminal:
+In the other terminal:
 
 ```
 #!shell

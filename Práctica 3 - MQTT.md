@@ -101,6 +101,13 @@ In the other terminal:
 mosquitto_pub -t /etsidi/iot/local/temp -m 21.3
 ```
 
+This is equivalent to:
+```
+#!shell
+
+mosquitto_pub -h 127.0.0.1 -t /etsidi/iot/local/temp -m 21.3
+```
+
 ### Part 5. 
 
 If we ask the IP to any of our partners, we can subscribe and publish with his/her broker, in the following way:

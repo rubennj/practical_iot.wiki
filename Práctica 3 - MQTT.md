@@ -201,9 +201,9 @@ client.loop_stop()
 
 ### Part 2 ###
 
-Ahora vamos a suscribirnos:
+Now we are going to make a subscription:
 
-Importación:
+Import:
 
 ```
 #!python
@@ -212,7 +212,7 @@ import paho.mqtt.client as mqtt
 
 ```
 
-Creamos una función para hacer algo al conectarnos al bróker:
+Create a function to do something when connecting to the broker:
 
 ```
 #!python
@@ -226,8 +226,7 @@ def on_connect(client, userdata, flags, rc):
     client.subscribe("/etsidi/#")
 ```
 
-
-Creamos una función para hacer algo (escribir por pantalla en este caso) cada vez que recibimos un mensaje:
+Create a function to do something (write on screen in this case) every time we receive a message:
 
 ```
 #!python
@@ -237,8 +236,7 @@ def on_message(client1, userdata, message):
 
 ```
 
-
-Creamos un cliente de MQTT:
+Create a MQTT client:
 
 ```
 #!python
@@ -247,7 +245,7 @@ client = mqtt.Client()
 ```
 
 
-Asociamos las funciones para cuando nos conectemos y recibamos un mensaje:
+Associate the functions for when we connect and when we receive a message:
 
 ```
 #!python
@@ -256,8 +254,7 @@ client.on_connect = on_connect
 client.on_message = on_message
 ```
 
-
-Realizamos la conexión:
+Establish the connection:
 
 ```
 #!python
@@ -265,8 +262,7 @@ Realizamos la conexión:
 client.connect("iot.eclipse.org", 1883, 60)
 ```
 
-
-Creamos un bucle infinito para recibir los mensajes:
+Create an infinite loop (be careful!) to receive messages:
 
 ```
 #!python
@@ -276,7 +272,6 @@ client.loop_forever()
 
 ### Part 3 ###
 
-Vemos que la forma de operar es entre:
 We see that our code goes between "loop_start()" and "loop_stop()":
 
 ```

@@ -129,7 +129,7 @@ mosquitto_pub -h 192.168.2.14 -t /etsidi/iot/temp -m 28.2
 
 ```
 
-Try to exchange messages as if it were a chat.
+Try to exchange messages as if it were a chat. Use two terminals, one to send (publish) and one to receive (subscribe).
 
 # Exercise 2: Python MQTT#
 

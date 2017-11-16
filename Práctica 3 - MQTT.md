@@ -241,6 +241,7 @@ Create a function to do something (write on screen in this case) every time we r
 
 def on_message(client1, userdata, message):
     print("message received  "  ,str(message.payload.decode("utf-8")))
+    #print("Message received:  " + msg.topic + " " + msg.payload.decode("utf-8"))
 
 ```
 

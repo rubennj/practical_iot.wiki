@@ -5,8 +5,6 @@ In this way, our system (Raspberry Pi), acting as "publisher", will be able to s
 
 ![Esquema P3.png](https://bitbucket.org/repo/AbBjrB/images/1976306926-Esquema%20P3.png)
 
-En esta memoria se plantean unos ejercicios que el alumno debe desarrollar durante la sesión. En cualquier caso, deberán estar terminados para la sesión siguiente. El material, tanto hardware como software, del que dispone el alumno se describe a continuación.
-
 In this tutorial students can find some exercises that they must develop during the session. In any case, they must be finished for the next session. The material, both hardware and software, available for the student is described below.
 
 # Material #
@@ -26,8 +24,6 @@ We will use RASPBIAN JESSIE WITH PIXEL v4.x.
 In this exercise we are going to get familiar with the use of the commands that Mosquitto provides for the command line.
 
 *Eclipse Mosquitto™ is an open source message broker that implements the MQTT protocol versions 3.1 and 3.1.1. MQTT provides a lightweight method of carrying out messaging using a publish/subscribe model.* 
-
-Como hemos visto, para implementar una comunicación publish-subscribe necesitamos un bróker. Para ello podemos construirnos nosotros uno, o utilizar alguno que ofrezca servicios gratuitos. En un primer momento vamos a utilizar brókers gratuitos que proporciona el propio Mosquitto, Eclipse IoT o hivemq:
 
 As we have seen, to implement a publish-subscribe communication we need a broker. For this we can build one ourselves, or use a free one over the Internet. At first we will use free brokers provided by Mosquitto itself, Eclipse IoT or hivemq:
 
@@ -61,19 +57,19 @@ Let's analyze the parameters:
 
 * -m: the message to send. It can be a number, a string of characters, or even a file.
 
-### Apartado 2.
+### Part 2.
 
-Suscribirse únicamente a alguno de los topics que hemos recibido anteriormente.
+Subscribe only to some of the topics we have received previously.
 
-### Apartado 3.
+### Part 3.
 
-Abrir otro terminal. Utilizar un terminal para publicar, y otro para subscribirse. Crear un topic de su elección, por ejemplo “/etsidi/cyp/temp”
-En un terminal ejecutar:
+Open another terminal. Use one terminal to publish, and another to subscribe. Create a topic of your choice, for example "/etsidi/iot/temp"
+In a terminal execute:
 
 ```
 #!shell
 
-mosquitto_sub -h test.mosquitto.org -t /etsidi/cyp/temp -v
+mosquitto_sub -h test.mosquitto.org -t /etsidi/iot/temp -v
 ```
 
 Y en el otro terminal:
@@ -81,19 +77,22 @@ Y en el otro terminal:
 ```
 #!shell
 
-mosquitto_pub -h test.mosquitto.org -t /etsidi/cyp/temp -m 21.3
+mosquitto_pub -h test.mosquitto.org -t /etsidi/iot/temp -m 21.3
 
 ```
 
-### Apartado 4. 
+### Part 4. 
 
 Ahora vamos a montar nuestro propio bróker en nuestra Raspberry Pi. Esto es inmediato, porque al instalar mosquitto en la Raspberry Pi, instalamos un bróker que se ejecuta automáticamente en el puerto 1883 al iniciar la Raspberry. De manera que podemos hacer lo mismo que antes, pero sin el host:
 En un terminal:
 
+Now let's set up our own broker on our Raspberry Pi. This is immediate, because when installing mosquitto on the Raspberry Pi, we automatically install a broker that runs automatically on port 1883 when starting the Raspberry. So we can do the same as before, but without the host:
+In a terminal:
+
 ```
 #!shell
 
-mosquitto_sub -t /etsidi/cyp/temp -v
+mosquitto_sub -t /etsidi/iot/local/temp -v
 ```
 
 Y en el otro terminal:
@@ -101,32 +100,34 @@ Y en el otro terminal:
 ```
 #!shell
 
-mosquitto_pub -t /etsidi/cyp/temp -m 21.3
+mosquitto_pub -t /etsidi/iot/local/temp -m 21.3
 ```
 
-### Apartado 5. 
+### Part 5. 
 
 Si le pedimos la IP a cualquiera de nuestros compañeros, podemos suscribirnos y publicar con su broker, de la siquiente manera:
 En un terminal:
 
+If we ask the IP to any of our partners, we can subscribe and publish with his/her broker, in the following way:
+In one terminal:
+
 ```
 #!shell
 
-mosquitto_sub -h 192.168.2.14 -t /etsidi/cyp/temp -v
+mosquitto_sub -h 192.168.2.14 -t /etsidi/iot/temp -v
 
 ```
 
-Y en el otro terminal:
+In the other terminal:
 
 ```
 #!python
 
-mosquitto_pub -h 192.168.2.14 -t /etsidi/cyp/temp -m 28.2
+mosquitto_pub -h 192.168.2.14 -t /etsidi/iot/temp -m 28.2
 
 ```
 
-Probad a intercambiar mensajes como si se tratara de un chat.
-
+Try to exchange messages as if it were a chat.
 
 # Ejercicio 2: Python MQTT#
 

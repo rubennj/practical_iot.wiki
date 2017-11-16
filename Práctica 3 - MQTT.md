@@ -83,9 +83,6 @@ mosquitto_pub -h test.mosquitto.org -t /etsidi/iot/temp -m 21.3
 
 ### Part 4. 
 
-Ahora vamos a montar nuestro propio bróker en nuestra Raspberry Pi. Esto es inmediato, porque al instalar mosquitto en la Raspberry Pi, instalamos un bróker que se ejecuta automáticamente en el puerto 1883 al iniciar la Raspberry. De manera que podemos hacer lo mismo que antes, pero sin el host:
-En un terminal:
-
 Now let's set up our own broker on our Raspberry Pi. This is immediate, because when installing mosquitto on the Raspberry Pi, we automatically install a broker that runs automatically on port 1883 when starting the Raspberry. So we can do the same as before, but without the host:
 In a terminal:
 
@@ -104,9 +101,6 @@ mosquitto_pub -t /etsidi/iot/local/temp -m 21.3
 ```
 
 ### Part 5. 
-
-Si le pedimos la IP a cualquiera de nuestros compañeros, podemos suscribirnos y publicar con su broker, de la siquiente manera:
-En un terminal:
 
 If we ask the IP to any of our partners, we can subscribe and publish with his/her broker, in the following way:
 In one terminal:
@@ -129,19 +123,19 @@ mosquitto_pub -h 192.168.2.14 -t /etsidi/iot/temp -m 28.2
 
 Try to exchange messages as if it were a chat.
 
-# Ejercicio 2: Python MQTT#
+# Exercise 2: Python MQTT#
 
-Ahora vamos a utilizar una librería de mqtt llamada “paho.mqtt.client” para hacer nuestro propio programa en Python, el cual nos permitirá publicar y suscribir, y ejecutar acciones con los mensajes recibidos. Esta librería proporciona varias funciones que veremos a continuación.
+Now we are going to use a MQTT library called "paho.mqtt.client" to make our own program in Python, which will allow us to publish and subscribe, and execute actions depending on the received messages. This library provides several functions that we will see below.
 
-Toda la información sobre la librería la podéis encontrar aquí:
+All the information about the library can be found here:
 [https://pypi.python.org/pypi/paho-mqtt/1.2.2#external-event-loop-support
 ](Link URL)
 
 
-### Apartado 1 ###
+### Part 1 ###
 
-Ejecutar el siguiente ejemplo para publicar algo:
-Importación:
+Run the following example to post something:
+Import the library:
 
 ```
 #!python
@@ -150,7 +144,7 @@ import paho.mqtt.client as mqtt  #import the client1
 
 ```
 
-Creamos una función para hacer algo al conectarnos al bróker:
+Create a function to do something when connecting to the broker:
 
 ```
 #!python
@@ -160,8 +154,7 @@ def on_connect(client, userdata, flags, rc):
     print(m)
 ```
 
-
-Dirección del broker (IP de nuestra Raspberry o Servidor externo):
+Add the broker address (either the Raspberry IP or an external server):
 
 ```
 #!python
@@ -170,8 +163,7 @@ Dirección del broker (IP de nuestra Raspberry o Servidor externo):
 broker_address="iot.eclipse.org"
 ```
 
-
-Creamos un cliente de MQTT:
+Create a MQTT client:
 
 ```
 #!python
@@ -179,8 +171,7 @@ Creamos un cliente de MQTT:
 client = mqtt.Client()
 ```
 
-
-Asociamos las funciones para cuando nos conectemos y recibamos un mensaje:
+Associate the functions for when we connect and when we receive a message:
 
 ```
 #!python
@@ -189,7 +180,7 @@ client.on_connect = on_connect
 ```
 
 
-Realizamos la conexión:
+Establish the connection:
 
 ```
 #!python
@@ -197,8 +188,7 @@ Realizamos la conexión:
 client.connect(broker_address, 1883, 60)
 ```
 
-
-Ahora viene lo más importante. Necesitamos activar el sistema automático de procesado de paquetes. Si no se activa, los datos de la red entrante no se procesarán y los datos de la red saliente no se pueden enviar de manera oportuna. Hay varias formas. Aquí lo hacemos con “loop_start” y “loop_stop”:
+Now the most important thing. We need to activate the automatic package processing system. If it is not activated, the data of the incoming network will not be processed and the data of the outgoing network can not be sent in a timely manner. There are several ways. Here we do it with "loop_start" and "loop_stop":
 
 ```
 #!python
@@ -209,7 +199,7 @@ client.disconnect()
 client.loop_stop()
 ```
 
-### Apartado 2 ###
+### Part 2 ###
 
 Ahora vamos a suscribirnos:
 
@@ -284,24 +274,24 @@ Creamos un bucle infinito para recibir los mensajes:
 client.loop_forever()
 ```
 
-### Apartado 3 ###
+### Part 3 ###
 
 Vemos que la forma de operar es entre:
+We see that our code goes between "loop_start()" and "loop_stop()":
 
 ```
 #!python
 client.loop_start()    
 # Código
-
 client.loop_stop()
 ```
 
-Crear vuestro propio bucle dentro de start-stop, pedirle al usuario que introduzca un valor y publicarlo. Hacedlo de forma recursiva.
-Suscribiros también a un topic para ser capaces de enviar y recibir en el mismo programa.
+Create your own loop inside start-stop, ask the user to enter a value and publish it. Do it recursively.
+Subscribe also to a topic to be able to send and receive in the same program.
 
-### Apartado 4 ###
+### Part 4 ###
 
-Utilizar la placa de sensores para publicar los valores. Crear los topics que sean necesarios. Enviad los valores automáticamente cada 2 seg, o cuando se pulse uno de los botones. Encended un LED cada vez que se recibe un mensaje.
+Use the sensor board to publish values (i.e. temperature). Create the topics that are necessary. Send the values automatically every 2 sec, or when one of the buttons is pressed. Turn on an LED each time a message is received.
 
 # Ejercicio 3: Node-RED#
 

@@ -313,7 +313,7 @@ publish(topic, payload=None, qos=0, retain=False)
 Use:
 ```
 #!python
-publish(topic, payload=None,0,True)
+publish(topic, payload, 0, True)
 ```
 
 # Ejercicio 3: Node-RED#

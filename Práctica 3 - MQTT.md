@@ -114,6 +114,10 @@ Now we are going to test how "retained" messages work. Quit the subscriber. Publ
 
 ### Part 6. 
 
+Try to investigate how the "last will" option works. Have a look in the [Mosquitto Web Page](https://mosquitto.org/man/mosquitto_pub-1.html)
+
+### Part 7. 
+
 If we ask the IP to any of our partners, we can subscribe and publish with his/her broker, in the following way:
 In one terminal:
 

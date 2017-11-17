@@ -112,11 +112,8 @@ mosquitto_pub -h 127.0.0.1 -t /etsidi/iot/local/temp -m 21.3
 
 Now we are going to test how "retained" messages work. Quit the subscriber. Publish a message with the "-r" flag. Then subscribe. You should receive the last published messaged (a retained message).
 
+
 ### Part 6. 
-
-Try to investigate how the "last will" option works. Have a look in the [Mosquitto Web Page](https://mosquitto.org/man/mosquitto_pub-1.html)
-
-### Part 7. 
 
 If we ask the IP to any of our partners, we can subscribe and publish with his/her broker, in the following way:
 In one terminal:
@@ -319,6 +316,10 @@ Use:
 #!python
 publish(topic, payload, 0, True)
 ```
+
+### Part 6. 
+
+Try to investigate how the "last will" option works. Have a look in the [Mosquitto Web Page](https://mosquitto.org/man/mosquitto_pub-1.html)
 
 # Exercise 3: Node-RED#
 

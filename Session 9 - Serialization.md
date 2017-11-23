@@ -71,23 +71,20 @@ Note.- When decoding, in Python 3 you must use ".decode ('utf-8'))". Example:
 py_dict=json.loads(msg.payload.decode('utf-8'))
 ```
 
+### Part 4 ###
 
-### Apartado 4 ###
-
-Crear una función en Python que codifique los valores de los sensores de la placa (temperatura y apertura) y cree un JSON con esa información.
+Create a function in Python that encodes the values of the board's sensors (temperature and aperture) and create a JSON with that information.
 
 ### Apartado 5 ###
 
-Crear una función que decodifique el JSON anterior y muestre los valores por pantalla de forma individualizada. Ejemplo:
+Create a function that decodes the previous JSON and shows the values in the screen individually. Example:
 	
-
 ```
 #!python
 
 La temperatura es: 23,9 ºC
 ```
 
+### Part 6 ###
 
-### Apartado 6 ###
-
-Crear un programa que lea los valores de los sensores de la placa (temperatura y apertura), los codifique en un JSON y los envíe por MQTT.
+Create a program that reads the values of the board sensors (temperature and opening), codes them in a JSON and sends them by MQTT. Use the previous functions.

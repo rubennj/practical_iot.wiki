@@ -91,7 +91,7 @@ py_dict=json.loads(msg.payload.decode('utf-8'))
 
 Create a function in Python that encodes the values of the board's sensors (temperature and aperture) and create a JSON with that information.
 
-### Apartado 5 ###
+### Part 5 ###
 
 Create a function that decodes the previous JSON and shows the values in the screen individually. Example:
 	

@@ -22,14 +22,27 @@ We will work with RASPBIAN JESSIE WITH PIXEL v4.x.
 
 ### Part 1 ###
 
-Create a JSON in Python with fixed values. For example:
+Given the following JSON:
+
+```
+#!json
+
+'{"user":"myuser", "localization":"etsidi", "date": 1493041425, "measurements":[{"temp":25.2},{"humid": 54}]}'
+
+```
+
+Create a dictionary variable in Python with json.loads. Try to print its fields individually, for example: 
 
 ```
 #!python
 
-{"user":"myuser", "localization":"etsidi", "date": 1493041425, "measurements":[{"temp:25.2},{"humid": 54}]}
+mydict['user']
 
 ```
+
+¿How do you write the value of "temp" or "humid"?
+
+Now, create a dictionary in python with real values.
 
 Note.- The date is indicated by what is called "timestamp": it indicates the number of seconds that have passed since the "Unix Epoch" (January 1, 1970, UTC).
 In Python it can be obtained with the "time" library and

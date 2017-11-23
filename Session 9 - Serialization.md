@@ -59,8 +59,11 @@ If you get an error, correct it.
 ### Part 3 ###
 
 Write two programs in Python and execute them in different terminals:
+
 * One to send the JSON as "payload" of an MQTT message
+
 * Another one to receive it and write its fields on the screen.
+
 You can write the JSON directly and send it as a payload, or create a dictionary in Python, pass it to JSON with json.dumps, and send it. Try both ways.
 
 Note.- When decoding, in Python 3 you must use ".decode ('utf-8'))". Example:

@@ -18,6 +18,8 @@ The materials for this subject is formed by the following components:
 ## Software ##
 We will work with RASPBIAN JESSIE WITH PIXEL v4.x.
 
+# Exercises #
+
 ### Part 1 ###
 
 Create a JSON in Python with fixed values. For example:
@@ -87,101 +89,3 @@ La temperatura es: 23,9 ºC
 ### Apartado 6 ###
 
 Crear un programa que lea los valores de los sensores de la placa (temperatura y apertura), los codifique en un JSON y los envíe por MQTT.
-
-
-# Ejercicio 2: Protobuf #
-
-En esta ejercicio vamos a utilizar “Protobuf”, una librería de serialización de Google. En primer lugar vamos a ver un ejemplo con una agenda, y a continuación el estudiante deberá realizar un ejemplo con la PCB proporcionada.
-
-### Apartado 1 ###
-
-Crear un archivo addressbook.proto como el que se proporciona en bitbucket ([\practica4\Archivo](https://bitbucket.org/rcedazo/cyp/src/f478e08e1798967d4be40e8a1ec4411ff375eff7/2016-2017/practica4/addressbook.proto?at=master)).
-
-### Apartado 2 ###
-
-Compilarlo con la utilidad “protoc”:
-
-```
-#!sh
-
-protoc path/to/file.proto --proto_path=IMPORT_PATH --python_out=DST_DIR 
-```
-
-Esto nos generará un fichero .py
-En nuestro caso:
-
-```
-#!sh
-
-protoc addressbook.proto --python_out="."
-```
-
-Generará:
-addressbook_pb2.py
-
-### Apartado 3 ###
-
-Se proveen dos archivos, "writemessage.py" y "readmessage.py" a modo de ejemplo de uso de protobuf.
-
-Ambos archivos incluyen “import addressbook_pb2” para poder usar la librería generada por protobuf. De esta forma podemos usar las funciones de serialización y deserialización generadas para nuestros mensajes y paquetes definidos anteriormente.
-
-**Archivo "writemessage.py"**
-
-Sirve para pedirle al usuario que introduzca datos de una persona, los serializa y los guarda en un fichero.
-
-Para ejecutar el programa hay que pasarle al programa un fichero (en binario) para que guarde los datos:
-
-```
-#!python
-
-python3 writemessage.py ./myagenda
-```
-
-La función “PromptForAddress(person)” pide los datos al usuario definidos en el fichero .proto.
-
-address_book = addressbook_pb2.AddressBook() crea un objeto address book.
-
-address_book.ParseFromString( variable ) deserializa el contenido de variable (en este caso el contenido de un fichero - f.read()) para poder añadir más contactos a la agenda.
-
-address_book.SerializeToString() serializa el contenido de addressbook.
-
-**Archivo "readmessage.py"**
-
-Igual que antes, para ejecutar el programa hay que pasarle al programa un fichero (en binario) para que cargue los datos de la agenda:
-
-```
-#!python
-
-python3 readmessage.py ./myagenda
-```
-
-La función ListPeople(address_book) muestra por pantalla el contenido de la agenda (deserializada)
-
-address_book = addressbook_pb2.AddressBook() crea un objeto address book.
-
-address_book.ParseFromString(f.read()) lee el contenido del fichero y lo deserializa para llamar a la función ListPeople y que imprima los datos por pantalla.
-
-Ejecutar los dos ficheros y familiarizarse con el código.
-
-### Apartado 4 ###
-
-Crear un archivo .proto con la siguiente estructura (el paquete se puede llamar Estacion):
-
-* Mensaje: Medida
-
-1. Nombre de la ciudad
-
-1. Código postal
-
-1. Valor float
-
-1. Tipo de valor: Temperatura, Apertura, Pulsación, Luminosidad (este puede ser inventado)
-
-
-* Mensaje: Historico
-
-1. Varias Medidas
-
-### Apartado 5 ###
-
-Utilizar los archivos generados y los proporcionados por los profesores para transmitir un dato de tipo Medida entre un cliente y un servidor utilizando MQTT.

@@ -26,6 +26,7 @@ The course is divided in several sessions. For each session you will have a theo
 * [Session 6 - Client and Server with Sockets](Session 6 - Client and Server with Sockets)
 * [Session 7 - Session 7 - Concurrent Programming and Synchronization](Session 7 - Concurrent Programming and Synchronization)
 * [Session 8 - MQTT](Session 8 - MQTT)
+* [Session 9 - Serialization](Session 9 - Serialization)
 
 # Examples of course projects from other students #
 

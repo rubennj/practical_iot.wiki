@@ -52,16 +52,18 @@ To go from one to the other you can use the following website:
 
 ### Part 2 ###
 
-Validar el JSON en un “parser” online, por ejemplo:
+Validate the JSON in an online "parser", for example:
 [http://json.parser.online.fr](Link URL)
-Si da algún error corregirlo.
+If you get an error, correct it.
 
-### Apartado 3 ###
+### Part 3 ###
 
-Escribir dos programas en Python para enviar el JSON como “payload” de un mensaje MQTT, recibirlo en otro terminal y escribir sus campos por pantalla.
-Se puede escribir el JSON directamente y mandarlo como payload, o crear un diccionario en Python, pasarlo a JSON con json.dumps, y enviarlo.
+Write two programs in Python and execute them in different terminals:
+* One to send the JSON as "payload" of an MQTT message
+* Another one to receive it and write its fields on the screen.
+You can write the JSON directly and send it as a payload, or create a dictionary in Python, pass it to JSON with json.dumps, and send it. Try both ways.
 
-Nota.- A la hora de decodificar, en Python 3 hay que usar “.decode('utf-8'))”. Ejemplo:
+Note.- When decoding, in Python 3 you must use ".decode ('utf-8'))". Example:
 
 ```
 #!python

@@ -1,43 +1,36 @@
-# Presentación #
+# Introduction #
 
-En ciencias de la computación, la serialización (o marshalling en inglés) consiste en un proceso de codificación de un objeto en un medio de almacenamiento (como puede ser un archivo, o un buffer de memoria) con el fin de transmitirlo a través de una conexión en red como una serie de bytes o en un formato humanamente más legible como XML o JSON, entre otros. La serialización es un mecanismo ampliamente usado para transportar objetos a través de una red, para hacer persistente un objeto en un archivo o base de datos, o para distribuir objetos idénticos a varias aplicaciones o localizaciones.
+In computer science, serialization (or marshalling) is a process of coding an object in a storage medium (such as a file, or a memory buffer) in order to transmit it through a network connection as a series of bytes or in a humanly more readable format such as XML or JSON, among others. Serialization is a widely used mechanism to transport objects across a network, to store an object in a file or database, or to distribute identical objects to various applications or locations.
 
-Vamos a seguir con el mismo esquema de la práctica 3:
+We will continue with the same scheme of the previous session:
 ![Esquema P3.png](https://bitbucket.org/repo/AbBjrB/images/1976306926-Esquema%20P3.png)
 
-En esta memoria se plantean unos ejercicios que el alumno debe desarrollar durante la sesión. En cualquier caso, **deberán estar terminados para la sesión siguiente**. El material, tanto hardware como software, del que dispone el alumno se describe a continuación.
+In this tutorial various exercises are proposed that the student must develop during the session. In any case, **they must be completed for the next session **. The material, both hardware and software, available to the student is described below.
 
-# Material #
+# Materials#
 ## Hardware ##
-La maqueta inicial para esta asignatura está formada por los siguientes componentes:
+The materials for this subject is formed by the following components:
 
 * Raspberry Pi 3 Model B
 
-* Placa de sensores y actuadores: botones, sensor de temperatura, sensor de apertura, LEDs.
+* Sensor and actuator board: buttons, temperature sensor, opening sensor, LEDs.
 
 ## Software ##
-Se trabajará con RASPBIAN JESSIE WITH PIXEL v4.x.
+We will work with RASPBIAN JESSIE WITH PIXEL v4.x.
 
-# Ejercicio 1: JSON #
+### Part 1 ###
 
-
-En este primer ejercicio vamos a trabajar con JSON.
-
-### Apartado 1 ###
-
-Crear un JSON en Python con valores fijos. Por ejemplo:
-
+Create a JSON in Python with fixed values. For example:
 
 ```
 #!python
 
-{"usuario":"user", "localizacion":"etsidi", "fecha": 1493041425, "medidas":[{"temp:25.2},{"humedad": 54}]}
+{"user":"myuser", "localization":"etsidi", "date": 1493041425, "measurements":[{"temp:25.2},{"humid": 54}]}
 
 ```
 
-Nota.- La fecha se indica con lo que se llama “timestamp”: indica el número de segundos que han pasado desde el “Unix Epoch” (1 de enero de 1970, UTC). 
-En Python se puede obtener con la librería “time” y 
-
+Note.- The date is indicated by what is called "timestamp": it indicates the number of seconds that have passed since the "Unix Epoch" (January 1, 1970, UTC).
+In Python it can be obtained with the "time" library and
 
 ```
 #!python
@@ -45,19 +38,17 @@ En Python se puede obtener con la librería “time” y
 time.time()
 ```
 
-
-Para obtener la fecha en un formato más legible, se puede usar la librería “datetime” y la función: 
+To obtain the date in a more readable format, you can use the "datetime" library and the function:
 
 ```python
 
 datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M:%S')
 
 ```
-
-Para pasar de uno a otro se puede usar la siguiente web:
+To go from one to the other you can use the following website:
 [https://www.epochconverter.com](Link URL)
 
-### Apartado 2 ###
+### Part 2 ###
 
 Validar el JSON en un “parser” online, por ejemplo:
 [http://json.parser.online.fr](Link URL)

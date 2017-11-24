@@ -226,78 +226,22 @@ print(f.read().decode('utf-8'))
 
 Check it has been deleted.
 
-# Ejercicio 5 (Para entregar) # 
+**## Home exercise ##
 
-Escribir un programa que reciba los datos del servidor, y borre el más antiguo (dejando siempre al menos un dato en el servidor).
-
-# Instalación del servidor #
+Write a program that receives data from the server, and delete the oldest one (always leaving at least one data on the server).**
 
 
-Aquellos que lo deseen se pueden instalar el servidor en su propia Raspberry Pi. Para ello se proporcionan los ficheros necesarios en el repositorio. Estamos usando una librería llamada “Eve”.
-Para montar el servidor hay que instalar EVE y Mongodb.
+# EXERCISE 3: CARRIOTS #
 
-- MONGO
-
-
-```
-#!bash
-
-sudo apt-get update
-sudo apt-get install mongodb
-sudo mkdir -p /data/db
-sudo chown -R `id -un` /data/db
-mongodb
-```
-Si da error diciendo que ya hay alguien usando el puerto, mirar que proceso es y eliminarlo:
-
-
-```
-#!bash
-
-ps wuax | grep mongo
-```
-
-O también:
-
-
-```
-#!bash
-
-sudo netstat -tulpn | grep :27017 (o el puerto que sea)
-```
-
-
-```
-#!bash
-
-sudo kill ps_number
-```
-
-
-- EVE-PYTHON
-
-
-```
-#!bash
-
-sudo pip install eve
-```
-
-
-
-# CARRIOTS #
-
-Consultar la API de carriots:
+Check the Carriots API:
 [https://www.carriots.com/documentation/api/data_management#](Link https://www.carriots.com/documentation/api/data_management#)
 
-# Ejercicio 6: POST en Carriots #
+## POST in Carriots ##
 
+As we did with the our server, we will use "urllib" to send data to our Carriots account. For this we need to create an account and create a device. We also need the KEY API and the device ID, which we will obtain in the Carriots website:
+My Settings> My Account> Full Privileges Apikey
 
-Tal y como hicimos con el servidor anterior, usaremos “urllib” para mandar datos a nuestra cuenta de Carriots. Para ello necesitaremos crearnos una cuenta y crearnos un dispositivo. Además necesitamos la API KEY y el ID del dispositivo, que obtendremos a través de la web de Carriots:
-My Settings > My Account > Full Privileges Apikey
-
-Para ello usaremos las siguientes instrucciones:
-
+For this we will use the following instructions:
 
 ```
 #!python
@@ -309,36 +253,36 @@ import urllib.parse
 import json
 import time
 
-# URL proporcionada por Carriots para enviar datos
+# Carritos URL to send data streams
 api_url = http://api.carriots.com/streams
 
-# ID de nuestro dispositivo (de la forma algo@user.user)
+# ID of our device (something like algo@user.user)
 device = "*******"
 
-# La APIKEY de cada uno
+# YOUR APIKEY
 api_key = "8574875bv7b480bv748075”
 
-# El tipo de contenido que vamos a mandar, en nuestro caso JSON
+# Content type: JSON
 content_type = "application/json"     
 
-# La fecha/hora en formato timestamp
+# Date: timestamp
 timestamp = int(time.time())
 
-# Los datos que vamos a subir. Podemos seguir el mismo schema que antes o utilizar uno cualquie-ra
+# Data (you can change it if you want)
 mydata = {'tipo': 'temp',
       'identificador': 't003',
       'ciudad': 'Segovia',
       'fecha': 'hoy',
       'valor': 30}
 
-# Los parámetros requeridos por Carrios: unos obligatorios y otros opcionales
+# Required (and optional) parameters
 params = {"protocol": "v2",
               "device": device,
               "at": timestamp,
               "data": mydata}
 binary_data = json.dumps(params).encode('ascii')
 
-# La cabecera, imprescindible el APIKEY
+# HEADER (do not forget the APIKEY)
 header = {"User-Agent": "raspberrycarriots", "Content-Type": content_type,"carriots.apikey": api_key}
 
 req = urllib.request.Request(api_url,binary_data,header)
@@ -346,12 +290,12 @@ f = urllib.request.urlopen(req)
 print(f.read().decode('utf-8'))
 ```
 
-Mandar un par de mensajes para tener datos en la cuenta.
+Send a couple of messages to have data in the account.
 
-# Ejercicio 7: GET en Carriots #
+## GET in Carriots ##
 
-Podemos hacer peticiones a Carriots para recibir datos de proyectos, servicios o dispositivos. Eso sí, siempre necesitaremos indicar nuestra API KEY.
-Ejemplo de petición de dispositivos (http://api.carriots.com/devices/):
+We can make requests to Carriots to receive data about projects, services or devices. Of course, we will always need to indicate our API KEY.
+Example of device request (http://api.carriots.com/devices/):
 
 
 ```
@@ -370,9 +314,7 @@ data=json.loads(f.read().decode('utf-8'))
 print(json.dumps(data,indent=4,sort_keys=True))
 ```
 
-
-Si queremos mostrar los datos en vez de los dispositivos, debemos usar:
-
+If we want to show the data instead of the devices, we should use:
 
 ```
 #!python
@@ -380,9 +322,7 @@ Si queremos mostrar los datos en vez de los dispositivos, debemos usar:
 api_url = http://api.carriots.com/streams
 ```
 
-
-Podemos usar parámetros para limitar el número de elementos recibidos (“max”) o el orden (“order”):
-
+We can use parameters to limit the number of received elements ("max") or the order ("order"), -1 means reverse order:
 
 ```
 #!python
@@ -390,99 +330,24 @@ Podemos usar parámetros para limitar el número de elementos recibidos (“max�
 api_url = "http://api.carriots.com/streams?max=2&order=-1" # To get the 2 most recent streams
 ```
 
+Do tests by accessing the Carriots information of your account.
 
-Haced pruebas accediendo a la información de Carriots de vuestra cuenta.
+## DELETE in Carritos: HOME WORK ##
 
+Use the Delete method to delete data in Carriots.
 
-# Ejercicio 8: DELETE en Carritos (Para entregar) #
+## OPTIONAL: ALERTS by EMAIL ##
 
-Utilizar el método Delete para eliminar datos en Carriots.
+It may be useful to receive a notification by email when an event occurs, for example when a door is opened. We can tell Carriots to send us an email when a message is received.
 
-# Ejercicio 9: Alertas: Mandar un email al recibir un mensaje #
+-Create a device
 
-Puede ser útil recibir un aviso por email cuando ocurra un evento, por ejemplo cuando se abra una puerta. Podemos decirle a Carriots que nos mande un email cuando se reciba un mensaje.
-
--Crear un dispositivo
-
--Crear un Listener, en Rules Management > Wizard Create Listener > Send Email. Seleccionar Device en Entity Type.
+-Create a Listener, in Rules Management > Wizard Create Listener > Send Email. Select Device in Entity Type.
 
 ![Carriots_alert_1.png](https://bitbucket.org/repo/AbBjrB/images/1330064783-Carriots_alert_1.png)
 
--Configurar el email
+-Configure your email
 
 ![Carriots_alert_2.png](https://bitbucket.org/repo/AbBjrB/images/859970132-Carriots_alert_2.png)
 
--Probarlo!
-
-# Ejercicio 10: Alerta cuando se supere un umbral #
-
-En este ejercicio subiremos datos de temperatura a nuestra cuenta de Carriots y crearemos una alerta para que nos mande un email, pero sólo cuando el valor de temperatura supere un umbral.
-
--En el dispositivo correspondiente, añadir una nueva “property” llamada "alarmFired" con el valor "false".
-
-![Carriots_umbral_1.png](https://bitbucket.org/repo/AbBjrB/images/3605470466-Carriots_umbral_1.png)
-
--Supongamos que vamos a mandar datos del tipo {“temp”:21}
-
--Crear un “listener” nuevo, al que esta vez añadiremos los siguientes campos:
-
-- If expression:
-
-```
-#!python
-
-context.data.temp.toBigDecimal() > 25
-```
-
- 
-- Then expression:
-
-```
-#!python
-
-import com.carriots.sdk.Device;
-import com.carriots.sdk.utils.Email;
-
-
-def device = Device.find('YOUR DEVICE');
-def alarm = device.device_properties.alarmFired;
-
-if (alarm=="false") {
-  def email = new Email();
-  email.to="YOUR EMAIL";
-  email.message="Alarm. Temp: " +context.data.temp;
- 
-  alarm="true";
-  device.device_properties.alarmFired=alarm;
-  device.update();
-  email.send();
-}
-```
-
- 
-- Else expression:
-
-```
-#!python
-
-import com.carriots.sdk.Device;
-import com.carriots.sdk.utils.Email;
-
-
-def device = Device.find('YOUR DEVICE');
-def alarm = device.device_properties.alarmFired;
-
-if (alarm=="true") {
-  def email = new Email();
-  email.to="YOUR EMAIL";
-  email.message="End of alarm. Temp: " +context.data.temp;
- 
-  alarm="false";
-  device.device_properties.alarmFired=alarm;
-  device.update();
-  email.send();
-}
-```
-
-
--Probarlo!
+-Test it!

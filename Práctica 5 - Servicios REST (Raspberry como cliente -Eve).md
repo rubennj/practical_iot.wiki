@@ -104,11 +104,11 @@ in the form provided by Postman.
 ![REST_Postman_patch1.png](https://bitbucket.org/repo/AbBjrB/images/3874536755-REST_Postman_patch1.png)
 
 
-# Ejercicio 2: Python- urllib #
-
-## Part 2.1 - Get##
+# Exercise 2: Python- urllib #
 
 Next we will do the same but in one of our programs in Python. For this we will use the library "urllib".
+
+## Part 2.1 - Get##
 
 Below is a program to obtain the resources:
 
@@ -147,86 +147,84 @@ Run the program and check that what we get is the same as we see through the bro
 
 ## Part 2.1 - POST ##
 
-Ahora lo que vamos a hacer es subir un recurso. El recurso tiene que estar formado por: ciudad, iden-tificador, tipo, fecha y valor. El tipo puede ser: temp, hum o ilu. La fecha (datetime) puede ser timestamp o formato “D, d M Y H:i:s GMT” (“Tue, 02 Apr 2013 10:29:13 GMT”).
+Now what we are going to do is upload a resource. The resource must be formed by: city, identifier, type, date and value. The type can be: temp, hum or ilu. The date should be a string (for example timestamp or date time formatted to "Tue, 02 Apr 2013 10:29:13 GMT").
 
-Añadiremos una cabecera y un cuerpo con los datos.
-
+We will add a header and a body with the data.
 
 ```
 #!python
 
+# Content is JSON UTF-8
 headers = {'Content-type': 'application/json; charset=utf-8'}
-# Indicamos que el contenido va a ser json UTF-8
 
+# Values to be sent
 params = {"tipo": "temp",
       "identificador": "t002",
       "ciudad": "madrid",
       "fecha": "Mon, 09 May 2016 21:29:13 GMT",
       "valor": 30}
-#Indicamos los valores que vamos a mandar
 
-#Si queremos incluir la hora local, podemos hacerlo con:
+# For the time we can use:
 # fecha_actual = datetime.datetime.now().strftime('%a, %d %b %Y %H:%M:%S GMT')
-# e igualar "fecha" = fecha_actual
+# and assign "fecha" = fecha_actual
 
+# JSON encoding
 binary_data = json.dumps(params).encode('ascii')
-# Lo codificamos en JSON
 
+# Make the request
 req = urllib.request.Request(api_url,binary_data,headers)
-# Realizamos la petición de la forma URL, datos, cabecera.
 ```
 
 ## Part 2.1 - PATCH ##
 
-A continuación, vamos a modificar un recurso existente (por ejemplo un valor de temperatura). Para indicar que vamos a modificar un recurso existente usamos PATCH. Notar que sólo podemos modificar un ítem del recurso, no todo el recurso. Para ello necesitamos el ID del recurso, y el etag (de manera que no podemos borrar por accidente).
-
+Next, we are going to modify an existing resource (for example, a temperature value). To indicate that we are going to modify an existing resource we use PATCH. Note that we can only modify one item of the resource, not the entire resource. For this we need the resource ID, and the etag (so we can not change it by accident).
 
 ```
 #!python
 
+# URL incluyes the resource ID in this case.
 api_url = "http://127.0.0.1:5000/medida/5910a757a67fff063bc8d6ff"
-# En este caso la URL incluye el ID del recurso a modificar.
 
 params = {"valor": 13}
 binary_data = json.dumps(params).encode('ascii')
 
 req = urllib.request.Request(api_url,binary_data)
 
-#Esta es otra forma de añadir la cabecera:
+# Another way to add the header params.
 req.add_header('If-Match','64761e90aca2c752a7a2aba550f089819842929b')
-# If-Match quiere decir que el etag coincida
+# If-Match means that the etag matches the value
 
 req.add_header('Content-type','application/json; charset=utf-8')
 
+# PATCH method
 req.get_method = lambda: "PATCH"
-# En este caso el método es PATCH
+
 f = urllib.request.urlopen(req)
 ```
 
-Comprobar en el navegador que hemos cambiado el valor de temperatura.
+Check in the browser that we have changed the temperature value.
 
 ## Part 2.1 - DELETE##
 
-En este caso vamos a borrar un recurso.
-
+Now we are going to delete a resource.
 
 ```
 #!python
 
+# URL incluyes the resource ID in this case.
 api_url = "http://127.0.0.1:5000/medida/59108e18a67fff063bc8d6fe"
-# En este caso la URL incluye el ID del recurso a borrar.
 
 req = urllib.request.Request(api_url)
 
+# etag is needed
 req.add_header('If-Match','eb2f468381f0901c51b3f3528a20e80168d0a0cd')
-# Igual que antes necesitamos el etag.
 
 req.get_method = lambda: "DELETE"
 f = urllib.request.urlopen(req)
 print(f.read().decode('utf-8'))
 ```
 
-Comprobar que se ha borrado.
+Check it has been deleted.
 
 # Ejercicio 5 (Para entregar) # 
 

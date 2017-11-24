@@ -5,7 +5,7 @@ In this way, our Raspberry will be able to upload the data obtained from its ent
 
 ![REST_Estructura.png](https://bitbucket.org/repo/AbBjrB/images/3925934991-REST_Estructura.png)
 
-## Exercise 1 ##
+# Exercise 1 #
 
 In first place we are going to create our own REST server in our Raspberry Pi. For that purpose we will the librar "Eve". The files to run the server (setting.py and api.py) are provided to you.
 
@@ -103,32 +103,14 @@ in the form provided by Postman.
 
 ![REST_Postman_patch1.png](https://bitbucket.org/repo/AbBjrB/images/3874536755-REST_Postman_patch1.png)
 
-# Ejercicio 0: http #
 
-Navegar por los recursos:
+# Ejercicio 2: Python- urllib #
 
-http://ip_address:5000/
+## Part 2.1 - Get##
 
-http://ip_address:5000/medida/
+Next we will do the same but in one of our programs in Python. For this we will use the library "urllib".
 
-http://ip_address:5000/medida/una_medida_cualquiera/
-
-
-# Ejercicio 1: Postman #
-
-* Identificar qué son los distintos parámetros de “Postman”: headers, body, methods, etc. 
-
-* Subir un recurso y modificarlo posteriormente. 
-
-* Indicar cuál es el identificador único del recurso.
-
-
-# Ejercicio 2: Python - urllib - GET #
-
-A continuación vamos a hacer lo mismo pero en uno de nuestros programas en Python. Para ello va-mos a utilizar la librería “urllib”. 
-
-A continuación, se muestra un programa para obtener los recursos:
-
+Below is a program to obtain the resources:
 
 ```
 #!python
@@ -141,30 +123,29 @@ import json
 import sys
 import time
 
-# Leemos la URL de la line de comandos,ej.: python3 ./demo-get.py http://127.0.0.1:5000/medida
+# Read URL from the command line, ej.: python3 ./demo-get.py http://127.0.0.1:5000/medida
 api_url = sys.argv[1]
 
-# Creamos un request con la URL
+# Create a URL request
 req = urllib.request.Request(api_url)
 
-# Normalmente es necesario indicar el método que vamos a isar: GET, POST, DELETE, etc.
-#req.get_method = lambda: "DELETE"
+# Normally you have to specify the method you are going to use: GET, POST, DELETE, etc. 
+# Not necessary for GET
+#req.get_method = lambda: "GET"
 
-# Realizamos la petición
+# Make the request
 f = urllib.request.urlopen(req)
 
-# Imprimimos el resultado
+# Print the message received
 data=json.loads(f.read().decode('utf-8'))
 print(json.dumps(data,indent=4,sort_keys=True))
-# Para que salgan los acentos correctamente añadir ensure_ascii=False
+
+# For accents add ensure_ascii=False
 #print(json.dumps(data,indent=4,sort_keys=True,ensure_ascii=False))
 ```
+Run the program and check that what we get is the same as we see through the browser/Postman.
 
-Ejecutar el programa y comprobar que lo que obtenemos es lo mismo que vemos a través del navegador.
-
-# Ejercicio 3: Python - urllib  - POST y PATCH #
-
-## POST ##
+## Part 2.1 - POST ##
 
 Ahora lo que vamos a hacer es subir un recurso. El recurso tiene que estar formado por: ciudad, iden-tificador, tipo, fecha y valor. El tipo puede ser: temp, hum o ilu. La fecha (datetime) puede ser timestamp o formato “D, d M Y H:i:s GMT” (“Tue, 02 Apr 2013 10:29:13 GMT”).
 
@@ -195,7 +176,7 @@ req = urllib.request.Request(api_url,binary_data,headers)
 # Realizamos la petición de la forma URL, datos, cabecera.
 ```
 
-## PATCH ##
+## Part 2.1 - PATCH ##
 
 A continuación, vamos a modificar un recurso existente (por ejemplo un valor de temperatura). Para indicar que vamos a modificar un recurso existente usamos PATCH. Notar que sólo podemos modificar un ítem del recurso, no todo el recurso. Para ello necesitamos el ID del recurso, y el etag (de manera que no podemos borrar por accidente).
 
@@ -224,7 +205,7 @@ f = urllib.request.urlopen(req)
 
 Comprobar en el navegador que hemos cambiado el valor de temperatura.
 
-# Ejercicio 4: Python - urllib -  DELETE #
+## Part 2.1 - DELETE##
 
 En este caso vamos a borrar un recurso.
 

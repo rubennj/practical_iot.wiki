@@ -61,7 +61,7 @@ datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M:%S')
 
 ```
 To go from one to the other you can use the following website:
-[https://www.epochconverter.com](Link URL)
+[https://www.epochconverter.com](https://www.epochconverter.com)
 
 ### Part 2 ###
 

@@ -1,19 +1,18 @@
-# Presentación #
+# Introduction #
 
-El objetivo de esta sesión práctica es familiarizarse con los servicios REST y con la librería de python “urllib” para publicar y consumir datos a través del protocolo http.
-De esta manera, nuestra Raspberry podrá subir los datos obtenidos de sus entradas a un servidor REST. Estos datos podrán ser consultados fácilmente a través de cualquier navegador / aplicación.
+The objective of this practical session is to become familiar with the REST services and with the python library "urllib" to publish and consume data through the http protocol.
+In this way, our Raspberry will be able to upload the data obtained from its entries to a REST server. This data can be easily accessed through any browser / application.
 
 ![REST_Estructura.png](https://bitbucket.org/repo/AbBjrB/images/3925934991-REST_Estructura.png)
 
-Para conseguir tener este esquema, se plantean unos ejercicios que debe desarrollar el alumno durante la sesión. El material, tanto hardware como software, del que dispone el alumno se describe a continuación.
+## Exercise 1 ##
 
-## Descripción del servidor ##
+In first place we are going to create our own REST server in our Raspberry Pi. For that purpose we will the librar "Eve". The files to run the server (setting.py and api.py) are provided to you.
 
-Se ha montado un servidor REST en la URL que se indicará en clase. Se ha diseñado para soportar el siguiente ‘schema’ JSON:
+The server has been design to use this JSON scheme (included in the settings.py file):
 
 ```
 #!json
-
 {
     'ciudad': {
         'type': 'string',
@@ -38,58 +37,69 @@ Se ha montado un servidor REST en la URL que se indicará en clase. Se ha diseñ
     	'required': True,
     }
 }
+```
+
+In order to execute it, run in different terminals:
+
+```
+#!bash
+
+# Run the mongo db
+> mongod
+
+# Run Eve Server
+> Python api.py
 
 ```
 
-Si introducimos la URL en un navegador, podemos acceder directamente a los datos en XML:
+Now the server is running. If we enter our URL in a browser (127.0.0.1:5000 or our_IP:5000), we can directly access the data in XML:
 
 ![REST_url1.png](https://bitbucket.org/repo/AbBjrB/images/1316359717-REST_url1.png)
 
-Y navegar por los recursos almacenados (/medida/  y /medida/t001/):
+And navigate the resources available (if any): /medida/ and /medida/t001/
 
 ![REST_url2.png](https://bitbucket.org/repo/AbBjrB/images/3441156978-REST_url2.png)
 
 ![REST_url3.png](https://bitbucket.org/repo/AbBjrB/images/2361575277-REST_url3.png)
 
-A este servidor se puede acceder mediante los comandos GET, POST, DELETE, etc.
-
 ## Postman ##
 
-Para probarlo, vamos a utilizar una extensión de “Chrome” llamada “Postman”. Se instala directamente desde las extensiones de “Chrome” (o en la Raspberry Pi, “Chromium”).
+This server can be accessed through the commands GET, POST, DELETE, etc.
 
-Ejemplos con “Postman” para obtener, añadir y modificar recursos:
+To prove it, we are going to use a "Chrome" extension called "Postman". It is installed directly from the "Chrome" extensions (or in the Raspberry Pi, "Chromium").
 
-- Obtener (método GET): introducimos la URL y le damos a send.
+Examples with "Postman" to obtain, add or modify resources:
+
+- Get (GET method): enter the URL and click send.
 
 ![REST_Postman_get1.png](https://bitbucket.org/repo/AbBjrB/images/130239067-REST_Postman_get1.png)
 
 ![REST_Postman_get2.png](https://bitbucket.org/repo/AbBjrB/images/4125724642-REST_Postman_get2.png)
 
-- Añadir (método POST): Aquí es necesario añadir una cabecera para indicar el formato de lo que vamos a mandar, en este caso JSON: 'Content-Type: application/json'
+- Add (POST method): Here it is necessary to add a header to indicate the format of what we are going to send, in this case JSON: 'Content-Type: application/json'
 
 ![REST_Postman_post1.png](https://bitbucket.org/repo/AbBjrB/images/1470396565-REST_Postman_post1.png)
 
-Y luego indicar los datos, bien en raw:
+And then specify the data, either in RAW format:
 
 ![REST_Postman_post2.png](https://bitbucket.org/repo/AbBjrB/images/2558615744-REST_Postman_post2.png)
 
-Bien gracias al formulario (x-www-form-urlencoded en este caso):
+or thanks to the form (x-www-form-urlencoded in this case):
 
 ![REST_Postman_post3.png](https://bitbucket.org/repo/AbBjrB/images/3196669872-REST_Postman_post3.png)
 
-- Borrar (método DELETE): para borrar un ítem tenemos que utilizar el campo “id” y el campo “etag”, para asegurarnos de que no lo borramos por accidente. Para ello, en la URL añadiremos el “id” (ip:5000/medida/id). Y añadiremos un campo en la cabecera: IF-Match = etag. El etag lo obtenemos haciendo un GET, o nos lo devuelve cada vez que hacemos un POST.
+- Delete (DELETE method): to delete an item we have to use the "id" field and the "etag" field, to make sure we do not delete it by accident. For this, in the URL we will add the "id" (ip:5000/medida/id). And we will add a field in the header: IF-Match = etag. We get the etag by doing a GET, or we get directly every time we make a POST.
 
 ![REST_Postman_delete1.png](https://bitbucket.org/repo/AbBjrB/images/3452752153-REST_Postman_delete1.png)
 
-- Modificar (método PATCH): finalmente, si queremos modificar un campo, podemos usar el método PATCH. Para ello usaremos las cabeceras “If-Match” y “Content-Type” igual que hemos hecho anteriormente, y en “body” añadiremos los parámetros que queramos modificar, por ejemplo:
+- Modify (PATCH method): finally, if we want to modify a field, we can use the PATCH method. For this we will use the headers "If-Match" and "Content-Type" as we have done previously, and in "body" we will add the parameters that we want to modify, for example:
 
 ```
 #!JSON
 
 {“valor”: 11}
 ```
-
-A través del formulario integrado de “Postman”.
+in the form provided by Postman.
 
 ![REST_Postman_patch1.png](https://bitbucket.org/repo/AbBjrB/images/3874536755-REST_Postman_patch1.png)
 
@@ -295,18 +305,6 @@ sudo pip install eve
 ```
 
 
-Para ejecutar, en terminales separados:
-
-```
-#!bash
-
-# Lanzar la base de datos si no está ya lanzada
-> mongod
-
-#Lanzar Eve
-> Python api.py
-
-```
 
 # CARRIOTS #
 

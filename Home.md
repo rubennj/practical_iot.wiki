@@ -27,6 +27,7 @@ The course is divided in several sessions. For each session you will have a theo
 * [Session 7 - Session 7 - Concurrent Programming and Synchronization](Session 7 - Concurrent Programming and Synchronization)
 * [Session 8 - MQTT](Session 8 - MQTT)
 * [Session 9 - Serialization](Session 9 - Serialization)
+* [Session 10 - REST Services](Session 10 - REST Services)
 
 # Examples of course projects from other students #
 

@@ -31,7 +31,7 @@ Se ha montado un servidor REST en la URL que se indicará en clase. Se ha diseñ
         'allowed': ["temp", "hum", "ilu"],
     },
     'fecha': {
-        'type': 'datetime',
+        'type': 'string',
     },
     'valor': {
     	'type': 'float',

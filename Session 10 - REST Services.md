@@ -1,5 +1,7 @@
 # Introduction #
 
+https://www.dropbox.com/s/cpirmdb1ik4n2wx/Session10.zip?dl=0
+
 The objective of this practical session is to become familiar with the REST services and with the python library "urllib" to publish and consume data through the http protocol.
 In this way, our Raspberry will be able to upload the data obtained from its entries to a REST server. This data can be easily accessed through any browser / application.
 

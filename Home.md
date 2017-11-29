@@ -28,6 +28,7 @@ The course is divided in several sessions. For each session you will have a theo
 * [Session 8 - MQTT](Session 8 - MQTT)
 * [Session 9 - Serialization](Session 9 - Serialization)
 * [Session 10 - REST Services](Session 10 - REST Services)
+* [Session 11 - REST Services II](Session 11 - REST Services II)
 
 # Examples of course projects from other students #
 

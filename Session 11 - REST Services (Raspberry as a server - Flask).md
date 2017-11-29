@@ -1,4 +1,6 @@
-# Presentación #
+# REST Services (Raspberry as a server - Flask) #
+
+## Introduction ##
 
 El objetivo de esta última práctica es programar un servidor REST que se comunique con nuestra maqueta y pueda leer el valor de cada uno de los componentes (temperatura, sensor de proximidad, etc.) e interactuar sobre los mismos (encender LED, activar botón, tomar fotografía, ...).
 

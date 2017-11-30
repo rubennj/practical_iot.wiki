@@ -1,5 +1,7 @@
 # REST Services (Raspberry as a server - Flask) #
 
+[PRESENTATION (PDF)](Link URL)
+
 ## Introduction ##
 
 The objective of this last practice is to program a REST server that communicates with the demo board and can read the value of each of the components (temperature, proximity sensor, etc.) and interact over them (turn on LED, activate button, take a picture, ...).
@@ -117,7 +119,7 @@ def getPin(pin):
 
 Test the service with Postman. URL: http://IP:8080/board/pin/22
 
-# POST Method to switch on a LED #
+# POST method to switch on a LED #
 
 Import the library **request** to pass the parameter (value of the LED). Copy the code and modify the case **else** to switch on/off an LED:
 

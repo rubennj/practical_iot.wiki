@@ -2,28 +2,28 @@
 
 ## Introduction ##
 
-El objetivo de esta última práctica es programar un servidor REST que se comunique con nuestra maqueta y pueda leer el valor de cada uno de los componentes (temperatura, sensor de proximidad, etc.) e interactuar sobre los mismos (encender LED, activar botón, tomar fotografía, ...).
+The objective of this last practice is to program a REST server that communicates with the demo board and can read the value of each of the components (temperature, proximity sensor, etc.) and interact over them (turn on LED, activate button, take a picture, ...).
 
-Se va a utilizar Flask ([http://flask.pocoo.org/](http://flask.pocoo.org/)), un microframework para Python que nos permite crear nuestros servicios web RESTful.
+We will use Flask ([http://flask.pocoo.org/](http://flask.pocoo.org/)), a microframework for Python that allows to create our RESTful web services.
 
-Además, en esta práctica, vamos a ver dos cosas adicionales:
+Also, in this practice, we will see two additional things:
 
-* cómo utilizar **templates** en Python con **[Jinja2](jinja.pocoo.org)** para poder mostrar HTML completas.
-* cómo utilizar la librería **[logging](https://docs.python.org/2/howto/logging.html)** para hacer un log de nuestra aplicación.
+* how to use **templates** in Python with **[Jinja2](jinja.pocoo.org)** to be able to show complete HTML pages.
+* how to use the logging **[logging](https://docs.python.org/2/howto/logging.html)** to make a log of our application.
 
-El esquema es el siguiente:
+The scheme would be the following:
 
 ![Captura de pantalla 2017-05-16 a las 9.39.41.png](https://bitbucket.org/repo/AbBjrB/images/3799496610-Captura%20de%20pantalla%202017-05-16%20a%20las%209.39.41.png)
 
-Como se ve en el esquema, como objetivo final se plantea integrar lo visto en las anteriores sesiones. Por un lado, se propone crear un thread que se encargue de monitorizar los datos de nuestra placa cada cierto tiempo (tal y como se vio en la sesión 2) y que se encargue de enviar tales datos a la plataforma IoT carriots (visto en la anterior sesión).
+As it is shown in the scheme, the final objective is to integrate what we saw in the previous sessions. On the one hand, it is proposed to create a thread that is responsible for monitoring the data of our board every so often and that is responsible for sending such data to the platform IoT Carriots (seen in the previous session).
 
-En esta práctica se describen los pasos para crear la aplicación Flask. El resto se deja como ejercicio propuesto al alumno.
+This practice describes the steps to create the Flask application. The rest is left as an exercise proposed to the student.
 
-¡Comencemos!
+Let's start!
 
-# Mi primera aplicación con Flask #
+# My first Flask application #
 
-Instalar Flask en la Raspberry PI es muy sencillo con el instalador pip:
+Installing Flask on the Raspberry PI is very simple with the pip installer:
 
 ```
 #!python
@@ -31,7 +31,7 @@ Instalar Flask en la Raspberry PI es muy sencillo con el instalador pip:
 $pip install flask
 ```
 
-Crear el fichero api-cyp.py con el siguiente código:
+Create the api.py file with the following code:
 
 ```
 #!python
@@ -41,46 +41,46 @@ import datetime
 
 app = Flask(__name__)
 
-@app.route("/maqueta")
+@app.route("/board")
 def hello():
    now = datetime.datetime.now()
    timeString = now.strftime("%Y-%m-%d %H:%M")
-   return "Hello maqueta! Hora del servidor: " + timeString
+   return "Hello board! Server time: " + timeString
 
 if __name__ == "__main__":
    app.run(host='0.0.0.0', port=8080, debug=True)
 ```
 
-Ejecutar la aplicación flask:
+Run the Flask application:
 
 ```
 #!cmd
 
-$python3 api-cyp.py 
+$python3 api.py 
 
 ```
-Probar con Postman el servicio. Es un método GET (por defecto) y la URL: http://IP:8080/maqueta
+Test the service with Postman. This is a GET method (by default) and the URL: http://IP:8080/board
 
-# Librería Jinja2 para mostrar HTML #
+# Library Jinja2 to show the HTML #
 
-Se va utilizar la librería Jinja2 para incrustar el código Python en una página HTML.
+The Jinja2 library will be used to embed the Python code in an HTML page.
 
-Para ello, importa la librería render_template. Modifica el archivo anterior:
+To do this, import the render_template library. Modify the previous file like this:
 
 ```
 #!python
 
-@app.route("/maqueta")
+@app.route("/board")
 def hello():
    now = datetime.datetime.now()
    timeString = now.strftime("%Y-%m-%d %H:%M")
    templateData = {
-      'title' : 'Hello maqueta!',
+      'title' : 'Hello board!',
       'time': timeString
       }
    return render_template('main.html', **templateData)
 ```
-El fichero main.html es el siguiente:
+The main.html file is the following:
 ```
 #!html
 
@@ -96,53 +96,53 @@ El fichero main.html es el siguiente:
 </html>
 ```
 
-# Método GET para obtener el estado de un LED #
+# GET method to obtain the state of a LED #
 
-Copia el código y modifica el caso else para obtener el estado de un LED pasado en la URL:
+Copy the code and modify the case else to obtain the state of a LED passed in the URL:
 
 ```
 #!python
 
-@app.route("/maqueta/pin/<int:pin>", methods=['GET'])
+@app.route("/board/pin/<int:pin>", methods=['GET'])
 def getPin(pin):
    try:
       GPIO.setup(pin, GPIO.IN)
       if GPIO.input(pin) == True:
          return "Pin number " + str(pin) + " is high!"
-      # COMPLETA CODIGO CASO else
+      # COMPLETE CODE CASE else
 
    except:
       return "There was an error reading pin " + str(pin) + "."
 ```
 
-Probar con Postman el servicio. URL: http://IP:8080/maqueta/pin/22
+Test the service with Postman. URL: http://IP:8080/board/pin/22
 
-# Método POST para encender un LED #
+# POST Method to switch on a LED #
 
-Importa la librería request para pasar el parámetro (valor del led). Copia el código y modifica el caso else para encender/apagar un LED:
+Import the library **request** to pass the parameter (value of the LED). Copy the code and modify the case **else** to switch on/off an LED:
 
 ```
 #!python
 @app.route("/maqueta/pin/<int:pin>", methods=['POST'])
 def setPin(pin):
 	value = request.form['value']
-	# value puede ser 0 o 1 para establecerlo a bajo/alto
+	# value can be 0 or 1 to set to high/low
 	try:
 		GPIO.setup(pin, GPIO.OUT)
 		if int(value) == 1:
 			GPIO.output(pin, True)
-		# COMPLETAR CODIGO CASO else
+		# COMPLETE CODE CASE else
 
 		return "OK"
 	except:
 		return "There was an error setting pin " + str(pin) + " to ." + str(value)
 
 ```
-Probar con Postman el servicio. URL: http://IP:8080/maqueta/pin/22 y pasar en el body el parámetro value con 0 ó 1.
+Test the service with Postman. URL: http://IP:8080/board/pin/22 and pass in the body the parameter value with 0 or 1.
 
-# Librería para enviar JSON #
+# Library to send JSON #
 
-Importa la librería jsonify. La manera de devolver un JSON es la siguiente:
+Import the library **jsonify**. The way to return a JSON is as follows:
 
 ```
 #!python
@@ -155,14 +155,15 @@ Importa la librería jsonify. La manera de devolver un JSON es la siguiente:
 
 # Logging #
 
-En primer lugar, para utilizar la librería logging hay que hacer el import correspondiente. Se va a utilizar un fichero de log, con un formato específico y configurado para que rote cuando alcance un tamaño máximo:
+First, to use the library **logging* you have to make the corresponding import. A log file will be used, with a specific format and configured to rotate when it reaches a maximum size:
+
 ```
 #!python
 import logging
 from logging.handlers import RotatingFileHandler
 ```
 
-Añadir el siguiente código:
+Add the following code:
 ```
 #!python
 if __name__ == "__main__":
@@ -175,4 +176,4 @@ if __name__ == "__main__":
    app.run(host='0.0.0.0', port=8080, debug=True)
 
 ```
-Finalmente, añadir las llamadas a app.logger.método('...') donde corresponda y ver que los mensajes de log salen por consola y se graban en el fichero.
+Finally, add the calls to app.logger.method('...') where appropriate and see that the log messages are output by console and recorded in the file.

@@ -157,7 +157,7 @@ Import the library **jsonify**. The way to return a JSON is as follows:
 
 # Logging #
 
-First, to use the library **logging* you have to make the corresponding import. A log file will be used, with a specific format and configured to rotate when it reaches a maximum size:
+First, to use the library **logging** you have to make the corresponding import. A log file will be used, with a specific format and configured to rotate when it reaches a maximum size:
 
 ```
 #!python

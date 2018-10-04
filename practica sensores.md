@@ -2,12 +2,12 @@
 The objective of this session is to use the GPIO (General Purpose Inputs Outputs) pins to connect sensors and actuators. As we have previously seen we have several communications ports on our raspberry pi. On this lesson we are going to center on the 40 pin connector which provides digital interfaces to connect custom hardware. 
 At the simplest level, you can think of them as switches that you can turn on and off, if they are inputs, or that the Pi can turn on and off, if they are output. GPIO can be configured as inputs, outputs or as an alternate functions. Almost all of the GPIO pins have alternate functions (for example, the I2C or SPI are alternate functions). Examples of inputs are buttons and examples of outputs are LEDs.
 The gpiozero library have many tools that allow to access to a lot of different inputs and outputs. It has a hierarchical structure where a device can be an input or an output. Then both are divided further more into different categories until the final layer which contains the physical devices. 
- 
+ ![1.png](https://bitbucket.org/repo/kMKX5xR/images/1005674089-1.png)
 # Exercise 1: LED example. #
 In this exercise we are going to get familiar with the use of GPIOZero for LEDs. In particular, we have to write a code that turn a LED during 5 seconds and then turn them off. The LED that should be turn on is the yellow LED is are presented in the available board (see image).
- 
+ ![2.png](https://bitbucket.org/repo/kMKX5xR/images/3761075428-2.png)
 The circuit diagram of this board is also available (see image):
- 
+![3.png](https://bitbucket.org/repo/kMKX5xR/images/3346056504-3.png)
 First you will need to import the modules and libraries needed to control the GPIO pins on the Raspberry Pi.
 
 ```
@@ -29,7 +29,7 @@ We should use the functions on() and off() to turn on and off  the LED. Sleep co
 # Exercise 2: Light Sensor Example. #
 In this exercise we are going to get familiar with the use of GPIOZero for LightSensor. In particular, we have to write a code that read continuously a LDR signal and print each 2 seconds the illumination condition “light” or “dark” depending on if the LDR is higher or lower than the threshold value of the light sensor.
 An LDR is a component that has a (variable) resistance that changes with the light intensity that falls upon it. This allows them to be used in light sensing circuits. This is an analog sensor but we can connect it to a digital pin with the help of a capacitor. The value chosen for the capacitor is 1uF. Please, make sure you have the negative pin of the capacitor in the negative rail.
- 
+ ![4.png](https://bitbucket.org/repo/kMKX5xR/images/2799511337-4.png)
 As the capacitor gradually charges, the voltage that passes through the circuit and to the GPIO pin rises. Once the capacitor is charged to a certain point, it's voltage rises above 2 volts and the Raspberry Pi will sense that GPIO pin is HIGH. If the resistance of the sensor increases, the capacitor will charge more slowly and the circuit will take more time to reach 2 volts. The LRD value given by the library is calculating depending on how long it takes for pin to turn high.
 First you will need to import the modules and libraries needed to control the GPIO pins on the Raspberry Pi.
 
@@ -46,9 +46,9 @@ Now we have to write a code that read continuously a LDR signal and print each 2
 # Pi camera #
 To use a camera in our Raspberry Pi we have two options. First one is to connect a USB camera and the other using a CSI camera. CSI stands for Camera Serial Interface. The new 8-megapixel Pi camera comes in two varieties: a standard visible light camera and an infrared-sensitive camera known as the Pi NoIR. We will use the first one.
  
-
+![5.jpg](https://bitbucket.org/repo/kMKX5xR/images/3329637653-5.jpg)
 First we need to enable the camera interface. After checking the enabled button and pressing Ok the Raspberry needs to reboot in order to load the required modules.
- 
+ ![6.png](https://bitbucket.org/repo/kMKX5xR/images/428673081-6.png)
 To use our camera we are going to use the PiCamera python libraries. You can install them using this command. 
 
 ```
@@ -87,9 +87,9 @@ camera.stop_preview()
 
 The previous example is extracted from the PiCamera libs documentation. You can see more examples on this link.
 http://picamera.readthedocs.io/en/release-1.12/recipes1.html
-Exercise 3: Working with Pi Camera
+# Exercise 3: Working with Pi Camera #
 Now, you should modify previous code to change the contrast of the image to a value of 40 and the brightness to a value of 60. Moreover you should try some effects available for the image acquisition:
- 
+ ![7.png](https://bitbucket.org/repo/kMKX5xR/images/963318847-7.png)
 You can use the following instructions:
 
 ```
@@ -101,11 +101,11 @@ camera.image_effect = Effect
 
 
 
-Exercise 4: Pi Camera and Cloudinary
+# Exercise 4: Pi Camera and Cloudinary #
 To send our images to the cloud we are going to use Cloudianry. Cloudinary is a storage service specialized on images. They provide a python library to easily manage their services. Fist we should install it:
 sudo pip3 install cloudinary
 Second, we need to go to the Cloudinary web (http://cloudinary.com/) to register and get your api key and api secret.
- 
+ ![8.png](https://bitbucket.org/repo/kMKX5xR/images/3624860034-8.png)
 The following example sends an image called foo.jpg to the cloud. 
 Remember to use your personal api key and secret. 
 
@@ -129,7 +129,7 @@ https://cloudinary.com/console/media_library .
 
 Now you should join the camera read code with the cloud storage code to take a picture with the camera and send it to the cloud. 
 
-Raspberry Serial Protocol
+# Raspberry Serial Protocol #
 The 40-pin header provides access 3 different hardware serial ports:
 •	UART
 •	I2C
@@ -149,14 +149,14 @@ SPI was created by Motorola in the late eighties and one of its notable uses is 
 -	SS: Slave Select (often active low, output from master)
 Two possible SPI configurations are showed in the figures, (left) typical SPI configuration (master and three independent slaves) and (right) daisy chain configuration (master and cooperatives states).
  
-OLED monochrome screen
+# OLED monochrome screen #
 We are going to use a small OLED monochrome screen that connects through an SPI bus.
- 
+ ![OLED.jpg](https://bitbucket.org/repo/kMKX5xR/images/2099132434-OLED.jpg)
 To use the SPI port we must enable in the Raspberry Pi configuration program in the same way that we have previously done it for the camera.
- 
+ ![OLED_2.png](https://bitbucket.org/repo/kMKX5xR/images/4167983320-OLED_2.png)
 To connect our display to the raspberry we use the connections shown on the figure. Red wire is 3.3 V and black is ground. The other ones are data connected to de MOSI pin, clock connected to the SPI clock and chips select and reset connected to general purpose pins. 
- 
- 
+ ![OLED 3.png](https://bitbucket.org/repo/kMKX5xR/images/3838161079-OLED%203.png)
+ ![OLED 4.png](https://bitbucket.org/repo/kMKX5xR/images/318001949-OLED%204.png)
 We are going to use a driver from Adafruit to interact with our display. We download it from github using git clone. If we have not installed it previously we can install it with the apt-get command. Then we build and install the driver using the setup.py python script. 
 
 ```

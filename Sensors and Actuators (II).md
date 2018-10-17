@@ -4,6 +4,7 @@ The 40-pin header provides access 3 different hardware serial ports:
 •	UART
 •	I2C
 •	SPI
+
 UART is a computer hardware device for asynchronous serial communication in which the data format and transmission speeds are configurable. The electric signaling levels and methods are handled by a driver circuit external to the UART. A UART is usually an individual (or part of an) integrated circuit (IC) used for serial communications over a computer or peripheral device serial port. UART are formed by 3 fundamental lines: TX, RX y GND connected as follows. A particular characteristic of UART is that it uses TTL (transistor-transistor logic) which makes easier the communication of different devices without adapting voltages levels.
 
 I2C is a serial protocol that uses only 2 bidirectional lines (SDA for data and SCL for clock). It was invented by Philips but other manufacturers have created compatible buses under other designations. It is widely used for attaching lower-speed peripheral to processors and microcontrollers in short-distance, intra-board communication. 

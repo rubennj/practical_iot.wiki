@@ -180,7 +180,7 @@ Exercise 6: Working with Sensor HC-SR04 y OLED
 
 Now you can connect the OLED device and the HC-SR04 sensor to show in the display the distance (in cm) of the sensor to an object. Write the code combining the previous scripts.
 
-
+![OLED_Sensor.jpg](https://bitbucket.org/repo/kMKX5xR/images/3373239108-OLED_Sensor.jpg)
 
 
 
@@ -219,7 +219,7 @@ while True:
  
 ```
 
-# Exercise 6: Working with DC motor #
+# Exercise 7: Working with DC motor #
 
 Please, vary the PWM duty cycle by modifying speed.value from 0.1 to 0.5.
 

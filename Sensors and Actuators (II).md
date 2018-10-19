@@ -91,7 +91,7 @@ Previous code will show a message in the OLED display as presented in the follow
 
 # Exercise 4: Working with OLED #
 
-Now you should modify the code to show a different image, for example, the values of width and height of the display as presented in the following image by blues rectangles. These values are the variables width and height presented in previous code. Thus, you should convert these variables, that are numbers, to string and concatenate them with the strings ‘Width:’ and ‘Height’ respectively.
+Now you should modify the code to show a different image, for example, the values of width and height of the display as presented in the following image. These values are the variables width and height presented in previous code. Thus, you should convert these variables, that are numbers, to string and concatenate them with the strings ‘Width:’ and ‘Height’ respectively.
 To concatenate strings you can use the symbol “+”, as for example, ‘Hell’+’o’ is the same as ‘Hello’. To convert a number (given by the number_variable) to a string you can use 
 
 
@@ -101,7 +101,7 @@ To concatenate strings you can use the symbol “+”, as for example, ‘Hell�
 str(number_variable)
 ```
 
-Moreover, the text must be inside a rectangle. To draw a rectangle, you can use draw.rectangle in a similar way as draw.ellipse in previous code. The new code will show a message in the OLED display as presented in the following image (with rectangles replaced by width and height values):
+Moreover, the text must be inside a rectangle. To draw a rectangle, you can use draw.rectangle in a similar way as draw.ellipse in previous code. The new code will show a message in the OLED display as presented in the following image (please, notice that the presented values can be different for you OLED display):
 ![OLED_Ex2_30.jpg](https://bitbucket.org/repo/kMKX5xR/images/3819879556-OLED_Ex2_30.jpg)
 
 

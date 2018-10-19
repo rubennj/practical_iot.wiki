@@ -1,23 +1,23 @@
 # Raspberry Serial Protocol #
 
 The 40-pin header provides access 3 different hardware serial ports:
-•	UART
-•	I2C
-•	SPI
+* UART
+* I2C
+* SPI
 
 UART is a computer hardware device for asynchronous serial communication in which the data format and transmission speeds are configurable. The electric signaling levels and methods are handled by a driver circuit external to the UART. A UART is usually an individual (or part of an) integrated circuit (IC) used for serial communications over a computer or peripheral device serial port. UART are formed by 3 fundamental lines: TX, RX y GND connected as follows. A particular characteristic of UART is that it uses TTL (transistor-transistor logic) which makes easier the communication of different devices without adapting voltages levels.
 
 I2C is a serial protocol that uses only 2 bidirectional lines (SDA for data and SCL for clock). It was invented by Philips but other manufacturers have created compatible buses under other designations. It is widely used for attaching lower-speed peripheral to processors and microcontrollers in short-distance, intra-board communication. 
 
 The design is a bus with a clock (SCL) and data (SDA) lines with 7-bit addressing. The bus has two roles for nodes: master and slave: 
--	Master node – node that generates the clock and initiates communication with slaves.
--	Slave node – node that receives the clock and responds when addressed by the master.
+* Master node – node that generates the clock and initiates communication with slaves.
+* Slave node – node that receives the clock and responds when addressed by the master.
 
 SPI was created by Motorola in the late eighties and one of its notable uses is the interface with SD memory cards. SPI devices communicate in full duplex mode using a master-slave architecture with a single master. The master device originates the frame for reading and writing. Multiple slave devices are supported through selection with individual slave select (SS) lines. The SPI bus specifies four logic signals: 
--	SCLK: Serial Clock (output from master)
--	MOSI: data output from master
--	MISO: data output from slave
--	SS: Slave Select (often active low, output from master)
+* SCLK: Serial Clock (output from master)
+* MOSI: data output from master
+* MISO: data output from slave
+* SS: Slave Select (often active low, output from master)
 
 # OLED monochrome screen #
 
@@ -86,8 +86,7 @@ disp.display()
 
 Previous code will show a message in the OLED display as presented in the following image:
 
-
-
+![OLED_Ex1_30.jpg](https://bitbucket.org/repo/kMKX5xR/images/851030994-OLED_Ex1_30.jpg)
 
 
 # Exercise 4: Working with OLED #
@@ -103,9 +102,7 @@ str(number_variable)
 ```
 
 Moreover, the text must be inside a rectangle. To draw a rectangle, you can use draw.rectangle in a similar way as draw.ellipse in previous code. The new code will show a message in the OLED display as presented in the following image (with rectangles replaced by width and height values):
-
-
-
+![OLED_Ex2_30.jpg](https://bitbucket.org/repo/kMKX5xR/images/3819879556-OLED_Ex2_30.jpg)
 
 
 # Sensor HC-SR04 #

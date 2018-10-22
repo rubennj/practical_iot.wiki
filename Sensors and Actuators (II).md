@@ -117,7 +117,7 @@ Distance=(34300/2)*Time
 IMPORTANT: The sensor output ECHO is rated 5V. However, the input pin of the Raspberry Pi is rated 3.3V. To avoid damaging the port, we need to use a voltage divider circuit, consisting of two resistors, to lower the sensor output voltage to values the Raspberry Pi can handle. The values for the resistors are 1kOhms for R1 and 2kOhms for R2.
 The connection scheme is as follows:
 
-
+![Sensor.png](https://bitbucket.org/repo/kMKX5xR/images/1378400387-Sensor.png)
 
 
 # Exercise 5: Working with ultrasonic sensor #

@@ -319,7 +319,9 @@ publish(topic, payload, 0, True)
 
 ### Part 6. 
 
-Try to investigate how the "last will" option works. Have a look in the [Mosquitto Web Page](https://mosquitto.org/man/mosquitto_pub-1.html)
+Try to investigate how the "last will" option works. Have a look in:
+[Paho documentation](https://www.eclipse.org/paho/clients/python/docs/)
+[Mosquitto Web Page](https://mosquitto.org/man/mosquitto_pub-1.html)
 
 # Exercise 3: Node-RED#
 

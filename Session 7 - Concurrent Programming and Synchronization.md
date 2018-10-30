@@ -14,7 +14,7 @@ The final goal is to have different threads in the same program that communicate
 
 Two examples of concurrent applications can be found in the folder **session7** of the repository. So, the first step it to test these two examples and try to understand the code and the running.
 
-# Exercise proposed
+# Exercise
 
 The scheme proposed is summarized in the next figure:
 
@@ -22,12 +22,22 @@ The scheme proposed is summarized in the next figure:
 
 To achieve it, the student must develop the following exercise during the session. It is requested:
 
-* Modify the initial code so that the server can respond several clients concurrently, following the scheme shown in the following figure:
+## Part 1: Thread monitor
 
-The access to the board must be done in mutual exclusion, so it has to be protected through critical sections.
+* Add a thread that is responsible for monitoring the temperature on the board every 10 seconds. This monitoring consists of printing the temperature on the screen. **This thread must update the global variable**.
 
-* Add a thread on the server that is responsible for monitoring the data on the board every 10 seconds. This monitoring consists of printing the data on the screen. In addition, this thread must carry out some automated action that combines the components of the board (for example, if it is detected that the magnetic proximity sensor (it could simulate a window) is closed and the temperature is less than 22 degrees, it could switch on a LED (simulating heating)), ...).
+## Part 2: Thread alarm
+
+* Add a thread that is responsible for carrying out some automated action every minute related to the temperature. For example, if the temperature is less than 22 degrees then switch on the red LED (simulating the heating) and if is higher than 28 degrees then switch on the green LED (simulating the air conditioner), etc. **This thread must read the global variable**.
+
+## Part 3: Synchronization
+
+* Synchronize the access by the previous threads to the global variable.
+
+## Part 4: Thread x
+
+* Think another action in parallel and program it through another thread.
 
 # Help
 
-Read the [official documentation of the library threading of Python3](https://docs.python.org/3/library/threading.html).
+If you need a tutorial, please, read the [official documentation of the library threading of Python3](https://docs.python.org/3/library/threading.html).

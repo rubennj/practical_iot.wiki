@@ -129,7 +129,14 @@ The first step is to subscribe to a topic. We select the "MQTT" block in inputs,
 
 The next step is to publish. In the same way, we select a block "MQTT", but this time in Outputs. We configure it. But now we need some "trigger", that is, something that causes the message sending. We can put an "INCJET" block in inputs, which sends a timestamp. Or we can put a block of the raspberry pi ("RPI GPIO" in Raspberry_Pi) so that every time you change an entry a message is automatically sent. You can try with a button.
 
+Remark.- Please note that you can have one terminal with mosquitto or your python program to subscribe to the topic you are publishing to, and verify the message is correct.![Node-RED-Lecture-3-Basic-nodes-and-flows-2.png](https://bitbucket.org/repo/kMKX5xR/images/325771219-Node-RED-Lecture-3-Basic-nodes-and-flows-2.png)
+
+### Part 3 ###
+
+Now use the json block to parse the info you receive:
 ![NodeRED3.png](https://bitbucket.org/repo/AbBjrB/images/655914864-NodeRED3.png)
+
+
 
 ### Part 3 ###
 

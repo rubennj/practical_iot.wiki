@@ -139,9 +139,11 @@ Now use the json block to parse the info you receive:
 
 ![Node-RED-Lecture-3-Basic-nodes-and-flows-2.png](https://bitbucket.org/repo/kMKX5xR/images/325771219-Node-RED-Lecture-3-Basic-nodes-and-flows-2.png)
 
-Then use this information to switch on and off a LED depending on the payload of the message. You may want to use the blocks SWITCH (AND CHANGE and RBE).
+Then use this information to switch on and off a LED depending on the payload of the message. You may want to use the blocks SWITCH.
+
+Create a JSON string and send it throught MQTT. You may want to use the blocks CHANGE, JOIN and RBE.
 
 
-### Part 3 ###
+### Part 4 ###
 
 Continue to investigate with the different possibilities that Node-RED has. For example, those who have twitter, you can send a tweet when an MQTT message arrives.

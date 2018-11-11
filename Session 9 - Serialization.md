@@ -18,7 +18,7 @@ The materials for this subject is formed by the following components:
 ## Software ##
 We will work with RASPBIAN JESSIE WITH PIXEL v4.x.
 
-# Exercises #
+# Exercise 1: JSON and MQTT#
 
 ### Part 1 ###
 
@@ -104,3 +104,33 @@ La temperatura es: 23,9 ºC
 ### Part 6 ###
 
 Create a program that reads the values of the board sensors (temperature and opening), codes them in a JSON and sends them by MQTT. Use the previous functions.
+
+# Exercise 2: Node-RED#
+
+We will use the Node-RED program that comes pre-installed in the latest versions of Raspbian. It is in Programming -> Node-RED.
+
+*Node-RED is a programming tool for wiring together hardware devices, APIs and online services in new and interesting ways. It provides a browser-based editor that makes it easy to wire together flows using the wide range of nodes in the palette that can be deployed to its runtime in a single-click.*
+
+After executing the program a console comes up and loads the environment. When it has finished loading it provides us with the interface URL. Copy the URL in the browser and you're ready to use it.
+What we want to do is something similar to the following picture:
+
+![NodeRED1.png](https://bitbucket.org/repo/AbBjrB/images/3788252681-NodeRED1.png)
+
+From the left side we select the blocks that we want and drag them to the central canvas. Clicking on each block allows us to configure it. When ready, click "deploy" (top right) to execute it.
+
+### Part 1 ###
+
+The first step is to subscribe to a topic. We select the "MQTT" block in inputs, and we configure it with the Server and the topic that we want. To visualize the received data we use a block "DEBUG" of outputs. When we click deploy, every time someone sends something, the message appears on the screen.
+
+![NodeRED2.png](https://bitbucket.org/repo/AbBjrB/images/3303540287-NodeRED2.png)
+
+
+### Part 2 ###
+
+The next step is to publish. In the same way, we select a block "MQTT", but this time in Outputs. We configure it. But now we need some "trigger", that is, something that causes the message sending. We can put an "INCJET" block in inputs, which sends a timestamp. Or we can put a block of the raspberry pi ("RPI GPIO" in Raspberry_Pi) so that every time you change an entry a message is automatically sent. You can try with a button.
+
+![NodeRED3.png](https://bitbucket.org/repo/AbBjrB/images/655914864-NodeRED3.png)
+
+### Part 3 ###
+
+Continue to investigate with the different possibilities that Node-RED has. For example, those who have twitter, you can send a tweet when an MQTT message arrives.

@@ -234,6 +234,8 @@ Write a program that receives data from the server, and delete the oldest one (a
 Check the Carriots API:
 [https://www.carriots.com/documentation/api/data_management#](Link https://www.carriots.com/documentation/api/data_management#)
 
+[Altair Smartnetworks](https://www.altairsmartworks.com/)
+
 ## POST in Carriots ##
 
 As we did with the our server, we will use "urllib" to send data to our Carriots account. For this we need to create an account and create a device. We also need the KEY API and the device ID, which we will obtain in the Carriots website:

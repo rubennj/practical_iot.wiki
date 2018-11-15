@@ -224,9 +224,9 @@ print(f.read().decode('utf-8'))
 
 Check it has been deleted.
 
-**## Home exercise ##
+## Home exercise ##
 
-Write a program that receives data from the server, and delete the oldest one (always leaving at least one data on the server).**
+Write a program that receives data from the server, and delete the oldest one (always leaving at least one data on the server).
 
 
 # EXERCISE 3: CARRIOTS #

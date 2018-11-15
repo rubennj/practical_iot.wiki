@@ -5,11 +5,7 @@ In this way, our Raspberry will be able to upload the data obtained from its ent
 
 ![REST_Estructura.png](https://bitbucket.org/repo/AbBjrB/images/3925934991-REST_Estructura.png)
 
-# Exercise 1 #
-
-In first place we are going to create our own REST server in our Raspberry Pi. For that purpose we will the librar "Eve". The files to run the server (setting.py and api.py) are provided to you.
-
-The server has been design to use this JSON scheme (included in the settings.py file):
+We have created a REST server in a Raspberry Pi, using the library "Eve". The server has been design to use this JSON scheme (included in the settings.py file):
 
 ```
 #!json
@@ -39,7 +35,7 @@ The server has been design to use this JSON scheme (included in the settings.py 
 }
 ```
 
-In order to execute it, run in different terminals:
+In case you want to execute it in your Raspberry Pi, the files to run the server (setting.py and api.py) are provided to you. Run in different terminals:
 
 ```
 #!bash
@@ -52,11 +48,13 @@ In order to execute it, run in different terminals:
 
 ```
 
-Now the server is running. If we enter our URL in a browser (127.0.0.1:5000 or our_IP:5000), we can directly access the data in XML:
+# Exercise 1 #
+
+Once the server is running, connect to the IP provided by the lecturer (http://IP:5000). You will access the data in XML:
 
 ![REST_url1.png](https://bitbucket.org/repo/AbBjrB/images/1316359717-REST_url1.png)
 
-And navigate the resources available (if any): /medida/ and /medida/t001/
+Navigate the resources available (if any): /medida/ and /medida/t001/
 
 ![REST_url2.png](https://bitbucket.org/repo/AbBjrB/images/3441156978-REST_url2.png)
 

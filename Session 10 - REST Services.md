@@ -318,7 +318,8 @@ If we want to show the data instead of the devices, we should use:
 ```
 #!python
 
-api_url = http://api.carriots.com/streams
+api_url = http://api.altairsmartcore.com/streams
+
 ```
 
 We can use parameters to limit the number of received elements ("max") or the order ("order"), -1 means reverse order:
@@ -326,18 +327,18 @@ We can use parameters to limit the number of received elements ("max") or the or
 ```
 #!python
 
-api_url = "http://api.carriots.com/streams?max=2&order=-1" # To get the 2 most recent streams
+api_url = "http://api.altairsmartcore.com/streams?max=2&order=0" # To get the 2 most recent streams
 ```
 
-Do tests by accessing the Carriots information of your account.
+Do tests by accessing the Altair Smartcore information of your account.
 
 ## DELETE in Altair Smartcore: HOME WORK ##
 
-Use the Delete method to delete data in Carriots.
+Use the Delete method to delete data in Altair Smartcore.
 
 ## OPTIONAL: ALERTS by EMAIL ##
 
-It may be useful to receive a notification by email when an event occurs, for example when a door is opened. We can tell Carriots to send us an email when a message is received.
+It may be useful to receive a notification by email when an event occurs, for example when a door is opened. We can tell Altair Smartcore to send us an email when a message is received.
 
 -Create a device
 

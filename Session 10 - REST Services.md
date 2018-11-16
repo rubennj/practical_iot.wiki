@@ -231,10 +231,9 @@ Write a program that receives data from the server, and delete the oldest one (a
 
 # EXERCISE 3: CARRIOTS #
 
-Check the Carriots API:
-[https://www.carriots.com/documentation/api/data_management#](Link https://www.carriots.com/documentation/api/data_management#)
+Check the [Altair SmartWorks Documentation](https://www.altairsmartworks.com/smartcore/developers/documentation/api/data_management)
 
-[Altair Smartnetworks](https://www.altairsmartworks.com/)
+Altair Web: [Altair Smartnetworks](https://www.altairsmartworks.com/)
 
 ## POST in Carriots ##
 

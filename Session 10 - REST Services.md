@@ -229,13 +229,13 @@ Check it has been deleted.
 Write a program that receives data from the server, and delete the oldest one (always leaving at least one data on the server).
 
 
-# EXERCISE 3: CARRIOTS #
+# EXERCISE 3: Altair Smartcore (formerly CARRIOTS) #
 
-Check the [Altair SmartWorks Documentation](https://www.altairsmartworks.com/smartcore/developers/documentation/api/data_management)
+Check the [Altair SmartCore Documentation](https://www.altairsmartworks.com/smartcore/developers/documentation/api/data_management)
 
 Altair Web: [Altair Smartnetworks](https://www.altairsmartworks.com/)
 
-## POST in Carriots ##
+## POST in Altair Smartcore ##
 
 As we did with the our server, we will use "urllib" to send data to our Carriots account. For this we need to create an account and create a device. We also need the KEY API and the device ID, which we will obtain in the Carriots website:
 My Settings> My Account> Full Privileges Apikey
@@ -253,12 +253,12 @@ import json
 import time
 
 # Carritos URL to send data streams
-api_url = http://api.carriots.com/streams
+api_url = "http://api.altairsmartcore.com/streams"
 
 # ID of our device (something like algo@user.user)
 device = "*******"
 
-# YOUR APIKEY
+# YOUR APIKEY (long number)
 api_key = "8574875bv7b480bv748075”
 
 # Content type: JSON
@@ -291,7 +291,7 @@ print(f.read().decode('utf-8'))
 
 Send a couple of messages to have data in the account.
 
-## GET in Carriots ##
+## GET in Altair Smartcore ##
 
 We can make requests to Carriots to receive data about projects, services or devices. Of course, we will always need to indicate our API KEY.
 Example of device request (http://api.carriots.com/devices/):
@@ -300,7 +300,7 @@ Example of device request (http://api.carriots.com/devices/):
 ```
 #!python
 
-api_url = "http://api.carriots.com/devices"
+api_url = "http://api.altairsmartcore.com/devices"
 api_key = "8yt9y58gy94y8g5"  # Replace it
 
 header = {"carriots.apikey": api_key}
@@ -331,7 +331,7 @@ api_url = "http://api.carriots.com/streams?max=2&order=-1" # To get the 2 most r
 
 Do tests by accessing the Carriots information of your account.
 
-## DELETE in Carritos: HOME WORK ##
+## DELETE in Altair Smartcore: HOME WORK ##
 
 Use the Delete method to delete data in Carriots.
 

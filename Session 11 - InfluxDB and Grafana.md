@@ -44,6 +44,21 @@ The first step is to add the InfluxDB source to the apt repository by creating a
     sudo service influxdb start
 ```
 
+Acceder a la shell:
+
+```
+#!python
+
+$ influx -precision rfc3339
+Connected to http://localhost:8086 version 1.7.1
+InfluxDB shell version: 1.7.1
+Enter an InfluxQL query
+>
+
+```
+*The InfluxDB HTTP API runs on port 8086 by default.*
+*The -precision argument specifies the format/precision of any returned timestamps. In the example above, rfc3339 tells InfluxDB to return timestamps in RFC3339 format (YYYY-MM-DDTHH:MM:SS.nnnnnnnnnZ).*
+
 **Set up authentication**
 
 * Create at least one admin user.

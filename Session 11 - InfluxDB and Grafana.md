@@ -27,8 +27,24 @@ https://community.openhab.org/t/influxdb-grafana-persistence-and-graphing/13761
 
 ...
 
-## Third stage: working in pairs ##
+## Third stage: building our own database (working in pairs) ##
+
+Since the Raspberry Pi boots from an SD card, it is not recommendable to be writing lots of data to an SD card, so we will install InfluxDB and Grafana on a common PC, in this case, using the PCs of the laboratory, running Ubuntu 18.04.
 
 ### Install InfluxDB and create a database ###
+
+The first step is to add the InfluxDB source to the apt repository by creating a new repository file, installing the public key, updating apt-get and then installing influxdb:
+
+
+```
+#!python
+
+    echo "deb https://repos.influxdata.com/ubuntu bionic stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+    sudo curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+    sudo apt-get update
+    sudo apt-get install influxdb -y
+    sudo systemctl start influxd
+    sudo systemctl enable influxd
+```
 
 https://www.definit.co.uk/2018/07/monitoring-temperature-and-humidity-with-a-raspberry-pi-3-dht22-sensor-influxdb-and-grafana/

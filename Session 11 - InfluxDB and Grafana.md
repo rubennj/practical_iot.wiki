@@ -8,8 +8,6 @@ Following this guide, you will be able to store the board data in a InfluxDB dat
 
 InfluxDB is **a time series database** used as a data store for any use case involving large amounts of time-stamped data, including DevOps monitoring, log data, application metrics, **IoT sensor data**, and real-time analytics. InfluxDB also offers a SQL-like query language for interacting with data.
 
-https://docs.influxdata.com/influxdb/v1.7/introduction/getting-started/
-
 ## What is Grafana? ##
 
 ...
@@ -43,8 +41,55 @@ The first step is to add the InfluxDB source to the apt repository by creating a
     sudo curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
     sudo apt-get update
     sudo apt-get install influxdb -y
-    sudo systemctl start influxd
-    sudo systemctl enable influxd
+    sudo service influxdb start
 ```
+
+**Set up authentication**
+
+1. Create at least one admin user.
+
+
+```
+#!python
+create user admin with password 'raspberry' with all privileges
+```
+
+2. Create two non-admin users:
+
+```
+#!python
+create user "board-user" with password '12345678'
+create user "grafana-user" with password '12345678'
+grant all on "sensorsdb" to "board-user"
+grant read on "sensorsdb" to "grafana-user"
+```
+
+More details: https://docs.influxdata.com/influxdb/v1.7/administration/authentication_and_authorization/
+
+
+3. By default, authentication is disabled in the configuration file. So, ... 
+
+
+```
+#!python
+
+
+```
+
+
+4. Restart the process.
+
+
+```
+#!python
+sudo service influxdb restart
+
+```
+
+
+
+Pasos para usar InfluxDB:
+
+https://docs.influxdata.com/influxdb/v1.7/introduction/getting-started/
 
 https://www.definit.co.uk/2018/07/monitoring-temperature-and-humidity-with-a-raspberry-pi-3-dht22-sensor-influxdb-and-grafana/

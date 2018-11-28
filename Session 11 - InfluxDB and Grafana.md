@@ -75,11 +75,25 @@ sudo service influxdb restart
 
 ### Install Grafana and create the dashboards ###
 
+Similarly to the InfluxDB install, you must add the repository, trust the public key and update and install using apt:
+
+```
+#!python
+
+    echo "deb https://packagecloud.io/grafana/stable/debian/ stretch main" | sudo tee /etc/apt/sources.list.d/grafana.list
+    curl https://packagecloud.io/gpg.key | sudo apt-key add -
+    sudo apt-get update
+    sudo apt-get install grafana
+    sudo service grafana-server start
+```
+To configure Grafana, open a new browser window to the server on port 3000, logged in with the default admin password (admin) and ran through the setup wizard. Add a data source such as it is shown in the next screenshot: select InfluxDB, left the defaults for everything except the Database Name, User and Password, for which use the "grafana-user" read only account created earlier.
+
 ![create-data-source-grafana.png](https://bitbucket.org/repo/kMKX5xR/images/2981233608-create-data-source-grafana.png)
 
+Sharing dashboard: http://192.168.1.111:3000/d/PTL88oYmz/test-my-first-dashboard?refresh=5m&orgId=1&from=1543384825400&to=1543406425401
 
-Pasos para usar InfluxDB:
+# References #
 
-https://docs.influxdata.com/influxdb/v1.7/introduction/getting-started/
+InfluxDB Official Documentation: https://docs.influxdata.com/influxdb/v1.7/introduction/getting-started/
 
-https://www.definit.co.uk/2018/07/monitoring-temperature-and-humidity-with-a-raspberry-pi-3-dht22-sensor-influxdb-and-grafana/
+Tutorial: www.definit.co.uk/2018/07/monitoring-temperature-and-humidity-with-a-raspberry-pi-3-dht22-sensor-influxdb-and-grafana/

@@ -10,11 +10,11 @@ InfluxDB is **a time series database** used as a data store for any use case inv
 
 https://docs.influxdata.com/influxdb/v1.7/introduction/getting-started/
 
-## Grafana ##
+## What is Grafana? ##
 
+...
 
-
-## First stage: sending data to a database ##
+## First stage: sending data to a database InfluxDB ##
 
 ...
 

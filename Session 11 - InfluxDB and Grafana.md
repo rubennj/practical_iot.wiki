@@ -30,3 +30,5 @@ https://community.openhab.org/t/influxdb-grafana-persistence-and-graphing/13761
 ## Third stage: working in pairs ##
 
 ### Install InfluxDB and create a database ###
+
+https://www.definit.co.uk/2018/07/monitoring-temperature-and-humidity-with-a-raspberry-pi-3-dht22-sensor-influxdb-and-grafana/

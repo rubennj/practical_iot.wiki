@@ -46,15 +46,12 @@ The first step is to add the InfluxDB source to the apt repository by creating a
 
 **Set up authentication**
 
-1. Create at least one admin user.
-
-
+* Create at least one admin user.
 ```
 #!python
 create user admin with password 'raspberry' with all privileges
 ```
-
-2. Create two non-admin users:
+* Create two non-admin users:
 
 ```
 #!python
@@ -66,27 +63,15 @@ grant read on "sensorsdb" to "grafana-user"
 
 More details: https://docs.influxdata.com/influxdb/v1.7/administration/authentication_and_authorization/
 
+* By default, authentication is disabled in the configuration file and by default it’s wide open (**very dangerous**). So, edit /etc/influxdb/influxdb.conf and add auth-enabled = true to the [http] section. This will enable basic authentication (this doesn’t take effect until you’ve actually configured an admin user). 
 
-3. By default, authentication is disabled in the configuration file. So, ... 
-
-
-```
-#!python
-
-
-```
-
-
-4. Restart the process.
-
+* Restart the service for the changes to take effect.
 
 ```
 #!python
 sudo service influxdb restart
 
 ```
-
-
 
 Pasos para usar InfluxDB:
 

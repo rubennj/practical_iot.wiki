@@ -92,6 +92,8 @@ To configure Grafana, open a new browser window to the server on port 3000, logg
 
 Sharing dashboard: http://192.168.1.111:3000/d/PTL88oYmz/test-my-first-dashboard?refresh=5m&orgId=1&from=1543384825400&to=1543406425401
 
+https://snapshot.raintank.io/dashboard/snapshot/ohBZ7Cev9HKX7WnEapATk02tl0pkubX0
+
 # References #
 
 InfluxDB Official Documentation: https://docs.influxdata.com/influxdb/v1.7/introduction/getting-started/

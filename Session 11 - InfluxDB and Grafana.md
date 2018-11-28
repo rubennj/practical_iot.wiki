@@ -73,6 +73,11 @@ sudo service influxdb restart
 
 ```
 
+### Install Grafana and create the dashboards ###
+
+![create-data-source-grafana.png](https://bitbucket.org/repo/kMKX5xR/images/2981233608-create-data-source-grafana.png)
+
+
 Pasos para usar InfluxDB:
 
 https://docs.influxdata.com/influxdb/v1.7/introduction/getting-started/

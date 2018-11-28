@@ -8,9 +8,13 @@ Following this guide, you will be able to store the board data in a InfluxDB dat
 
 InfluxDB is **a time series database** used as a data store for any use case involving large amounts of time-stamped data, including DevOps monitoring, log data, application metrics, **IoT sensor data**, and real-time analytics. InfluxDB also offers a SQL-like query language for interacting with data.
 
+![influxdb.png](https://bitbucket.org/repo/kMKX5xR/images/2722168660-influxdb.png)
+
 ## What is Grafana? ##
 
 ...
+
+![my-first-dashboard.png](https://bitbucket.org/repo/kMKX5xR/images/2611339298-my-first-dashboard.png)
 
 ## First stage: sending data to a database InfluxDB ##
 

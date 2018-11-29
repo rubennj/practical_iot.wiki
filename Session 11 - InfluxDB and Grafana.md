@@ -14,9 +14,11 @@ Imagine that one of the Raspberry Pis is yours and you have to send the sensors 
 
 InfluxDB is **a time series database** used as a data store for any use case involving large amounts of time-stamped data, including DevOps monitoring, log data, application metrics, **IoT sensor data**, and real-time analytics. InfluxDB also offers a SQL-like query language for interacting with data.
 
-InfluxDB provides a SQL-like language, with a data structure composed of **measurements** , series, and points. The [Line Protocol](https://docs.influxdata.com/influxdb/v1.7/write_protocols/line_protocol_reference/) is a text based format for writing points to InfluxDB.
+InfluxDB provides a SQL-like language, with a data structure composed of **measurements** and **points**. The [Line Protocol](https://docs.influxdata.com/influxdb/v1.7/write_protocols/line_protocol_reference/) is a text based format for writing points to InfluxDB.
 
 ### Syntax of the Line Protocol ###
+
+A single line of Line Protocol represents one data point in InfluxDB. It informs InfluxDB of the point’s measurement, tag set, field set, and timestamp.
 
 ```
 #!python
@@ -25,7 +27,21 @@ InfluxDB provides a SQL-like language, with a data structure composed of **measu
 
 Each line, separated by the newline character \n, represents a **single point** in InfluxDB.
 
-Finally, we should see a database like this:
+The following code block shows a sample of Line Protocol and breaks it into its individual components:
+
+```
+#!python
+
+weather,location=us-midwest temperature=82 1465839830100400200
+  |    -------------------- --------------  |
+  |             |             |             |
+  |             |             |             |
++-----------+--------+-+---------+-+---------+
+|measurement|,tag_set| |field_set| |timestamp|
++-----------+--------+-+---------+-+---------+
+```
+
+Finally, in our case, we should see a database like this:
 
 ![influxdb.png](https://bitbucket.org/repo/kMKX5xR/images/2722168660-influxdb.png)
 

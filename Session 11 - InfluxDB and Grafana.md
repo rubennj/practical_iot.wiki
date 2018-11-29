@@ -18,7 +18,6 @@ InfluxDB provides a SQL-like language, with a data structure composed of **measu
 
 ### Syntax of the Line Protocol ###
 
-
 ```
 #!python
 <measurement>[,<tag_key>=<tag_value>[,<tag_key>=<tag_value>]] <field_key>=<field_value>[,<field_key>=<field_value>] [<timestamp>]
@@ -34,7 +33,7 @@ More information about **key concepts of the database** in https://docs.influxda
 
 ## What is Grafana? ##
 
-...
+Grafana is an open source visualization tool, which runs as a web application, that can be used on top of a variety of different data stores (backends) but is most commonly used together with Graphite, InfluxDB, and also Elasticsearch and Logz.io. It is a general purpose dashboard and graph composer.
 
 Finally, we should see a graph like this:
 
@@ -210,9 +209,10 @@ use database name  // --> to connect to a database
 
 show users  // --> to list the users
 
+show measurements // --> to list the measurements
+
 select * from measurement  // --> to list the points of a measurement
 ```
-
 
 ### Install Grafana and create the dashboards ###
 

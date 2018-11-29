@@ -190,15 +190,17 @@ Here there are useful query syntax for exploring your schema:
 ```
 #!python
 
-show databases
+auth // --> to login with the database user
 
-create database name
+show databases   // --> to list the databases
 
-use database name
+create database name  // --> to create a database
 
-show users
+use database name  // --> to connect to a database
 
-select * from measurement
+show users  // --> to list the users
+
+select * from measurement  // --> to list the points of a measurement
 ```
 
 
@@ -215,7 +217,7 @@ Similarly to the InfluxDB install, you must add the repository, trust the public
     sudo apt-get install grafana
     sudo service grafana-server start
 ```
-To configure Grafana, open a new browser window to the server on port 3000, logged in with the default admin password (admin) and ran through the setup wizard. Add a data source such as it is shown in the next screenshot: select InfluxDB, left the defaults for everything except the Database Name, User and Password, for which use the "grafana-user" read only account created earlier.
+To configure Grafana, open a new browser window to the server on port 3000, logged in with the default admin password (admin) and ran through the setup wizard. Add a **data source** such as it is shown in the next screenshot: select InfluxDB, left the defaults for everything except the Database Name, User and Password, for which use the "grafana-user" read only account created earlier.
 
 ![create-data-source-grafana.png](https://bitbucket.org/repo/kMKX5xR/images/2981233608-create-data-source-grafana.png)
 

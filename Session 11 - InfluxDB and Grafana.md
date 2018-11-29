@@ -30,7 +30,7 @@ Finally, we should see a graph like this:
 
 ## First stage: sending data to a database InfluxDB ##
 
-Let’s get some data going into the InfluxDB. For doing this, in your Pi, you must create a new python script and modify the values indicated:
+Let’s get some data going into the InfluxDB (temperature and reed). For doing this, in your Pi, you must create a new python script and modify the values indicated. Don't forget to copy the files: temperature.py and reed.py.
 
 ```
 #!python

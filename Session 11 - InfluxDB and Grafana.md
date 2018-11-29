@@ -14,7 +14,7 @@ Imagine that one of the Raspberry Pis is yours and you have to send the sensors 
 
 InfluxDB is **a time series database** used as a data store for any use case involving large amounts of time-stamped data, including DevOps monitoring, log data, application metrics, **IoT sensor data**, and real-time analytics. InfluxDB also offers a SQL-like query language for interacting with data.
 
-InfluxDB provides a SQL-like language, 
+InfluxDB provides a SQL-like language, with a data structure composed of measurements, series, and points.
 
 Finally, we should see a database like this:
 
@@ -114,13 +114,15 @@ $python myscript.py
 
 If it is right, the database in the lecturer's PC will receive every 60 seconds the information of your temperature and your reed sensors.
 
+Pay attention about how to interact with the InfluxDB from the shell, because then it will be your turn.
+
 ## Second stage: monitoring data from Grafana ##
 
 Now, the lecturer is going to show how to create a simple Dashboard using Grafana. Please, pay attention because then it will be your turn.
 
 ## Third stage: building our own database (working in pairs) ##
 
-Since the Raspberry Pi boots from an SD card, it is not recommendable to be writing lots of data to an SD card, so we will install InfluxDB and Grafana on a common PC, in this case, using the PCs of the laboratory, running Ubuntu 18.04.
+Since the Raspberry Pi boots from an SD card, it is not recommendable to be writing lots of data to an SD card, so we will install InfluxDB and Grafana on a common PC, in this case, **using the PCs of the laboratory, running Ubuntu 18.04**.
 
 ### Install InfluxDB and create a database ###
 
@@ -181,6 +183,25 @@ sudo service influxdb restart
 
 ```
 
+**Exploring the schema**
+
+Here there are useful query syntax for exploring your schema:
+
+```
+#!python
+
+show databases
+
+create database name
+
+use database name
+
+show users
+
+select * from measurement
+```
+
+
 ### Install Grafana and create the dashboards ###
 
 Similarly to the InfluxDB install, you must add the repository, trust the public key and update and install using apt:
@@ -211,10 +232,12 @@ allow_sign_up = false
 # enable anonymous access
 enabled = true
 ```
-After that, remember to restart the service.
+After that, remember to restart the service. Now you can create your first dashboard using your own InfluxDB.
 
 # References #
 
 InfluxDB Official Documentation: https://docs.influxdata.com/influxdb/v1.7/introduction/getting-started/
 
-Tutorial: www.definit.co.uk/2018/07/monitoring-temperature-and-humidity-with-a-raspberry-pi-3-dht22-sensor-influxdb-and-grafana/
+Grafana Official Documentation: http://docs.grafana.org/
+
+Using InfluxDB in Grafana (Official Documentation): http://docs.grafana.org/features/datasources/influxdb/

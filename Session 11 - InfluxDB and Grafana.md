@@ -14,7 +14,7 @@ InfluxDB is **a time series database** used as a data store for any use case inv
 
 ...
 
-![my-first-dashboard.png](https://bitbucket.org/repo/kMKX5xR/images/2611339298-my-first-dashboard.png)
+![grafana-example-board.png](https://bitbucket.org/repo/kMKX5xR/images/673760391-grafana-example-board.png)
 
 ## First stage: sending data to a database InfluxDB ##
 

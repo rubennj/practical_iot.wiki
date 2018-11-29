@@ -12,11 +12,13 @@ The architecture is shown in the next figure:
 
 InfluxDB is **a time series database** used as a data store for any use case involving large amounts of time-stamped data, including DevOps monitoring, log data, application metrics, **IoT sensor data**, and real-time analytics. InfluxDB also offers a SQL-like query language for interacting with data.
 
+InfluxDB provides a SQL-like language, 
+
 Finally, we should see a database like this:
 
 ![influxdb.png](https://bitbucket.org/repo/kMKX5xR/images/2722168660-influxdb.png)
 
-InfluxDB provides a SQL-like language, 
+More information about **key concepts of the database** in https://docs.influxdata.com/influxdb/v1.7/concepts/key_concepts/ and about **schema design and data layout** in  https://docs.influxdata.com/influxdb/v1.7/concepts/schema_and_data_layout/.
 
 ## What is Grafana? ##
 
@@ -28,11 +30,77 @@ Finally, we should see a graph like this:
 
 ## First stage: sending data to a database InfluxDB ##
 
-...
+Let’s get some data going into the InfluxDB. For doing this, in your Pi, you must create a new python script and modify the values indicated:
 
-How to use [InfluxDB in Grafana](http://docs.grafana.org/features/datasources/influxdb/).
+```
+#!python
 
-https://community.openhab.org/t/influxdb-grafana-persistence-and-graphing/13761
+import time
+import sys
+import datetime
+from temperature import * 
+from reed import *
+from influxdb import InfluxDBClient
+# Configure InfluxDB connection variables
+host = "WRITE_HERE_THE_NAME_OF_THE_LECTURER_PC" # Lecturer's PC
+port = 8086 # default port
+user = "WRITE_HERE_USER_DATABASE" # the user/password created for the pi, with write access
+password = "WRITE_HERE_PASSWORD_FOR_THE_USER_DATABASE" 
+dbname = "WRITE_HERE_THE_DATABASE" # the database we created earlier
+interval = 60 # Sample period in seconds
+# Create the InfluxDB client object
+client = InfluxDBClient(host, port, user, password, dbname)
+# think of measurement as a SQL table, it's not...but...
+measurement = "temperature"
+measurement2 = "reed"
+# location will be used as a grouping tag later
+location = "WRITE_HERE_THE_NAME_OF_YOUR_ROOM"
+# Run until you get a ctrl^c
+try:
+    while True:
+        # Read the temp sensor using the configured driver
+        temperature = # WRITE_HERE_THE_CALL_TO_GET_TEMPERATURE
+        iso = time.ctime()
+	reed = # WRITE_HERE_THE_CALL_TO_GET_TEMPERATURE
+        # Print for debugging, uncomment the below line
+        print("[%s] Temp: %s, Reed: %s" % (iso, temperature, reed)) 
+        # Create the JSON data structure
+        data = [
+        {
+          "measurement": measurement,
+              "tags": {
+                  "location": location,
+              },
+              "time": iso,
+              "fields": {
+                  "value" : temperature
+              }
+          }
+        ]
+	# Create the JSON data structure
+        data2 = [
+        {
+          "measurement": measurement2,
+              "tags": {
+                  "location": location,
+              },
+              "time": iso,
+              "fields": {
+                  "value" : reed
+              }
+          }
+        ]
+        # Send the temperature measurement to InfluxDB
+        client.write_points(data)
+	# Send the reed measurement to InfluxDB
+	client.write_points(data2)
+        # Wait until it's time to query again...
+        time.sleep(interval)
+ 
+except KeyboardInterrupt:
+    pass
+```
+
 
 
 ## Second stage: monitoring data from Grafana ##

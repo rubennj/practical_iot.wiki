@@ -4,6 +4,10 @@
 
 Following this guide, you will be able to store the board data in a InfluxDB database, make Grafana fetch data from the InfluxDB database and draw highly customizable diagrams with Grafana.
 
+The architecture is shown in the next figure:
+
+![Captura de pantalla 2018-11-29 a las 22.16.39.png](https://bitbucket.org/repo/kMKX5xR/images/3818040113-Captura%20de%20pantalla%202018-11-29%20a%20las%2022.16.39.png)
+
 ## What is InfluxDB? ##
 
 InfluxDB is **a time series database** used as a data store for any use case involving large amounts of time-stamped data, including DevOps monitoring, log data, application metrics, **IoT sensor data**, and real-time analytics. InfluxDB also offers a SQL-like query language for interacting with data.

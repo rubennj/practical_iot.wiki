@@ -8,6 +8,8 @@ The architecture is shown in the next figure:
 
 ![Captura de pantalla 2018-11-29 a las 22.16.39.png](https://bitbucket.org/repo/kMKX5xR/images/3818040113-Captura%20de%20pantalla%202018-11-29%20a%20las%2022.16.39.png)
 
+Imagine that one of the Raspberry Pis is yours and you have to send the sensors information to the database. Let's start!
+ 
 ## What is InfluxDB? ##
 
 InfluxDB is **a time series database** used as a data store for any use case involving large amounts of time-stamped data, including DevOps monitoring, log data, application metrics, **IoT sensor data**, and real-time analytics. InfluxDB also offers a SQL-like query language for interacting with data.
@@ -30,7 +32,7 @@ Finally, we should see a graph like this:
 
 ## First stage: sending data to a database InfluxDB ##
 
-Let’s get some data going into the InfluxDB (temperature and reed). For doing this, in your Pi, you must create a new python script and modify the values indicated. Don't forget to copy the files: temperature.py and reed.py.
+Let’s get some data going into the InfluxDB (in this case, temperature and reed sensors). For doing this, in your Pi, you must create a new python script and modify the values indicated. Don't forget to copy the files: temperature.py and reed.py.
 
 ```
 #!python
@@ -42,7 +44,7 @@ from temperature import *
 from reed import *
 from influxdb import InfluxDBClient
 # Configure InfluxDB connection variables
-host = "WRITE_HERE_THE_NAME_OF_THE_LECTURER_PC" # Lecturer's PC
+host = "WRITE_HERE_THE_IP_OF_THE_LECTURER_PC" # Lecturer's IP
 port = 8086 # default port
 user = "WRITE_HERE_USER_DATABASE" # the user/password created for the pi, with write access
 password = "WRITE_HERE_PASSWORD_FOR_THE_USER_DATABASE" 
@@ -101,7 +103,16 @@ except KeyboardInterrupt:
     pass
 ```
 
+After that, run the script:
 
+
+```
+#!python
+
+$python myscript.py
+```
+
+If it is right, the database in the lecturer's PC will receive every 60 seconds the information of your temperature and your reed sensors.
 
 ## Second stage: monitoring data from Grafana ##
 

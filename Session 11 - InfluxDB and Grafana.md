@@ -12,11 +12,17 @@ The architecture is shown in the next figure:
 
 InfluxDB is **a time series database** used as a data store for any use case involving large amounts of time-stamped data, including DevOps monitoring, log data, application metrics, **IoT sensor data**, and real-time analytics. InfluxDB also offers a SQL-like query language for interacting with data.
 
+Finally, we should see a database like this:
+
 ![influxdb.png](https://bitbucket.org/repo/kMKX5xR/images/2722168660-influxdb.png)
+
+InfluxDB provides a SQL-like language, 
 
 ## What is Grafana? ##
 
 ...
+
+Finally, we should see a graph like this:
 
 ![grafana-example-board.png](https://bitbucket.org/repo/kMKX5xR/images/673760391-grafana-example-board.png)
 
@@ -31,7 +37,7 @@ https://community.openhab.org/t/influxdb-grafana-persistence-and-graphing/13761
 
 ## Second stage: monitoring data from Grafana ##
 
-...
+Now, the lecturer is going to show how to create a simple Dashboard using Grafana. Please, pay attention because then it will be your turn.
 
 ## Third stage: building our own database (working in pairs) ##
 
@@ -113,9 +119,20 @@ To configure Grafana, open a new browser window to the server on port 3000, logg
 
 ![create-data-source-grafana.png](https://bitbucket.org/repo/kMKX5xR/images/2981233608-create-data-source-grafana.png)
 
-Sharing dashboard: http://192.168.1.111:3000/d/PTL88oYmz/test-my-first-dashboard?refresh=5m&orgId=1&from=1543384825400&to=1543406425401
+If you want to disable user signup and enable anonymous, access in the configuration file /etc/grafana/grafana.ini and modify next lines:
 
-https://snapshot.raintank.io/dashboard/snapshot/ohBZ7Cev9HKX7WnEapATk02tl0pkubX0
+```
+#!python
+
+[users]
+# disable user signup / registration
+allow_sign_up = false
+...
+[auth.anonymous]
+# enable anonymous access
+enabled = true
+```
+After that, remember to restart the service.
 
 # References #
 

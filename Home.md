@@ -27,6 +27,7 @@ The course is divided in several sessions. For each session you will have a theo
 * [Session 8 - Serialization](Session 9 - Serialization)
 * [Session 9 - REST Services](Session 10 - REST Services)
 * [Session 10 - REST Services II](Session 10 - REST Services II)
+* [Session 11 - Session 11 - InfluxDB and Grafana](Session 11 - InfluxDB and Grafana)
 * [Extra Session - Network](https://bitbucket.org/abrunete/practical_iot/wiki/practica%20network)
 * [Extra Session - Client and Server with Sockets](Session 6 - Client and Server with Sockets)
 

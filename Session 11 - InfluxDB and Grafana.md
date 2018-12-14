@@ -137,6 +137,14 @@ After that, run the script:
 $python myscript.py
 ```
 
+Make sure you have the influexdb client installed:
+
+```
+#!python
+
+$pip install influxdb
+```
+
 If it is right, the database in the lecturer's PC will receive every 60 seconds the information of your temperature and your reed sensors.
 
 Pay attention about how to interact with the InfluxDB from the shell, because then it will be your turn.

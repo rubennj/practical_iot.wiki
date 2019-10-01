@@ -25,6 +25,9 @@ from time import sleep
 
 Then we need to set up the pin that the LED connects to on the Raspberry Pi. Please, take into account that GPIOZero library uses Broadcom (BCM) pin numbering for the GPIO pins, as opposed to physical (BOARD) numbering (in this case the BOARD numbering would be 11, 13 or 15). Unlike in the RPi.GPIO library, this is not configurable.
 
+![githubpin.jpg](https://bitbucket.org/repo/kMKX5xR/images/1999565159-githubpin.jpg)
+source:Github.com
+
 ```
 #!python
 
@@ -55,6 +58,27 @@ Then we need to set up the pin that the LDR connects to on the Raspberry Pi.
 ldr = LightSensor(pin)
 
 Now we have to write a code that read continuously a LDR signal and print each 2 seconds the illumination condition “light” or “dark” depending on if the LDR is higher or lower than the threshold value of the light sensor.
+
+# Exercise 3: Buttom and LED #
+The next code is used to turn on a LED each time a buttom is pressed. Complete the code (xxxxx) given the connections shown in the next figure, in which a LED and a buttom are connected to a Raspberry Pi.
+
+![Buttom_Exercise_4.png](https://bitbucket.org/repo/kMKX5xR/images/2732858587-Buttom_Exercise_4.png)
+
+
+```
+#!python
+
+from gpiozero import LED, Buttom
+led=LED(xxxxxx)
+buttom=Buttom (xxxxxx)
+
+while True:
+buttom. when_pressed=xxxxxx
+buttom.when_released=led.off
+```
+
+
+
 
 # Pi camera #
 
@@ -105,7 +129,7 @@ camera.stop_preview()
 The previous example is extracted from the PiCamera libs documentation. You can see more examples on this link.
 http://picamera.readthedocs.io/en/release-1.12/recipes1.html
 
-# Exercise 3: Working with Pi Camera #
+# Exercise 4: Working with Pi Camera #
 
 Now, you should modify previous code to change the contrast of the image to a value of 40 and the brightness to a value of 60. Moreover you should try some effects available for the image acquisition:
 

@@ -38,7 +38,7 @@ We are going to use a driver from Adafruit to interact with our display. We down
 sudo apt-get install git
 git clone https://github.com/adafruit/Adafruit_Python_SSD1306.git
 cd Adafruit_Python_SSD1306
-sudo python setup.py install
+sudo python3 setup.py install
 
 ```
 

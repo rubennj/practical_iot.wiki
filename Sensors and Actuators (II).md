@@ -89,7 +89,7 @@ Previous code will show a message in the OLED display as presented in the follow
 ![OLED_Ex1_30.jpg](https://bitbucket.org/repo/kMKX5xR/images/851030994-OLED_Ex1_30.jpg)
 
 
-# Exercise 4: Working with OLED #
+# Exercise 5: Working with OLED #
 
 Now you should modify the code to show a different image, for example, the values of width and height of the display as presented in the following image. These values are the variables width and height presented in previous code. Thus, you should convert these variables, that are numbers, to string and concatenate them with the strings ‘Width:’ and ‘Height’ respectively.
 To concatenate strings you can use the symbol “+”, as for example, ‘Hell’+’o’ is the same as ‘Hello’. To convert a number (given by the number_variable) to a string you can use 
@@ -120,7 +120,7 @@ The connection scheme is as follows:
 ![Sensor.png](https://bitbucket.org/repo/kMKX5xR/images/1378400387-Sensor.png)
 
 
-# Exercise 5: Working with ultrasonic sensor #
+# Exercise 6: Working with ultrasonic sensor #
 Please, run the following code to print the distance from the sensor to some object. You must complete two lines of the code, the one that calculates the time ECHO is 5V, and the one that converts time to distance in cm.
 
 
@@ -170,7 +170,7 @@ Please, compare this code with the code needed for perform a sensor measurement 
 https://gpiozero.readthedocs.io/en/stable/recipes.html
 
 
-# Exercise 6: Working with Sensor HC-SR04 and OLED #
+# Exercise 7: Working with Sensor HC-SR04 and OLED #
 
 
 Now you can connect the OLED device and the HC-SR04 sensor to show in the display the distance (in cm) of the sensor to an object. Write the code combining the previous scripts.
@@ -216,7 +216,7 @@ else:
 
 This code uses a Raspberry Pi with DHT sensor connected to GPIO23. To grab a sensor reading  it uses the read_retry method which will retry up to 15 times to get a sensor reading waiting 2 seconds between each retry. Sometimes you won't get a reading and the results will be null because Linux can't guarantee the timing of calls to read the sensor. 
 
-# Example 7: Working with DHT11 #
+# Example 8: Working with DHT11 #
 
 Now you can connect the DHT11 sensor and a LED that turns on if the obtained temperature value is higher than a given value (for example: 26 degrees). Write the code combining the previous scripts.
 
@@ -254,13 +254,13 @@ while True:
  
 ```
 
-# Exercise 8: Working with DC motor #
+# Exercise 9: Working with DC motor #
 
 Please, vary the PWM duty cycle by modifying speed.value from 0.1 to 0.5.
 
 ![PWM_Motor.png](https://bitbucket.org/repo/kMKX5xR/images/3123131129-PWM_Motor.png)
 
 
-# Exercise 9: Working with DC motor and DHT sensor #
+# Exercise 10: Working with DC motor and DHT sensor #
 
 Write a code that controls the PWM duty cycle of the DC motor depending on which is the temperature value obtained by the DTH11 sensor: The higher the temperature the greater the duty cycle. You should also print the temperature value to validate the code.

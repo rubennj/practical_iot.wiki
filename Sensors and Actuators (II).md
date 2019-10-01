@@ -170,17 +170,17 @@ Please, compare this code with the code needed for perform a sensor measurement 
 https://gpiozero.readthedocs.io/en/stable/recipes.html
 
 
-```
-#!python
+# Exercise 6: Working with Sensor HC-SR04 and OLED #
 
-# Exercise 6: Working with Sensor HC-SR04 y OLED #
-```
 
 Now you can connect the OLED device and the HC-SR04 sensor to show in the display the distance (in cm) of the sensor to an object. Write the code combining the previous scripts.
 
 ![OLED_Sensor.jpg](https://bitbucket.org/repo/kMKX5xR/images/3373239108-OLED_Sensor.jpg)
 
 
+# Temperature  and humidity sensor #
+
+DHT11 is a temperature and humidity sensor that uses a serial protocol not supported by the raspberry pi. However we can use low level software to emulate the serial protocol using common General purpose pins. We will connect the sensor as is shown in the figure. A 10 kOhm resistor is needed as pull up.
 
 
 # Motor DC #
@@ -217,7 +217,7 @@ while True:
  
 ```
 
-# Exercise 7: Working with DC motor #
+# Exercise 8: Working with DC motor #
 
 Please, vary the PWM duty cycle by modifying speed.value from 0.1 to 0.5.
 

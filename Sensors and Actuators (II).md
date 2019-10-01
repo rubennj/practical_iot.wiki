@@ -173,7 +173,7 @@ https://gpiozero.readthedocs.io/en/stable/recipes.html
 ```
 #!python
 
-Exercise 6: Working with Sensor HC-SR04 y OLED
+# Exercise 6: Working with Sensor HC-SR04 y OLED #
 ```
 
 Now you can connect the OLED device and the HC-SR04 sensor to show in the display the distance (in cm) of the sensor to an object. Write the code combining the previous scripts.

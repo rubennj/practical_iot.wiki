@@ -182,6 +182,43 @@ Now you can connect the OLED device and the HC-SR04 sensor to show in the displa
 
 DHT11 is a temperature and humidity sensor that uses a serial protocol not supported by the raspberry pi. However we can use low level software to emulate the serial protocol using common General purpose pins. We will connect the sensor as is shown in the figure. A 10 kOhm resistor is needed as pull up.
 
+![DHT11.png](https://bitbucket.org/repo/kMKX5xR/images/23220080-DHT11.png)
+
+Since the driver is written in c we will need to install some development tools to build it. We use git clone to download the code. And use a python script to build and install the driver. 
+
+
+```
+#!python
+
+sudo apt-get install git build-essential python-dev
+git clone https://github.com/adafruit/Adafruit_Python_DHT.git
+cd Adafruit_Python_DHT
+sudo python3 setup.py install
+```
+
+
+The following code uses the driver to access the information recovered by the sensor that should be set to one of the models supported by the library.
+
+
+```
+#!python
+
+import Adafruit_DHT
+sensor = Adafruit_DHT.DHT11
+pin = 23
+humidity, temperature = Adafruit_DHT.read_retry(sensor, pin)
+if humidity is not None and temperature is not None:
+   print('Temp={0:0.1f}*C  Humidity={1:0.1f}%'.format(temperature, humidity))
+else:
+   print('Failed to get reading. Try again!')
+```
+
+
+This code uses a Raspberry Pi with DHT sensor connected to GPIO23. To grab a sensor reading  it uses the read_retry method which will retry up to 15 times to get a sensor reading waiting 2 seconds between each retry. Sometimes you won't get a reading and the results will be null because Linux can't guarantee the timing of calls to read the sensor. 
+
+# Example 7: Working with DHT11 #
+
+Now you can connect the DHT11 sensor and a LED that turns on if the obtained temperature value is higher than a given value (for example: 26 degrees). Write the code combining the previous scripts.
 
 # Motor DC #
 
@@ -222,3 +259,8 @@ while True:
 Please, vary the PWM duty cycle by modifying speed.value from 0.1 to 0.5.
 
 ![PWM_Motor.png](https://bitbucket.org/repo/kMKX5xR/images/3123131129-PWM_Motor.png)
+
+
+# Exercise 9: Working with DC motor and DHT sensor #
+
+Write a code that controls the PWM duty cycle of the DC motor depending on which is the temperature value obtained by the DTH11 sensor: The higher the temperature the greater the duty cycle. You should also print the temperature value to validate the code.

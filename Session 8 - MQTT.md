@@ -108,33 +108,40 @@ This is equivalent to:
 mosquitto_pub -h 127.0.0.1 -t /etsidi/iot/local/temp -m 21.3
 ```
 
-### Part 5. 
 
-Now we are going to test how "retained" messages work. Quit the subscriber. Publish a message with the "-r" flag. Then subscribe. You should receive the last published messaged (a retained message).
+### Part 5.
 
+If we ask any of our classmates for their IP address, we can subscribe and publish with their broker in the following way. In a terminal:
 
-### Part 6. 
-
-If we ask the IP to any of our partners, we can subscribe and publish with his/her broker, in the following way:
-In one terminal:
-
-```
-#!shell
-
-mosquitto_sub -h 192.168.2.14 -t /etsidi/iot/temp -v
-
-```
-
+mosquitto_sub -h 192.168.2.14 -t /etsidi/cyp/temp -v
 In the other terminal:
 
-```
-#!python
+mosquitto_pub -h 192.168.2.14 -t /etsidi/cyp/temp -m 28.2
 
-mosquitto_pub -h 192.168.2.14 -t /etsidi/iot/temp -m 28.2
+Try exchanging messages like a chat. Use two terminals, one to send (publish) and one to receive (subscribe).
 
-```
 
-Try to exchange messages as if it were a chat. Use two terminals, one to send (publish) and one to receive (subscribe).
+### Part 6. Retained messages. 
+
+Use the --retain (-r) option when posting to topic1 (see documentation for more information). In another terminal, subscribe to topic1. Under normal conditions you should not receive anything, but as it was published with --retain, it does arrive. Try --retain and no --retain to see the difference.
+
+To cancel a retained message just send a message with the same topic but empty (-n).
+
+
+### Part 7. Clean session.
+
+By specifying "clean session" as false (-c, --disable-clean-session), if the client disconnects, the messages sent are saved in the broker and when it reconnects it receives them. You need to specify the id of the client (--id) and that the messages have qos 1 or 2 (both in publisher and subscriber).
+
+Try it.
+
+Note: "-q, --qos": Specify the quality of service to use for the message, from 0, 1 and 2. Defaults to 0.
+
+### Part 8. Wills.
+
+There is the possibility of telling the broker that if we disconnect, to send a message to a topic with a message. Try it.
+
+Note: - Use --will-topic, --will-payload, etc.
+
 
 # Exercise 2: Python MQTT#
 

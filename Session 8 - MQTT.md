@@ -339,7 +339,96 @@ Try to investigate how the "last will" option works. Have a look in:
 
 [Mosquitto Web Page](https://mosquitto.org/man/mosquitto_pub-1.html)
 
-# Exercise 3: Node-RED#
+
+# Exercise 3: JSON and MQTT#
+
+### Part 1 ###
+
+Given the following JSON:
+
+```
+#!json
+
+'{"user":"myuser", "localization":"etsidi", "date": 1493041425, "measurements":[{"temp":25.2},{"humid": 54}]}'
+
+```
+
+Create a dictionary variable in Python with json.loads. Try to print its fields individually, for example: 
+
+```
+#!python
+
+mydict['user']
+
+```
+
+¿How do you write the value of "temp" or "humid"?
+
+Now, create a dictionary in python with real values.
+
+Note.- The date is indicated by what is called "timestamp": it indicates the number of seconds that have passed since the "Unix Epoch" (January 1, 1970, UTC).
+In Python it can be obtained with the "time" library and
+
+```
+#!python
+
+time.time()
+```
+
+To obtain the date in a more readable format, you can use the "datetime" library and the function:
+
+```python
+
+datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M:%S')
+
+```
+To go from one to the other you can use the following website:
+[https://www.epochconverter.com](https://www.epochconverter.com)
+
+### Part 2 ###
+
+Validate the JSON in an online "parser", for example:
+[http://json.parser.online.fr](Link URL)
+If you get an error, correct it.
+
+### Part 3 ###
+
+Write two programs in Python and execute them in different terminals:
+
+* One to send the JSON as "payload" of an MQTT message
+
+* Another one to receive it and write its fields on the screen.
+
+You can write the JSON directly and send it as a payload, or create a dictionary in Python, pass it to JSON with json.dumps, and send it. Try both ways.
+
+Note.- When decoding, in Python 3 you must use ".decode ('utf-8'))". Example:
+
+```
+#!python
+
+py_dict=json.loads(msg.payload.decode('utf-8'))
+```
+
+### Part 4 ###
+
+Create a function in Python that encodes the values of the board's sensors (temperature and aperture) and create a JSON with that information.
+
+### Part 5 ###
+
+Create a function that decodes the previous JSON and shows the values in the screen individually. Example:
+	
+```
+#!python
+
+La temperatura es: 23,9 ºC
+```
+
+### Part 6 ###
+
+Create a program that reads the values of the board sensors (temperature and opening), codes them in a JSON and sends them by MQTT. Use the previous functions.
+
+
+# Exercise 4: Node-RED# (OPTIONAL)
 
 We will use the Node-RED program that comes pre-installed in the latest versions of Raspbian. It is in Programming -> Node-RED.
 

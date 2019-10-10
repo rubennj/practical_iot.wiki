@@ -113,10 +113,17 @@ mosquitto_pub -h 127.0.0.1 -t /etsidi/iot/local/temp -m 21.3
 
 If we ask any of our classmates for their IP address, we can subscribe and publish with their broker in the following way. In a terminal:
 
+```
+#!shell
 mosquitto_sub -h 192.168.2.14 -t /etsidi/cyp/temp -v
+```
+
 In the other terminal:
 
+```
+#!shell
 mosquitto_pub -h 192.168.2.14 -t /etsidi/cyp/temp -m 28.2
+```
 
 Try exchanging messages like a chat. Use two terminals, one to send (publish) and one to receive (subscribe).
 

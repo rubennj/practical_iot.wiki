@@ -264,3 +264,85 @@ Please, vary the PWM duty cycle by modifying speed.value from 0.1 to 0.5.
 # Exercise 10: Working with DC motor and DHT sensor #
 
 Write a code that controls the PWM duty cycle of the DC motor depending on which is the temperature value obtained by the DTH11 sensor: The higher the temperature the greater the duty cycle. You should also print the temperature value to validate the code.
+
+
+# MMA8452Q Accelerometer #
+
+Accelerometers are devices that measure acceleration which is the rate of change of speed and direction. It can be positive or negative and involves the X, Y and Z axis (up/down, left/right, forward/back). The accelerometer may be used to detect movement or static orientation detection. Generally, accelerometers contain capacitive plates internally. Some of these are fixed, and others move internally as acceleration forces act upon the sensor.The capacitance between the plates changes if they move in relation to each other. Thus the acceleration is defined based on these variation in capacitance. Most accelerometers have a selectable range of forces to measure which ranges from ±1g up to ±250g. Typically, the smaller the range, the more sensitive the readings will be from the accelerometer. 
+
+The MMA8452Q is a smart, low-power, three-axis micromachined accelerometer. This is packed with embedded functions with flexible user programmable options, configurable to two interrupt pins. The axes are defined as:
+
+![A_2.png](https://bitbucket.org/repo/kMKX5xR/images/3796698465-A_2.png)
+
+
+
+The connections needed are:
+
+
+![A_3.png](https://bitbucket.org/repo/kMKX5xR/images/367837473-A_3.png)
+
+MMA8452 provide 12-bit resolution in two's complement format. For every axis, data are stored in two register (MSB, LSB). The MMA8452Q has user selectable full scales of ±2g/±4g/±8g. Next table shows the values that should be writen in the configuration register for each case:
+
+
+![A_4.png](https://bitbucket.org/repo/kMKX5xR/images/2919361197-A_4.png)
+
+Next table shows the address related to the sensor and registers:
+
+
+![A_5.png](https://bitbucket.org/repo/kMKX5xR/images/929924279-A_5.png)
+
+
+Run the following code in IDE to show the digital acceleration for X, Y and Z axis:
+
+
+```
+#!python
+
+import smbus
+import time
+# Get I2C bus
+bus = smbus.SMBus(1)
+# MMA8452Q address, 0x1C(28)
+# Select Control register, 0x2A(42)
+# 0x00(00)StandBy mode
+bus.write_byte_data(0x1C, 0x2A, 0x00)
+# MMA8452Q address, 0x1C(28)
+# Select Control register, 0x2A(42)
+#0x01(01)Active mode
+bus.write_byte_data(0x1C, 0x2A, 0x01)
+# MMA8452Q address, 0x1C(28)
+# Select Configuration register, 0x0E(14)
+# 0x00(00) Set range to +/- 2g
+bus.write_byte_data(0x1C, 0x0E, 0x00)
+time.sleep(0.5)
+# MMA8452Q address, 0x1C(28)
+# Read data back from 0x00(0), 7 bytes
+# Status register, X-Axis MSB, X-Axis LSB, Y-Axis MSB, Y-Axis LSB, Z-Axis MSB, Z-Axis LSB
+data = bus.read_i2c_block_data(0x1C, 0x00, 7)
+# Convert the data, 2 bytes for each axis
+xAccl = (data[1] * 256 + data[2]) / 16
+if xAccl > 2047 :
+# Maximum value for 12 bits is 4096
+	xAccl -= 4096 
+yAccl = (data[3] * 256 + data[4]) / 16
+if yAccl > 2047 :
+	yAccl -= 4096
+zAccl = (data[5] * 256 + data[6]) / 16
+if zAccl > 2047 :
+	zAccl -= 4096
+# Output data to screen
+print ("Acceleration in X-Axis : %d" %xAccl)
+print ("Acceleration in Y-Axis : %d" %yAccl)
+print ("Acceleration in Z-Axis : %d" %zAccl)
+```
+
+# # Exercise 11: Working with accelerometer #
+Modify previous code to work with a different full range and continuously (to return the axis orientation each second).
+
+
+# Exercise 12: Working with accelerometer #
+Write a code that turns off a LED if the accelerometer is facing down (maximized negative Z component) each second.
+
+
+# Exercise 13: Working with accelerometer #
+Write a code that turns off a LED if the accelerometer detects movement (each second).

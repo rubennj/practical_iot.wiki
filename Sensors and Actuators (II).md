@@ -336,7 +336,7 @@ print ("Acceleration in Y-Axis : %d" %yAccl)
 print ("Acceleration in Z-Axis : %d" %zAccl)
 ```
 
-# # Exercise 11: Working with accelerometer #
+# Exercise 11: Working with accelerometer #
 Modify previous code to work with a different full range and continuously (to return the axis orientation each second).
 
 

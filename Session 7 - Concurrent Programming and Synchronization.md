@@ -11,11 +11,11 @@ The final goal is to have different threads in the same program that communicate
 * another thread could publish the information through MQTT every X minutes;
 * ...
 
-# First step
+# First step #
 
 Two examples of concurrent applications can be found in the folder **session7** of the repository. So, the first step is to test these two examples and try to understand the code and the running.
 
-# Exercise
+# Exercise #
 
 The scheme proposed is summarized in the next figure:
 
@@ -23,22 +23,22 @@ The scheme proposed is summarized in the next figure:
 
 To achieve it, the student must develop the following exercise during the session. It is requested:
 
-## Part 1: Thread "monitor"
+## Part 1: Thread "monitor" ##
 
 * Add a thread that is responsible for monitoring the temperature on the board every 10 seconds. This monitoring consists of printing the temperature on the screen. **This thread must update the global variable**.
 
-## Part 2: Thread "action"
-
+## Part 2: Thread "action" ##
+ 
 * Add a thread that is responsible for carrying out some automated action every minute related to the temperature. For example, if the temperature is less than 22 degrees then switch on the red LED (simulating the heating) and if is higher than 28 degrees then switch on the green LED (simulating the air conditioner), etc. **This thread must read the global variable**.
 
-## Part 3: Synchronization
+## Part 3: Synchronization ##
 
 * Synchronize with a **lock** the access from the previous threads to the global variable.
 
-## Part 4: Thread "x"
+## Part 4: Thread "x" ##
 
-* Think another action in parallel and program it through another thread.
+* Add a thread which send or receive some data through MQTT.
 
-# Help
+# Help #
 
 If you need a tutorial, please, read the [official documentation of the library threading of Python3](https://docs.python.org/3/library/threading.html).

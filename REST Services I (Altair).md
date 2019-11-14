@@ -1,70 +1,40 @@
 # Introduction #
 
-The objective of this practical session is to become familiar with the REST services and with the python library "urllib" to publish and consume data through the http protocol.
-In this way, our Raspberry will be able to upload the data obtained from its entries to a REST server. This data can be easily accessed through any browser / application.
+The objective of this practical session is to become familiar with the REST services, with the POSTMAN app and with the python library "urllib" to publish and consume data through the http protocol. In this way, our Raspberry will be able to upload the data obtained from its entries to a REST server. This data can be easily accessed through any browser / application.
 
 ![REST_Estructura.png](https://bitbucket.org/repo/AbBjrB/images/3925934991-REST_Estructura.png)
 
-We have created a REST server in a Raspberry Pi, using the library "Eve". The server has been designed to use this JSON scheme (included in the settings.py file):
 
-```
-#!json
-{
-    'ciudad': {
-        'type': 'string',
-        'minlength': 1,
-        'maxlength': 10,
-    },
-    'identificador': {
-        'type': 'string',
-        'minlength': 1,
-        'maxlength': 6,
-        'required': True,
-    },
-    'tipo': {
-        'type': 'string',
-        'allowed': ["temp", "hum", "ilu"],
-    },
-    'fecha': {
-        'type': 'string',
-    },
-    'valor': {
-    	'type': 'float',
-    	'required': True,
-    }
-}
-```
+# Exercise 1: Create an account #
 
-In case you want to execute it in your Raspberry Pi, the files to run the server (setting.py and api.py) are provided to you. Run in different terminals:
+We will be working with an online REST service provider called Altair SmartCore. The first thing you have to do is to create an account:
 
-```
-#!bash
+Altair Web: [Altair Smartnetworks](https://www.altairsmartworks.com/)
 
-# Run the mongo db
-> mongod
+And create a device as well.
 
-# Run Eve Server
-> Python api.py
+Once you have your account, we can start feeding it with data.
 
-```
+## Exercise 2: Postman ##
 
-# Exercise 1 #
+To get familiar with the REST protocols we will start working with a tool called POSTMAN. It is a "Chrome" extension. It can be installed directly from the "Chrome" extensions (or in the Raspberry Pi, "Chromium"). In newer versions it is a standalone application. POSTMAN will allow us to get familiar with the commands GET, POST, DELETE, etc.
 
-Once the server is running, connect to the IP provided by the lecturer (http://IP:5000). You will access the data in XML:
+In order to use Altair SmartCore, for security reasons, every operation needs your own APIKEY. LEt's start.
 
-![REST_url1.png](https://bitbucket.org/repo/AbBjrB/images/1316359717-REST_url1.png)
+## GET ##
 
-Navigate the resources available (if any): /medida/ and /medida/t001/
+The GET method allows us to receiver data from the server. You need the URL,
 
-![REST_url2.png](https://bitbucket.org/repo/AbBjrB/images/3441156978-REST_url2.png)
+Try these ones:
+http://api.carriots.com/streams for streams
+http://api.carriots.com/devices for devices
 
-![REST_url3.png](https://bitbucket.org/repo/AbBjrB/images/2361575277-REST_url3.png)
+Enter the URL on the method field and the APIKEY in the "Headers" section:
+carriots.api = YOUR_APIKEY
 
-## Postman ##
+![example_getmethod.png](https://bitbucket.org/repo/kMKX5xR/images/2387393740-example_getmethod.png)
 
-This server can be accessed through the commands GET, POST, DELETE, etc.
-
-To prove it, we are going to use a "Chrome" extension called "Postman". It is installed directly from the "Chrome" extensions (or in the Raspberry Pi, "Chromium").
+--
 
 Examples with "Postman" to obtain, add or modify resources:
 

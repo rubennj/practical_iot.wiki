@@ -223,3 +223,76 @@ It may be useful to receive a notification by email when an event occurs, for ex
 ![Carriots_alert_2.png](https://bitbucket.org/repo/AbBjrB/images/859970132-Carriots_alert_2.png)
 
 -Test it!
+
+# OPTIONAL: ALERTS on thresholds #
+
+In this exercise we will upload temperature data to our Altair SmartCore account and create an alert to receive an email only when the temperature value exceeds a threshold.
+
+* In the corresponding device, add a new property" called "alarmFired" with the value "false".
+
+![Carriots_umbral_1.png](https://bitbucket.org/repo/AbBjrB/images/3605470466-Carriots_umbral_1.png)
+
+* Let's suppose we're going to send data like: {"temp":21}
+
+* Create a new listener, adding the following fields:
+
+** If expression:
+
+```
+#!python
+
+context.data.temp.toBigDecimal() > 25
+```
+
+ 
+** Then expression:
+
+```
+#!python
+
+import com.carriots.sdk.Device;
+import com.carriots.sdk.utils.Email;
+
+
+def device = Device.find('YOUR DEVICE');
+def alarm = device.device_properties.alarmFired;
+
+if (alarm=="false") {
+  def email = new Email();
+  email.to="YOUR EMAIL";
+  email.message="Alarm. Temp: " +context.data.temp;
+ 
+  alarm="true";
+  device.device_properties.alarmFired=alarm;
+  device.update();
+  email.send();
+}
+```
+
+ 
+** Else expression:
+
+```
+#!python
+
+import com.carriots.sdk.Device;
+import com.carriots.sdk.utils.Email;
+
+
+def device = Device.find('YOUR DEVICE');
+def alarm = device.device_properties.alarmFired;
+
+if (alarm=="true") {
+  def email = new Email();
+  email.to="YOUR EMAIL";
+  email.message="End of alarm. Temp: " +context.data.temp;
+ 
+  alarm="false";
+  device.device_properties.alarmFired=alarm;
+  device.update();
+  email.send();
+}
+```
+
+
+* Test it!!

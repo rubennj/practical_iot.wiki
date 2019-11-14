@@ -235,8 +235,8 @@ In this exercise we will upload temperature data to our Altair SmartCore account
 * Let's suppose we're going to send data like: {"temp":21}
 
 * Create a new listener, adding the following fields:
-
-** If expression:
+ 
+* * If expression:
 
 ```
 #!python

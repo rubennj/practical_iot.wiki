@@ -68,9 +68,15 @@ You should get an OK message: {"response":"OK"}
 
 ![example_post.png](https://bitbucket.org/repo/kMKX5xR/images/351052524-example_post.png)
 
-Now that you have data, you can request the data of specific stream, adding the ID_developer to the URL:
+Now that you have data, you can request the data in order, using in the param tab the param "order" with the value 1 or -1 (check the documentation: https://www.altairsmartworks.com/developers/documentation/api/data_management)
+
+You can request the data of specific stream, adding the ID_developer to the URL:
 
 http://api.altairsmartcore.com/streams/-- ID_developer --/
+
+Or as a "param" in the tab:
+
+![example_iddeveloper.png](https://bitbucket.org/repo/kMKX5xR/images/1127661561-example_iddeveloper.png)
 
 
 ## DELETE ##

@@ -5,7 +5,7 @@ The objective of this practical session is to become familiar with the REST serv
 ![REST_Estructura.png](https://bitbucket.org/repo/AbBjrB/images/3925934991-REST_Estructura.png)
 
 
-# Exercise 1: Create an account #
+# PART 1: Create an account #
 
 We will be working with an online REST service provider called Altair SmartCore. The first thing you have to do is to create an account:
 
@@ -17,7 +17,7 @@ And create a device as well.
 
 Once you have your account, we can start feeding it with data.
 
-# Exercise 2: Postman #
+# PART 2: Postman #
 
 To get familiar with the REST protocols we will start working with a tool called POSTMAN. It is a "Chrome" extension. It can be installed directly from the "Chrome" extensions (or in the Raspberry Pi, "Chromium"). In newer versions it is a standalone application. POSTMAN will allow us to get familiar with the commands GET, POST, DELETE, etc.
 
@@ -90,7 +90,7 @@ You need to find the id_developer code and execute a DELETE method.
 
 
 
-# EXERCISE 3: Altair Smartcore (formerly CARRIOTS) #
+# PART 3: Altair Smartcore (formerly CARRIOTS) #
 
 Check the [Altair SmartCore Documentation](https://www.altairsmartworks.com/smartcore/developers/documentation/api/data_management)
 
@@ -197,6 +197,7 @@ Do tests by accessing the Altair Smartcore information of your account.
 
 Use the Delete method to delete data in Altair Smartcore.
 
+# Exercises #
 
 ## Exercise 1 ##
 

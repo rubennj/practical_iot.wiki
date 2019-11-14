@@ -68,20 +68,17 @@ You should get an OK message: {"response":"OK"}
 
 ![example_post.png](https://bitbucket.org/repo/kMKX5xR/images/351052524-example_post.png)
 
+## DELETE ##
+
+To delete a stream, you can check the documentation:
+https://www.altairsmartworks.com/developers/documentation/api/data_management
+
+You need to find the id_developer code and execute a DELETE method.
+
+![example_delete.png](https://bitbucket.org/repo/kMKX5xR/images/3646750700-example_delete.png)
 
 --
 
-- Add (POST method): Here it is necessary to add a header to indicate the format of what we are going to send, in this case JSON: 'Content-Type: application/json'
-
-![REST_Postman_post1.png](https://bitbucket.org/repo/AbBjrB/images/1470396565-REST_Postman_post1.png)
-
-And then specify the data, either in RAW format:
-
-![REST_Postman_post2.png](https://bitbucket.org/repo/AbBjrB/images/2558615744-REST_Postman_post2.png)
-
-or thanks to the form (x-www-form-urlencoded in this case):
-
-![REST_Postman_post3.png](https://bitbucket.org/repo/AbBjrB/images/3196669872-REST_Postman_post3.png)
 
 - Delete (DELETE method): to delete an item we have to use the "id" field and the "etag" field, to make sure we do not delete it by accident. For this, in the URL we will add the "id" (ip:5000/medida/id). And we will add a field in the header: IF-Match = etag. We get the etag by doing a GET, or we get directly every time we make a POST.
 

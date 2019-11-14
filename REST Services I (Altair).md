@@ -13,6 +13,8 @@ Altair Web: [Altair Smartnetworks](https://www.altairsmartworks.com/)
 
 And create a device as well.
 
+![devices.png](https://bitbucket.org/repo/kMKX5xR/images/1960977581-devices.png)
+
 Once you have your account, we can start feeding it with data.
 
 ## Exercise 2: Postman ##

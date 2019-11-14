@@ -17,7 +17,7 @@ And create a device as well.
 
 Once you have your account, we can start feeding it with data.
 
-## Exercise 2: Postman ##
+# Exercise 2: Postman #
 
 To get familiar with the REST protocols we will start working with a tool called POSTMAN. It is a "Chrome" extension. It can be installed directly from the "Chrome" extensions (or in the Raspberry Pi, "Chromium"). In newer versions it is a standalone application. POSTMAN will allow us to get familiar with the commands GET, POST, DELETE, etc.
 
@@ -32,19 +32,41 @@ http://api.carriots.com/streams for streams
 http://api.carriots.com/devices for devices
 
 Enter the URL on the method field and the APIKEY in the "Headers" section:
+
 carriots.api = YOUR_APIKEY
 
 ![example_getmethod.png](https://bitbucket.org/repo/kMKX5xR/images/2387393740-example_getmethod.png)
 
+You should get an OK. Probably you have no data because you have just created your account. So let's upload some data.
+
+## POST ##
+
+To post data we need some more parameters. Use the same ULR and APIKEY, but in the body include the following:
+
+
+```
+#!JSON
+
+{
+        "protocol":"v2",
+        "at":1573731687,
+        "device":"Pi1@fishminator.fishminator",
+        "data":{
+                "temp":"21",
+                "hum":"58"
+        }
+}
+```
+The "at" field is the date, in UNIX timestamp format. Check it out here:
+https://www.unixtimestamp.com/
+
+The "device" field is the name of your device, the one you have created just before.
+
+The "data" field is the data you want to upload.
+
+
+
 --
-
-Examples with "Postman" to obtain, add or modify resources:
-
-- Get (GET method): enter the URL and click send.
-
-![REST_Postman_get1.png](https://bitbucket.org/repo/AbBjrB/images/130239067-REST_Postman_get1.png)
-
-![REST_Postman_get2.png](https://bitbucket.org/repo/AbBjrB/images/4125724642-REST_Postman_get2.png)
 
 - Add (POST method): Here it is necessary to add a header to indicate the format of what we are going to send, in this case JSON: 'Content-Type: application/json'
 

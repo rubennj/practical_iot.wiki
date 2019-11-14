@@ -68,6 +68,11 @@ You should get an OK message: {"response":"OK"}
 
 ![example_post.png](https://bitbucket.org/repo/kMKX5xR/images/351052524-example_post.png)
 
+Now that you have data, you can request the data of specific stream, adding the ID_developer to the URL:
+
+http://api.altairsmartcore.com/streams/-- ID_developer --/
+
+
 ## DELETE ##
 
 To delete a stream, you can check the documentation:

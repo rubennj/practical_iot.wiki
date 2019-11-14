@@ -228,15 +228,15 @@ It may be useful to receive a notification by email when an event occurs, for ex
 
 In this exercise we will upload temperature data to our Altair SmartCore account and create an alert to receive an email only when the temperature value exceeds a threshold.
 
-1. In the corresponding device, add a new property" called "alarmFired" with the value "false".
+* In the corresponding device, add a new property" called "alarmFired" with the value "false".
 
 ![Carriots_umbral_1.png](https://bitbucket.org/repo/AbBjrB/images/3605470466-Carriots_umbral_1.png)
 
-2. Let's suppose we're going to send data like: {"temp":21}
+* Let's suppose we're going to send data like: {"temp":21}
 
-3. Create a new listener, adding the following fields:
+* Create a new listener, adding the following fields:
  
-* If expression:
+  * If expression:
 
 ```
 #!python
@@ -245,7 +245,7 @@ context.data.temp.toBigDecimal() > 25
 ```
 
  
-* Then expression:
+  * Then expression:
 
 ```
 #!python
@@ -270,7 +270,7 @@ if (alarm=="false") {
 ```
 
  
-* Else expression:
+  * Else expression:
 
 ```
 #!python
@@ -295,4 +295,4 @@ if (alarm=="true") {
 ```
 
 
-4. Test it!!
+* Test it!!

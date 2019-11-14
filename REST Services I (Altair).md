@@ -198,7 +198,11 @@ Do tests by accessing the Altair Smartcore information of your account.
 Use the Delete method to delete data in Altair Smartcore.
 
 
-## Home exercise ##
+## Exercise 1 ##
+
+Write a program that reads data from a sensor and post it in your SmartCore account.
+
+## Exercise 2 ##
 
 Write a program that receives data from the server, and delete the oldest one (always leaving at least one data on the server).
 

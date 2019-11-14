@@ -5,7 +5,7 @@ In this way, our Raspberry will be able to upload the data obtained from its ent
 
 ![REST_Estructura.png](https://bitbucket.org/repo/AbBjrB/images/3925934991-REST_Estructura.png)
 
-We have created a REST server in a Raspberry Pi, using the library "Eve". The server has been design to use this JSON scheme (included in the settings.py file):
+We have created a REST server in a Raspberry Pi, using the library "Eve". The server has been designed to use this JSON scheme (included in the settings.py file):
 
 ```
 #!json

@@ -37,7 +37,7 @@ carriots.api = YOUR_APIKEY
 
 ![example_getmethod.png](https://bitbucket.org/repo/kMKX5xR/images/2387393740-example_getmethod.png)
 
-You should get an OK. Probably you have no data because you have just created your account. So let's upload some data.
+You should get some data or probably not because you have just created your account. So let's upload some data.
 
 ## POST ##
 
@@ -64,6 +64,9 @@ The "device" field is the name of your device, the one you have created just bef
 
 The "data" field is the data you want to upload.
 
+You should get an OK message: {"response":"OK"}
+
+![example_post.png](https://bitbucket.org/repo/kMKX5xR/images/351052524-example_post.png)
 
 
 --

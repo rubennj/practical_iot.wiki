@@ -41,7 +41,7 @@ You should get some data or probably not because you have just created your acco
 
 ## POST ##
 
-To post data we need some more parameters. Use the same ULR and APIKEY, but in the body include the following:
+To post data we need some more parameters. Use the same URL and APIKEY, but in the body include the following:
 
 
 ```
@@ -84,7 +84,7 @@ Or as a "param" in the tab:
 To delete a stream, you can check the documentation:
 https://www.altairsmartworks.com/developers/documentation/api/data_management
 
-You need to find the id_developer code and execute a DELETE method.
+You need to find the id_developer code and execute a DELETE method. Be aware of the "/" at the end!
 
 ![example_delete.png](https://bitbucket.org/repo/kMKX5xR/images/3646750700-example_delete.png)
 
@@ -98,8 +98,8 @@ Altair Web: [Altair Smartnetworks](https://www.altairsmartworks.com/)
 
 ## POST in Altair Smartcore ##
 
-We will use the library "urllib" to send data to our Carriots account. For this we need to have an account and a device. We also need the KEY API and the device ID, which we will obtain in the Carriots website:
-My Settings> My Account> Full Privileges Apikey
+We will use the library "urllib" to send data to our SmartCore account. For this we need to have an account and a device. We also need the APIKEY and the device ID, which we will obtain in the website:
+Settings> APIKEYS> Full Privileges Apikey
 
 For this we will use the following instructions:
 

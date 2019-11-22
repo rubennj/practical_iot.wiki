@@ -125,7 +125,7 @@ Import the library **request** to pass the parameter (value of the LED). Copy th
 
 ```
 #!python
-@app.route("/maqueta/pin/<int:pin>", methods=['POST'])
+@app.route("/board/pin/<int:pin>", methods=['POST'])
 def setPin(pin):
 	value = request.form['value']
 	# value can be 0 or 1 to set to high/low

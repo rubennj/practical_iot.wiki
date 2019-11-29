@@ -88,7 +88,7 @@ try:
         # Read the temp sensor using the configured driver
         temperature = # WRITE_HERE_THE_CALL_TO_GET_TEMPERATURE
         iso = time.ctime()
-	reed = # WRITE_HERE_THE_CALL_TO_GET_TEMPERATURE
+        reed = # WRITE_HERE_THE_CALL_TO_GET_TEMPERATURE
         # Print for debugging, uncomment the below line
         print("[%s] Temp: %s, Reed: %s" % (iso, temperature, reed)) 
         # Create the JSON data structure

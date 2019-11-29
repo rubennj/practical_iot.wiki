@@ -119,8 +119,8 @@ try:
         ]
         # Send the temperature measurement to InfluxDB
         client.write_points(data)
-	# Send the reed measurement to InfluxDB
-	client.write_points(data2)
+        # Send the reed measurement to InfluxDB
+        client.write_points(data2)
         # Wait until it's time to query again...
         time.sleep(interval)
  
@@ -172,7 +172,7 @@ The first step is to add the InfluxDB source to the apt repository by creating a
     sudo service influxdb start
 ```
 
-Acceder a la shell:
+How to access to the shell:
 
 ```
 #!python

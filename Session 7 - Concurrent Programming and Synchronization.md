@@ -20,7 +20,7 @@ Two examples of concurrent applications can be found in the folder **session7** 
 
 The scheme proposed is summarized in the next figure:
 
-![schema-exercise-session7.png](https://bitbucket.org/repo/kMKX5xR/images/2956822399-schema-exercise-session7.png)
+![schema-exercise-session7.png](https://bitbucket.org/repo/kMKX5xR/images/2891289659-schema-exercise-session7.png)
 
 To achieve it, the student must develop the following exercise during the session. It is requested:
 

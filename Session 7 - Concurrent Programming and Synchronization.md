@@ -9,6 +9,7 @@ The final goal is to have different threads in the same program that communicate
 * A thread could monitor the data of all the components of the board every X seconds (temperature, state of the LEDs, magnetic proximity sensor, ...); 
 * another thread could carry out actions over sensors (for example, if the temperature reaches 28 degrees then the three LEDs light up; 
 * another thread could publish the information through MQTT every X minutes;
+* another thread could send the information to an IoT platform;
 * ...
 
 # First step #
@@ -34,10 +35,6 @@ To achieve it, the student must develop the following exercise during the sessio
 ## Part 3: Synchronization ##
 
 * Synchronize with a **lock** the access from the previous threads to the global variable.
-
-## Part 4: Thread "x" ##
-
-* Add a thread which send or receive some data through MQTT.
 
 # Help #
 

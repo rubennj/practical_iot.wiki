@@ -314,7 +314,7 @@ Subscribe also to a topic to be able to send and receive in the same program.
 
 ### Part 4 ###
 
-Use the sensor board to publish values (i.e. temperature). Create the topics that are necessary. Send the values automatically every 2 sec, or when one of the buttons is pressed. Turn on an LED each time a message is received.
+Use the sensor board to publish values (e.g. temperature). Create the topics that are necessary. Send the values automatically every 2 sec, or when one of the buttons is pressed. Turn on an LED each time a message is received.
 
 ### Part 5. 
 
@@ -411,7 +411,7 @@ py_dict=json.loads(msg.payload.decode('utf-8'))
 
 ### Part 4 ###
 
-Create a function in Python that encodes the values of the board's sensors (temperature and aperture) and create a JSON with that information.
+Create a function in Python that encodes the values of the board's sensors (e.g. temperature) and create a JSON with that information.
 
 ### Part 5 ###
 
@@ -425,10 +425,10 @@ La temperatura es: 23,9 ºC
 
 ### Part 6 ###
 
-Create a program that reads the values of the board sensors (temperature and opening), codes them in a JSON and sends them by MQTT. Use the previous functions.
+Create a program that reads the values of the board sensors (e.g. temperature), codes them in a JSON and sends them by MQTT. Use the previous functions.
 
 
-# Exercise 4: Node-RED# (OPTIONAL)
+# (OPTIONAL) Exercise 4: Node-RED# (OPTIONAL)
 
 We will use the Node-RED program that comes pre-installed in the latest versions of Raspbian. It is in Programming -> Node-RED.
 

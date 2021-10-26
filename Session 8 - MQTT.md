@@ -12,12 +12,12 @@ In this tutorial students can find some exercises that they must develop during 
 
 The initial model for this subject is formed by the following components:
 
-* Raspberry Pi 3 Model B
+* Raspberry Pi 3 / 4 / 400
 
-* Sensors and actuators board: buttons, temperature sensor, reed sensor, LEDs.
+* Sensors and actuators board: buttons, temperature sensor, reed sensor, LEDs, senseHAT.
 
 ## Software ##
-We will use RASPBIAN JESSIE WITH PIXEL v4.x.
+We will use RASPBIAN last version available.
 
 # Exercise 1: Mosquito broker/client #
 

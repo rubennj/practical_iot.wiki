@@ -197,7 +197,7 @@ Create a MQTT client:
 client = mqtt.Client()
 ```
 
-Associate the functions for when we connect and when we receive a message:
+Link the on_connect function to the event:
 
 ```
 #!python

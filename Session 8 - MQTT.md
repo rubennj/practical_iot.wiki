@@ -170,17 +170,7 @@ import paho.mqtt.client as mqtt  #import the client1
 
 ```
 
-Create a function to do something when connecting to the broker:
-
-```
-#!python
-
-def on_connect(client, userdata, flags, rc):
-    m="Connected flags: " + str(flags) + " result code: " + str(rc) + " client1_id: " + str(client)
-    print(m)
-```
-
-Add the broker address (either the Raspberry IP or an external server):
+Add a variable to store the broker address (either the Raspberry IP or an external server):
 
 ```
 #!python
@@ -197,7 +187,17 @@ Create a MQTT client:
 client = mqtt.Client()
 ```
 
-Link the on_connect function to the event:
+When connecting, there is a way to call a function. To do that, create a function to do something when connecting to the broker:
+
+```
+#!python
+
+def on_connect(client, userdata, flags, rc):
+    m="Connected flags: " + str(flags) + " result code: " + str(rc) + " client1_id: " + str(client)
+    print(m)
+```
+
+And ilnk the on_connect function to the event:
 
 ```
 #!python
@@ -213,7 +213,7 @@ Establish the connection:
 
 client.connect(broker_address, 1883, 60)
 ```
-60 refers to keep alive, the maximum period in seconds allowed between communications with the broker. If no other messages are being exchanged, this controls the rate at which the client will send ping messages to the broker
+1883 is the default port, 60 refers to keep alive, the maximum period in seconds allowed between communications with the broker. If no other messages are being exchanged, this controls the rate at which the client will send ping messages to the broker
 
 Now the most important thing. We need to activate the automatic package processing system. If it is not activated, the data of the incoming network will not be processed and the data of the outgoing network can not be sent in a timely manner. There are several ways. Here we do it with "loop_start" and "loop_stop":
 

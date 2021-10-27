@@ -19,6 +19,18 @@ The initial model for this subject is formed by the following components:
 ## Software ##
 We will use RASPBIAN last version available.
 
+
+# Installations #
+
+```
+#!shell
+sudo pip3 install paho-mqtt
+
+sudo apt-get install mosquitto
+sudo apt-get install mosquitto mosquitto-clients
+```
+
+
 # Exercise 1: Mosquito broker/client #
 
 In this exercise we are going to get familiar with the use of the commands that Mosquitto provides for the command line.

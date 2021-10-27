@@ -398,6 +398,6 @@ Create a function that decodes the previous JSON and shows the values in the scr
 La temperatura es: 23,9 ºC
 ```
 
-### Part 6 ###
+### Part 6 (Deliverable) ###
 
 Create a program that reads the values of the board sensors (e.g. temperature), codes them in a JSON and sends them by MQTT. Use the previous functions.

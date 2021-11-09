@@ -9,7 +9,7 @@ The objective of this practical session is to become familiar with the REST serv
 
 We will be working with an online REST service provider called Altair SmartCore. The first thing you have to do is to create an account:
 
-Altair Web: [Altair Smartnetworks](https://www.altairsmartcore.com/)
+Altair Web: [Altair SmartWorks](https://www.altairsmartcore.com/)
 
 And create a device as well.
 

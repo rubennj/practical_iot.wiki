@@ -5,7 +5,8 @@ Link to guided notes and [code](https://bitbucket.org/abrunete/practical_iot/src
 ## Lecturers
 
 * Miguel Hernando: miguel.hernando (at) upm.es
-* Rebeca Herrero: rebeca.herrero (at) upm.es
+* Rubén Núñez: ruben.nunez (at) upm.es
+* Jose Sánchez: jose.sanchezdelrio (at) upm.es
 * Raquel Cedazo: raquel.cedazo (at) upm.es
 * Alberto Brunete: alberto.brunete (at) upm.es (Coordinador)
 

@@ -1,7 +1,5 @@
 # REST Services (Raspberry as a server - Flask) #
 
-[PRESENTATION (PDF)](https://bitbucket.org/abrunete/practical_iot/raw/3da58010ac9002bfe51f8277ef4ef73662019108/2017-2018/Session11-Flask/Session11_Flask.pdf)
-
 ## Introduction ##
 
 The objective of this last practice is to program a REST server that communicates with the demo board and can read the value of each of the components (temperature, proximity sensor, etc.) and interact over them (turn on LED, activate button, take a picture, ...).

@@ -12,10 +12,6 @@ The final goal is to have different threads in the same program that communicate
 * another thread could send the information to an IoT platform;
 * ...
 
-# First step #
-
-Two examples of concurrent applications can be found in the folder **session7** of the repository. So, the first step is to test these two examples and try to understand the code and the running.
-
 # Exercise #
 
 The scheme proposed is summarized in the next figure:

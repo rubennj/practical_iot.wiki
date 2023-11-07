@@ -194,7 +194,7 @@ def on_connect(client, userdata, flags, rc):
     print(m)
 ```
 
-And ilnk the on_connect function to the event:
+And link the on_connect function to the event:
 
 ```
 #!python

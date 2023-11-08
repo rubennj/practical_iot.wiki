@@ -49,8 +49,7 @@ As we have seen, to implement a publish-subscribe communication we need a broker
 
 The first thing we will do is to subscribe to a topic. As we do not know the topics available, use a wildcard:
 
-```
-#!shell
+```shell
 
 mosquitto_sub -h test.mosquitto.org -t "#" -v
 
@@ -78,16 +77,14 @@ Subscribe only to some of the topics we have received previously.
 Open another terminal. Use one terminal to publish, and another to subscribe. Create a topic of your choice, for example "/etsidi/iot/temp"
 In a terminal execute:
 
-```
-#!shell
+```shell
 
 mosquitto_sub -h test.mosquitto.org -t /etsidi/iot/# -v
 ```
 
 In the other terminal:
 
-```
-#!shell
+```shell
 
 mosquitto_pub -h test.mosquitto.org -t /etsidi/iot/temp -m 21.3
 
@@ -99,24 +96,21 @@ Try sending a string: Hola, and "Hola". Do quotes make any difference?
 Now let's set up our own broker on our Raspberry Pi. This is immediate, because when installing mosquitto on the Raspberry Pi, we automatically install a broker that runs automatically on port 1883 when starting the Raspberry. So we can do the same as before, but without the host:
 In a terminal:
 
-```
-#!shell
+```shell
 
 mosquitto_sub -t /etsidi/iot/local/temp -v
 ```
 
 In the other terminal:
 
-```
-#!shell
+```shell
 
 mosquitto_pub -t /etsidi/iot/local/temp -m 21.3
 ```
 
 This is equivalent to:
-```
-#!shell
 
+```shell
 mosquitto_pub -h 127.0.0.1 -t /etsidi/iot/local/temp -m 21.3
 ```
 
@@ -127,23 +121,22 @@ allow_anonymous true
 listener 1883 0.0.0.0
 
 and restart Mosquitto (as service or not).
-```
-$ sudo service mosquitto restart
+
+```shell
+sudo service mosquitto restart
 ```
 
 ### Part 5.
 
 If we ask any of our classmates for their IP address, we can subscribe and publish with their broker in the following way. In a terminal:
 
-```
-#!shell
+```shell
 mosquitto_sub -h 192.168.2.14 -t /etsidi/cyp/temp -v
 ```
 
 In the other terminal:
 
-```
-#!shell
+```shell
 mosquitto_pub -h 192.168.2.14 -t /etsidi/cyp/temp -m 28.2
 ```
 
@@ -232,8 +225,7 @@ Now we are going to make a subscription:
 
 Import:
 
-```
-#!python
+```python
 
 import paho.mqtt.client as mqtt
 
@@ -241,7 +233,7 @@ import paho.mqtt.client as mqtt
 
 Create a function to do something when connecting to the broker:
 
-```
+```python
 # The callback for when the client receives a CONNACK response from the server.
 def on_connect(client, userdata, flags, rc):
     print("Connected with result code "+str(rc))
@@ -253,8 +245,7 @@ def on_connect(client, userdata, flags, rc):
 
 Create a function to do something (write on screen in this case) every time we receive a message:
 
-```
-#!python
+```python
 
 def on_message(client1, userdata, message):
     print("message received  "  ,str(message.payload.decode("utf-8")))
@@ -264,30 +255,28 @@ def on_message(client1, userdata, message):
 
 Create a MQTT client:
 
-```
+```python
 client = mqtt.Client()
 ```
 
 
 Associate the functions for when we connect and when we receive a message:
 
-```
+```python
 client.on_connect = on_connect
 client.on_message = on_message
 ```
 
 Establish the connection:
 
-```
-#!python
+```python
 
 client.connect("iot.eclipse.org", 1883, 60)
 ```
 
 Create an infinite loop (be careful, it blocks the program!) to receive messages:
 
-```
-#!python
+```python
 
 client.loop_forever()
 ```
@@ -296,8 +285,7 @@ client.loop_forever()
 
 We see that our code goes between "loop_start()" and "loop_stop()":
 
-```
-#!python
+```python
 client.loop_start()    
 # Código
 client.loop_stop()
@@ -318,8 +306,7 @@ Use the sensor board to publish values (e.g. temperature). Create the topics tha
 
 Given the following JSON:
 
-```
-#!json
+```json
 
 '{"user":"myuser", "localization":"etsidi", "date": 1493041425, "measurements":[{"temp":25.2},{"humid": 54}]}'
 
@@ -327,8 +314,7 @@ Given the following JSON:
 
 Create a dictionary variable in Python with json.loads. Try to print its fields individually, for example: 
 
-```
-#!python
+```python
 
 mydict['user']
 
@@ -341,8 +327,7 @@ Now, create a dictionary in python with real values.
 Note.- The date is indicated by what is called "timestamp": it indicates the number of seconds that have passed since the "Unix Epoch" (January 1, 1970, UTC).
 In Python it can be obtained with the "time" library and
 
-```
-#!python
+```python
 
 time.time()
 ```
@@ -375,8 +360,7 @@ You can write the JSON directly and send it as a payload, or create a dictionary
 
 Note.- When decoding, in Python 3 you must use ".decode ('utf-8'))". Example:
 
-```
-#!python
+```python
 
 py_dict=json.loads(msg.payload.decode('utf-8'))
 ```
@@ -389,8 +373,7 @@ Create a function in Python that encodes the values of the board's sensors (e.g.
 
 Create a function that decodes the previous JSON and shows the values in the screen individually. Example:
 	
-```
-#!python
+```python
 
 La temperatura es: 23,9 ºC
 ```

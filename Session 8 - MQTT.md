@@ -249,8 +249,6 @@ import paho.mqtt.client as mqtt
 Create a function to do something when connecting to the broker:
 
 ```
-#!python
-
 # The callback for when the client receives a CONNACK response from the server.
 def on_connect(client, userdata, flags, rc):
     print("Connected with result code "+str(rc))

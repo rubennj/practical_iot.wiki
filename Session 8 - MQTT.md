@@ -170,8 +170,7 @@ All the information about the library can be found here:
 Run the following example to post something:
 Import the library:
 
-```
-#!python
+```python
 
 import paho.mqtt.client as mqtt  #import the client1
 
@@ -179,8 +178,7 @@ import paho.mqtt.client as mqtt  #import the client1
 
 Add a variable to store the broker address (either the Raspberry IP or an external server):
 
-```
-#!python
+```python
 
 #broker_address="192.168.1.184" # Use the Raspberry Pi IP address
 broker_address="iot.eclipse.org"
@@ -188,16 +186,14 @@ broker_address="iot.eclipse.org"
 
 Create a MQTT client:
 
-```
-#!python
+```python
 
 client = mqtt.Client()
 ```
 
 When connecting, there is a way to call a function. To do that, create a function to do something when connecting to the broker:
 
-```
-#!python
+```python
 
 def on_connect(client, userdata, flags, rc):
     m="Connected flags: " + str(flags) + " result code: " + str(rc) + " client1_id: " + str(client)
@@ -206,8 +202,7 @@ def on_connect(client, userdata, flags, rc):
 
 And link the on_connect function to the event:
 
-```
-#!python
+```python
 
 client.on_connect = on_connect
 ```
@@ -215,8 +210,7 @@ client.on_connect = on_connect
 
 Establish the connection:
 
-```
-#!python
+```python
 
 client.connect(broker_address, 1883, 60)
 ```
@@ -224,8 +218,7 @@ client.connect(broker_address, 1883, 60)
 
 Now the most important thing. We need to activate the automatic package processing system. If it is not activated, the data of the incoming network will not be processed and the data of the outgoing network can not be sent in a timely manner. There are several ways. Here we do it with "loop_start" and "loop_stop":
 
-```
-#!python
+```python
 
 client.loop_start()    #start the loop
 client.publish("/etsidi/val",23) # Publicamos

@@ -273,8 +273,7 @@ def on_message(client1, userdata, message):
 
 Create a MQTT client:
 
-```#!python
-
+```
 client = mqtt.Client()
 ```
 

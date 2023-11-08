@@ -23,7 +23,7 @@ We will use RASPBIAN last version available.
 # Installations #
 
 In the command line, type:
-```
+```shell
 sudo pip3 install paho-mqtt
 
 sudo apt-get install mosquitto

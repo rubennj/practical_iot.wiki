@@ -273,8 +273,7 @@ def on_message(client1, userdata, message):
 
 Create a MQTT client:
 
-```
-#!python
+```#!python
 
 client = mqtt.Client()
 ```
@@ -283,8 +282,6 @@ client = mqtt.Client()
 Associate the functions for when we connect and when we receive a message:
 
 ```
-#!python
-
 client.on_connect = on_connect
 client.on_message = on_message
 ```
@@ -297,7 +294,7 @@ Establish the connection:
 client.connect("iot.eclipse.org", 1883, 60)
 ```
 
-Create an infinite loop (be careful!) to receive messages:
+Create an infinite loop (be careful, it blocks the program!) to receive messages:
 
 ```
 #!python

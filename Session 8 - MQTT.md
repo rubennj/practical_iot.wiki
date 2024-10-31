@@ -12,7 +12,7 @@ In this tutorial students can find some exercises that they must develop during 
 
 The initial model for this subject is formed by the following components:
 
-* Raspberry Pi 3 / 4 / 400
+* Raspberry Pi 3 / 4 / 5 /400
 
 * Sensors and actuators board: buttons, temperature sensor, reed sensor, LEDs, senseHAT.
 
@@ -24,10 +24,10 @@ We will use RASPBIAN last version available.
 
 In the command line, type:
 ```shell
-sudo pip3 install paho-mqtt
+sudo apt install python3-paho-mqtt
 
-sudo apt-get install mosquitto
-sudo apt-get install mosquitto mosquitto-clients
+sudo apt install mosquitto
+sudo apt install mosquitto mosquitto-clients
 ```
 
 

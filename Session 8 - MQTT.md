@@ -325,9 +325,9 @@ mydict['user']
 
 ```
 
-¿How do you write the value of "temp" or "humid"?
+¿How do you change the value of "temp" or "humid"?
 
-Now, create a dictionary in python with real values.
+Now, create a dictionary in python with real values: obtain them from the SenseHat.
 
 Note.- The date is indicated by what is called "timestamp": it indicates the number of seconds that have passed since the "Unix Epoch" (January 1, 1970, UTC).
 In Python it can be obtained with the "time" library and
@@ -347,21 +347,21 @@ datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M:%S')
 To go from one to the other you can use the following website:
 [https://www.epochconverter.com](https://www.epochconverter.com)
 
+
 ### Part 2 ###
-
-Validate the JSON in an online "parser", for example:
-[http://json.parser.online.fr](Link URL)
-If you get an error, correct it.
-
-### Part 3 ###
 
 Write two programs in Python and execute them in different terminals:
 
-* One to send the JSON as "payload" of an MQTT message
+* One that reads the values of the board sensors (e.g. temperature), codes them in a JSON and sends them by MQTT. Use the previous functions.
 
-* Another one to receive it and write its fields on the screen.
+* Another one to receive it and write its fields on the screen. Example:
 
-You can write the JSON directly and send it as a payload, or create a dictionary in Python, pass it to JSON with json.dumps, and send it. Try both ways.
+```python
+
+La temperatura es: 23,9 ºC
+```
+
+You can write the JSON directly and send it as a payload, or create a dictionary in Python, pass it to JSON with json.dumps, and send it.
 
 Note.- When decoding, in Python 3 you must use ".decode ('utf-8'))". Example:
 
@@ -370,11 +370,11 @@ Note.- When decoding, in Python 3 you must use ".decode ('utf-8'))". Example:
 py_dict=json.loads(msg.payload.decode('utf-8'))
 ```
 
-### Part 4 ###
+### Homework: Part 3 ###
 
 Create a function in Python that encodes the values of the board's sensors (e.g. temperature) and create a JSON with that information.
 
-### Part 5 ###
+### Homework: Part 4 ###
 
 Create a function that decodes the previous JSON and shows the values in the screen individually. Example:
 	
@@ -382,7 +382,3 @@ Create a function that decodes the previous JSON and shows the values in the scr
 
 La temperatura es: 23,9 ºC
 ```
-
-### Part 6 (Deliverable) ###
-
-Create a program that reads the values of the board sensors (e.g. temperature), codes them in a JSON and sends them by MQTT. Use the previous functions.

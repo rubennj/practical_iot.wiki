@@ -116,9 +116,13 @@ mosquitto_pub -h 127.0.0.1 -t /etsidi/iot/local/temp -m 21.3
 
 Note in case you get "connection refused" error. As informed [here](https://mosquitto.org/man/mosquitto-conf-5.html), since v1.7 (2022) allow_anonymous defaulted to false. To set it back to true, edit Mosquitto configuration file ( /etc/mosquitto/conf.d/mosquitto.conf ) adding these lines:
 
-allow_anonymous true
 
+```python
+
+allow_anonymous true
 listener 1883 0.0.0.0
+```
+
 
 and restart Mosquitto (as service or not).
 

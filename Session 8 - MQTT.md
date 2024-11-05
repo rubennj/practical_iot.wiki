@@ -152,7 +152,7 @@ Try exchanging messages like a chat. Use two terminals, one to send (publish) an
 Now we are going to use a MQTT library called "paho.mqtt.client" to make our own program in Python, which will allow us to publish and subscribe, and execute actions depending on the received messages. This library provides several functions that we will see below.
 
 All the information about the library can be found here:
-[https://pypi.python.org/pypi/paho-mqtt/1.3.1](https://pypi.python.org/pypi/paho-mqtt/1.3.1)
+[https://pypi.org/project/paho-mqtt/](https://pypi.org/project/paho-mqtt/)
 
 
 ### Part 1 ###

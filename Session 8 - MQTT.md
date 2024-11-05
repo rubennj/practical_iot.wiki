@@ -174,22 +174,22 @@ Add a variable to store the broker address (either the Raspberry IP or an extern
 ```python
 
 #broker_address="192.168.1.184" # Use the Raspberry Pi IP address
-broker_address="iot.eclipse.org"
+broker_address="test.mosquitto.org"
 ```
 
 Create a MQTT client:
 
 ```python
 
-client = mqtt.Client()
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 ```
 
 When connecting, there is a way to call a function. To do that, create a function to do something when connecting to the broker:
 
 ```python
 
-def on_connect(client, userdata, flags, rc):
-    m="Connected flags: " + str(flags) + " result code: " + str(rc) + " client1_id: " + str(client)
+def on_connect(client, userdata, flags, reason_code, properties):
+    m="Connected flags: "+str(flags)+" result code: " +str(reason_code)+" client1_id: "+str(client)
     print(m)
 ```
 
@@ -235,8 +235,9 @@ Create a function to do something when connecting to the broker:
 
 ```python
 # The callback for when the client receives a CONNACK response from the server.
-def on_connect(client, userdata, flags, rc):
-    print("Connected with result code "+str(rc))
+def on_connect(client, userdata, flags, reason_code, properties):
+    m="Connected flags: "+str(flags)+" result code: " +str(reason_code)+" client1_id: "+str(client)
+    print(m)
 
     # Subscribing in on_connect() means that if we lose the connection and
     # reconnect then subscriptions will be renewed.
@@ -256,7 +257,7 @@ def on_message(client1, userdata, message):
 Create a MQTT client:
 
 ```python
-client = mqtt.Client()
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 ```
 
 
@@ -271,7 +272,7 @@ Establish the connection:
 
 ```python
 
-client.connect("iot.eclipse.org", 1883, 60)
+client.connect("test.mosquitto.org", 1883, 60)
 ```
 
 Create an infinite loop (be careful, it blocks the program!) to receive messages:

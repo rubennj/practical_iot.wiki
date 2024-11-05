@@ -147,13 +147,6 @@ mosquitto_pub -h 192.168.2.14 -t /etsidi/cyp/temp -m 28.2
 Try exchanging messages like a chat. Use two terminals, one to send (publish) and one to receive (subscribe).
 
 
-### Part 6. Retained messages. 
-
-Use the --retain (-r) option when posting to topic1 (see documentation for more information). In another terminal, subscribe to topic1. Under normal conditions you should not receive anything, but as it was published with --retain, it does arrive. Try --retain and no --retain to see the difference.
-
-To cancel a retained message just send a message with the same topic but empty (-n).
-
-
 # Exercise 2: Python MQTT#
 
 Now we are going to use a MQTT library called "paho.mqtt.client" to make our own program in Python, which will allow us to publish and subscribe, and execute actions depending on the received messages. This library provides several functions that we will see below.
@@ -382,3 +375,11 @@ Create a function that decodes the previous JSON and shows the values in the scr
 
 La temperatura es: 23,9 ºC
 ```
+
+## OPTIONAL
+
+### Retained messages. 
+
+Use the --retain (-r) option when posting to topic1 (see documentation for more information). In another terminal, subscribe to topic1. Under normal conditions you should not receive anything, but as it was published with --retain, it does arrive. Try --retain and no --retain to see the difference.
+
+To cancel a retained message just send a message with the same topic but empty (-n).

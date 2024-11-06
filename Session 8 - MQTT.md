@@ -153,7 +153,7 @@ All the information about the library can be found here:
 [https://pypi.org/project/paho-mqtt/](https://pypi.org/project/paho-mqtt/)
 
 
-### Part 1 ###
+### Part 1: Publish ###
 
 Run the following example to post something:
 Import the library:
@@ -172,14 +172,7 @@ Add a variable to store the broker address (either the Raspberry IP or an extern
 broker_address="test.mosquitto.org"
 ```
 
-Create a MQTT client:
-
-```python
-
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-```
-
-When connecting, there is a way to call a function. To do that, create a function to do something when connecting to the broker:
+When connecting, there is a way to call a function (call-back functions). To do that, create a function to do something when connecting to the broker:
 
 ```python
 
@@ -188,13 +181,30 @@ def on_connect(client, userdata, flags, reason_code, properties):
     print(m)
 ```
 
-And link the on_connect function to the event:
+You can do the same when publishing:
+
+```python
+
+def on_publish(client, userdata, mid, reason_codes, properties):
+    print(“Message published”)
+
+client.on_publish = on_publish
+```
+
+Then, create a MQTT client:
+
+```python
+
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+```
+
+And link the functions created to the event:
 
 ```python
 
 client.on_connect = on_connect
+client.on_publish = on_publish
 ```
-
 
 Establish the connection:
 
@@ -204,7 +214,7 @@ client.connect(broker_address, 1883, 60)
 ```
 1883 is the default port, 60 refers to keep alive, the maximum period in seconds allowed between communications with the broker. If no other messages are being exchanged, this controls the rate at which the client will send ping messages to the broker
 
-Now the most important thing. We need to activate the automatic package processing system. If it is not activated, the data of the incoming network will not be processed and the data of the outgoing network can not be sent in a timely manner. There are several ways. Here we do it with "loop_start" and "loop_stop":
+Now the most important thing. We need to activate the automatic package processing system: The Loop. If it is not activated, the data of the incoming network will not be processed and the data of the outgoing network can not be sent in a timely manner. There are several ways. Here we do it with "loop_start" and "loop_stop":
 
 ```python
 
@@ -214,7 +224,7 @@ client.disconnect()
 client.loop_stop()
 ```
 
-### Part 2 ###
+### Part 2: Subscribe ###
 
 Now we are going to make a subscription:
 

@@ -187,8 +187,6 @@ You can do the same when publishing:
 
 def on_publish(client, userdata, mid, reason_codes, properties):
     print(“Message published”)
-
-client.on_publish = on_publish
 ```
 
 Then, create a MQTT client:

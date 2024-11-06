@@ -41,8 +41,6 @@ As we have seen, to implement a publish-subscribe communication we need a broker
 
 * test.mosquitto.org
 
-* iot.eclipse.org
-
 * broker.hivemq.com
 
 ### Part 1.

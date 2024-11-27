@@ -2,7 +2,7 @@
 
 ## Introduction ##
 
-The objective of this last practice is to program a REST server that communicates with the demo board and can read the value of each of the components (temperature, proximity sensor, etc.) and interact over them (turn on LED, activate button, take a picture, ...).
+The objective of this practice is to program a REST server that communicates with the demo board and can read the value of each of the components (temperature, proximity sensor, etc.) and interact over them (turn on LED, activate button, take a picture, ...).
 
 We will use Flask ([http://flask.pocoo.org/](http://flask.pocoo.org/)), a microframework for Python that allows to create our RESTful web services.
 

@@ -3,7 +3,8 @@
 The objective of this session is to use the MQTT protocol for sending and receiving data between different systems.
 In this way, our system (Raspberry Pi), acting as "publisher", will be able to share the data obtained through its I/O with different clients simultaneously. In the same way, acting as "subscriber", it can receive data from various Internet entities.
 
-![Esquema P3.png](https://bitbucket.org/repo/AbBjrB/images/1976306926-Esquema%20P3.png)
+![MQTT chart](https://bitbucket.org/repo/kMKX5xR/images/1527580823-Captura%20de%20pantalla%202025-02-28%20a%20las%2017.51.59.png)
+
 
 In this tutorial students can find some exercises that they must develop during the session. In any case, they must be finished for the next session. The material, both hardware and software, available for the student is described below.
 

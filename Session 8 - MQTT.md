@@ -310,14 +310,27 @@ Create an infinite loop (be careful, it blocks the program!) to receive messages
 client.loop_forever()
 ```
 
+When using loop_forever() there nothing else we can do in our program, just execute the callback when a message is received.
+
 ### Part 3 ###
 
-We see that our code goes between "loop_start()" and "loop_stop()":
+If we want to do other things, we can "loop_start()" and "loop_stop()", and put our code between them:
 
 ```python
 client.loop_start()    
 # Código
 client.loop_stop()
+```
+
+For example:
+
+```python
+
+client.loop_start()    #start the loop
+client.subscribe("/etsidi/#")
+while True:
+    time.sleep(1.5)
+    print("Hola")
 ```
 
 Create your own loop inside start-stop, ask the user to enter a value and publish it. Do it recursively.

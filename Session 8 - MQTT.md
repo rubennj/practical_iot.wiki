@@ -331,6 +331,9 @@ client.subscribe("/etsidi/#")
 while True:
     time.sleep(1.5)
     print("Hola")
+
+client.disconnect()
+client.loop_stop()
 ```
 
 Create your own loop inside start-stop, ask the user to enter a value and publish it. Do it recursively.
@@ -354,7 +357,15 @@ Given the following JSON:
 
 ```
 
-Create a dictionary variable in Python with json.loads. Try to print its fields individually, for example: 
+Create a dictionary variable in Python with json.loads. 
+
+```python
+
+json_string = '{"user":"myuser", "localization":"etsidi", "date": 1493041425, "measurements":[{"temp":25.2},{"humid": 54}]}'
+py_dict=json.loads(json_string)
+```
+
+Try to print its fields individually, for example: 
 
 ```python
 

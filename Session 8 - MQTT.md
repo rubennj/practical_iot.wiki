@@ -250,12 +250,25 @@ Create a function to do something when connecting to the broker:
 ```python
 # The callback for when the client receives a CONNACK response from the server.
 def on_connect(client, userdata, flags, reason_code, properties):
-    m="Connected flags: "+str(flags)+" result code: " +str(reason_code)+" client1_id: "+str(client)
-    print(m)
+    if reason_code.is_failure:
+        print(f"Failed to connect: {reason_code}. loop_forever() will retry connection")
+    else:
+        print(f"Connected flags: "+str(flags)+" result code: " +str(reason_code)+" client1_id: "+str(client))
+        # Subscribing in on_connect() means that if we lose the connection and
+        # reconnect then subscriptions will be renewed.
+        client.subscribe("/etsidi/#")
+```
 
-    # Subscribing in on_connect() means that if we lose the connection and
-    # reconnect then subscriptions will be renewed.
-    client.subscribe("/etsidi/#")
+```python
+
+# A function can also be called when subscribing successfully
+def on_subscribe(client, userdata, mid, reason_code_list, properties):
+    # Since we subscribed only for a single channel, reason_code_list contains
+    # a single entry
+    if reason_code_list[0].is_failure:
+        print(f"Broker rejected you subscription: {reason_code_list[0]}")
+    else:
+        print(f"Broker granted the following QoS: {reason_code_list[0].value}")
 ```
 
 Create a function to do something (write on screen in this case) every time we receive a message:
@@ -264,7 +277,6 @@ Create a function to do something (write on screen in this case) every time we r
 
 def on_message(client1, userdata, message):
     print("message received  "  ,str(message.payload.decode("utf-8")))
-    #print("Message received:  " + msg.topic + " " + msg.payload.decode("utf-8"))
 
 ```
 
@@ -280,6 +292,8 @@ Associate the functions for when we connect and when we receive a message:
 ```python
 client.on_connect = on_connect
 client.on_message = on_message
+client.on_subscribe = on_subscribe
+
 ```
 
 Establish the connection:

@@ -23,12 +23,20 @@ We will use RASPBIAN last version available.
 
 # Installations #
 
-In the command line, type:
+You have to install, in first place, Mosquito. In the command line, type:
+
 ```shell
-sudo apt install python3-paho-mqtt
 
 sudo apt install mosquitto
 sudo apt install mosquitto mosquitto-clients
+```
+
+And, in second place, the Paho-MQTT library. It has to be installed in a virtual environment (use any name for the environment in stead of env_name):
+
+```shell
+python3 -m venv env_name
+source env_name/bin/activate
+pip3 install paho-mqtt
 ```
 
 

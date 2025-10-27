@@ -39,12 +39,13 @@ source env_name/bin/activate
 pip3 install paho-mqtt
 ```
 
+Use deactivate when finished.
 
 # Exercise 1: Mosquito broker/client #
 
 In this exercise we are going to get familiar with the use of the commands that Mosquitto provides for the command line.
 
-*Eclipse Mosquitto™ is an open source message broker that implements the MQTT protocol versions 3.1 and 3.1.1. MQTT provides a lightweight method of carrying out messaging using a publish/subscribe model.* 
+*Eclipse Mosquitto™ is an open source message broker that implements the MQTT protocol versions 5.0, 3.1 and 3.1.1. MQTT provides a lightweight method of carrying out messaging using a publish/subscribe model.* 
 
 As we have seen, to implement a publish-subscribe communication we need a broker. For this we can build one ourselves, or use a free one over the Internet. At first we will use free brokers provided by Mosquitto itself, Eclipse IoT or hivemq:
 
@@ -105,23 +106,24 @@ In a terminal:
 
 ```shell
 
-mosquitto_sub -t /etsidi/iot/local/temp -v
+mosquitto_sub -t /etsidi/iot/temp -v
 ```
 
 In the other terminal:
 
 ```shell
 
-mosquitto_pub -t /etsidi/iot/local/temp -m 21.3
+mosquitto_pub -t /etsidi/iot/temp -m 21.3
 ```
 
 This is equivalent to:
 
 ```shell
+mosquitto_sub -h 127.0.0.1 -t /etsidi/iot/temp -v
 mosquitto_pub -h 127.0.0.1 -t /etsidi/iot/local/temp -m 21.3
 ```
 
-Note in case you get "connection refused" error. As informed [here](https://mosquitto.org/man/mosquitto-conf-5.html), since v1.7 (2022) allow_anonymous defaulted to false. To set it back to true, edit Mosquitto configuration file ( /etc/mosquitto/conf.d/mosquitto.conf ) adding these lines:
+Note in case you get "connection refused" error. As informed [here](https://mosquitto.org/man/mosquitto-conf-5.html), since v1.7 (2022) allow_anonymous defaulted to false. To set it back to true, edit Mosquitto configuration file (> sudo mousepad /etc/mosquitto/conf.d/mosquitto.conf ) adding these lines:
 
 
 ```python
@@ -142,13 +144,13 @@ sudo service mosquitto restart
 If we ask any of our classmates for their IP address, we can subscribe and publish with their broker in the following way. In a terminal:
 
 ```shell
-mosquitto_sub -h 192.168.2.14 -t /etsidi/cyp/temp -v
+mosquitto_sub -h 192.168.2.14 -t /etsidi/iot/temp -v
 ```
 
 In the other terminal:
 
 ```shell
-mosquitto_pub -h 192.168.2.14 -t /etsidi/cyp/temp -m 28.2
+mosquitto_pub -h 192.168.2.14 -t /etsidi/iot/temp -m "What's up"
 ```
 
 Try exchanging messages like a chat. Use two terminals, one to send (publish) and one to receive (subscribe).

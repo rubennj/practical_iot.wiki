@@ -25,10 +25,10 @@ The course is divided in several sessions. For each session you will have a theo
 * [Session 5 - Actuators](Sensors and Actuators (II))
 * [Session 6 - MQTT](Session 8 - MQTT)
 * [Session 7 - Concurrent Programming and Synchronization](Session 7 - Concurrent Programming and Synchronization)
-* [Session 8 - REST Services I](REST (2021))
+* [Session 8 - REST Services I](REST - )
 * [Session 10 - REST Services II](Session 10 - REST Services II)
 * [Session 11 - InfluxDB and Grafana](Session 11 - InfluxDB and Grafana)
-* [Extra Session - Network](https://bitbucket.org/abrunete/practical_iot/wiki/practica%20network)
+* [Extra Session - Network]
 * [Extra Session - Client and Server with Sockets](Session 6 - Client and Server with Sockets)
 
 # Examples of course projects from other students #

@@ -5,10 +5,10 @@ Link to guided notes and [code](https://bitbucket.org/abrunete/practical_iot/src
 ## Lecturers
 
 * Miguel Hernando: miguel.hernando (at) upm.es
-* Rubén Núñez: ruben.nunez (at) upm.es
+* Rubén Núñez: ruben.nunez (at) upm.es (Coordinator)
 * Jose Sánchez: jose.sanchezdelrio (at) upm.es
 * Raquel Cedazo: raquel.cedazo (at) upm.es
-* Alberto Brunete: alberto.brunete (at) upm.es (Coordinador)
+* Alberto Brunete: alberto.brunete (at) upm.es
 
 This course is taught by the **Departamento de Ingeniería Eléctrica, Electrónica, Automática y Física Aplicada** de la **Escuela Técnica Superior de Ingeniería y Diseño Industrial**.
 

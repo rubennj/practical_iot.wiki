@@ -412,7 +412,7 @@ To convert between the two you can use <https://www.epochconverter.com>.
 
 Write two Python programs and run them in different terminals:
 
-- **One** that reads the board sensor values (e.g. temperature), encodes them in a JSON and sends them over MQTT. Use the previous functions.
+- **One** that reads the board sensor values (e.g. temperature), encodes them in a JSON and sends them over MQTT.
 - **Another** that receives it and prints its fields on the screen. Example:
 
 ```

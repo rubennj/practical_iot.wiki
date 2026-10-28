@@ -223,6 +223,90 @@ mosquitto_pub -h 192.168.2.14 -t "etsidi/iot/chat" -m "What's up"
 
 Exchange messages like in a chat: one terminal to send (publish) and one to receive (subscribe).
 
+### Part 6
+ 
+Now we will check what each QoS level guarantees (see the QoS table in the background concepts). Use your **local broker**: on public brokers the results may vary.
+ 
+New options used in this part:
+ 
+| Option | Command | What it does |
+|---|---|---|
+| `-d` | `pub` and `sub` | Debug mode: shows the packets exchanged (`PUBLISH`, `PUBACK`...). |
+| `-i id` | `pub` and `sub` | Fixed client identifier. |
+| `-c` | `sub` | **Non-clean** session (requires `-i`). |
+| `-F "format"` | `sub` | Output format: `%t` = topic, `%p` = payload, `%q` = received QoS. |
+| `-W s` | `sub` | Exit after `s` seconds without receiving anything. |
+ 
+**6.1 See the packets of each QoS**
+ 
+Terminal 1 (leave it open):
+ 
+```shell
+mosquitto_sub -t "etsidi/qos/test" -q 2 -v
+```
+ 
+Terminal 2, one command at a time:
+ 
+```shell
+mosquitto_pub -d -t "etsidi/qos/test" -q 0 -m "hello"
+mosquitto_pub -d -t "etsidi/qos/test" -q 1 -m "hello"
+mosquitto_pub -d -t "etsidi/qos/test" -q 2 -m "hello"
+```
+ 
+Expected packets on the publisher (the exact text may vary with the version):
+ 
+| QoS | Packets |
+|:-:|---|
+| 0 | `PUBLISH` |
+| 1 | `PUBLISH` → `PUBACK` |
+| 2 | `PUBLISH` → `PUBREC` → `PUBREL` → `PUBCOMP` |
+ 
+*Question:* how many packets are exchanged with each QoS? What is the price of QoS 2?
+ 
+**6.2 The subscription limits the QoS**
+ 
+Terminal 1:
+ 
+```shell
+mosquitto_sub -t "etsidi/qos/test" -q 0 -F "Received QoS: %q | %p"
+```
+ 
+Terminal 2:
+ 
+```shell
+mosquitto_pub -t "etsidi/qos/test" -q 2 -m "hello"
+```
+ 
+Repeat with `-q 1` and `-q 2` in the subscriber. You should receive QoS 0, 1 and 2 respectively: the effective QoS is the **lower** of the publisher's QoS and the subscription's QoS.
+ 
+**6.3 Disconnected subscriber (persistent session)**
+ 
+1. In terminal 1 create the session and close it right away with `CTRL + C`:
+```shell
+   mosquitto_sub -t "etsidi/qos/test" -q 1 -i student01 -c -F "Received QoS: %q | %p"
+```
+ 
+2. In terminal 2 publish while nobody is listening:
+```shell
+   mosquitto_pub -t "etsidi/qos/test" -q 0 -m "msg-q0"
+   mosquitto_pub -t "etsidi/qos/test" -q 1 -m "msg-q1"
+   mosquitto_pub -t "etsidi/qos/test" -q 2 -m "msg-q2"
+```
+ 
+3. Run **exactly the same command** from step 1 again. Expected result:
+```
+   Received QoS: 1 | msg-q1
+   Received QoS: 1 | msg-q2
+```
+ 
+*Questions:* why is `msg-q0` missing? Why does `msg-q2` arrive with QoS 1? What happens if you repeat the exercise without `-c`?
+ 
+Cleanup (deletes the stored session):
+ 
+```shell
+mosquitto_sub -t "etsidi/qos/test" -i student01 -C 1 -W 1
+```
+
 ---
 
 ## Exercise 2: MQTT with Python
